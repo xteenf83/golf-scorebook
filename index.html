@@ -1031,6 +1031,56 @@ header.top.sub h1{font-size:22px;font-weight:700;letter-spacing:-0.035em}
 .guide .gtip{background:var(--notice-bg);color:var(--notice-text);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55}
 .guide .gtip b{color:inherit}
 .guide .gfoot{padding:10px 20px 16px;border-top:1px solid var(--line);margin:0;justify-content:center}
+/* ---------- 더보기 (설정 앱 방식) ---------- */
+.mprof{display:flex;align-items:center;gap:14px;padding:6px 4px 2px}
+.mprof .meta{flex:1;min-width:0;display:flex;flex-direction:column}
+.mprof .meta b{font-size:19px;font-weight:800;color:var(--t1);letter-spacing:-.3px}
+.mprof .meta span{font-size:14px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mailbtn{position:relative;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:15px;background:var(--card);color:var(--t1);display:grid;place-items:center;flex:none;box-shadow:var(--shadow,none)}
+.mailbtn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.mbadge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#F04438;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.mbadge[hidden],.rbadge[hidden]{display:none}
+.ghead{margin:22px 16px 8px;font-size:13px;font-weight:700;color:var(--t3);letter-spacing:.01em}
+.glist{background:var(--card);border-radius:20px;overflow:hidden}
+.glist[hidden]{display:none}
+.grow{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:54px;margin:0;padding:9px 14px;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;color:var(--t1);font-size:16px;font-weight:600;cursor:pointer}
+.grow[hidden]{display:none}
+.grow+.grow::before{content:"";position:absolute;top:0;left:57px;right:0;height:1px;background:var(--line)}
+.grow:active{background:var(--fill)}
+div.grow:active{background:none}
+.grow .gi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff}
+.grow .gi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grow .lbl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.grow .lbl small{font-size:12.5px;font-weight:500;color:var(--t3);margin-top:2px}
+.grow .val{font-size:15px;font-weight:500;color:var(--t3)}
+.grow .chev{font-size:22px;line-height:1;color:var(--t4);margin-left:2px}
+.grow.danger,.grow.danger .lbl{color:var(--triple,#F04438)}
+.grow .seg{flex:none}
+.grow .seg button{min-height:36px;min-width:52px}
+.rbadge{font-size:12px;font-weight:800;color:#fff;background:#F04438;border-radius:999px;padding:3px 8px;flex:none}
+.grow input.sw{-webkit-appearance:none;appearance:none;flex:0 0 51px;width:51px;min-width:51px;height:31px;min-height:0;margin:0;padding:0;border:0;border-radius:16px;background:var(--line2);position:relative;cursor:pointer;transition:background .15s}
+.grow input.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .18s}
+.grow input.sw:checked{background:var(--brand)}
+.grow input.sw:checked::after{transform:translateX(20px)}
+@media (prefers-reduced-motion:reduce){.grow input.sw,.grow input.sw::after{transition:none}}
+.gnote{margin:6px 16px 0}
+.gnote .msg{margin:4px 0 0;font-size:13px}
+.gnote .msg:empty{display:none}
+.gnote:not(:has(.msg:not(:empty))){display:none}
+.mfoot{margin:28px 16px 8px;text-align:center;display:grid;gap:6px}
+.mfoot p{margin:0;font-size:12px;line-height:1.55;color:var(--t4)}
+.mfoot p b{color:var(--t3)}
+.mfoot a{color:var(--t3);text-decoration:underline;text-underline-offset:2px}
+.ovcard.reqsheet{max-width:420px;text-align:left;max-height:min(80vh,680px);overflow:auto}
+.reqsheet .gtop2{display:flex;align-items:center;justify-content:space-between}
+.reqsheet .gtop2 h2{margin:0;font-size:20px;font-weight:800}
+.reqsheet .gtop2 .iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.reqsheet #reqPanel{padding:0;background:none;box-shadow:none;margin:0}
+.glist .grow{display:flex;flex-direction:row;align-items:center;text-align:left;justify-content:flex-start}
+.glist label.grow{gap:13px;font-size:16px;font-weight:600;color:var(--t1);margin:0}
+.glist .grow.danger{box-shadow:none;background:none;border:0}
+.glist .grow.danger:active{background:var(--fill)}
+.ghead{margin-top:18px}
 .calpick{display:grid;gap:10px;margin-top:4px}
 .calbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;border-radius:16px;background:var(--fill);color:var(--t1);text-decoration:none;min-height:44px;text-align:left}
 .calbtn b{font-size:16px;font-weight:700}
@@ -1331,85 +1381,79 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 
   <!-- MORE -->
   <section class="screen" id="scrMore" hidden>
-    <section class="panel acct">
+    <!-- 더보기: 프로필 + 묶음 목록(설정 앱 방식). 버튼 id는 예전 그대로라 기능 코드는 그대로 동작 -->
+    <section class="mprof">
       <div class="avatar big" id="avatar2"></div>
-      <div class="meta"><b id="whoName"></b><span class="note" id="whoText"></span></div>
-      <button class="ghost" id="logoutBtn">로그아웃</button>
+      <div class="meta"><b id="whoName"></b><span id="whoText"></span></div>
+      <button class="mailbtn" id="mailBtn" aria-label="요청함"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7"/></svg><span class="mbadge" id="mailBadge" hidden></span></button>
     </section>
     <section class="panel" id="adminPanel" hidden></section>
-    <section class="panel">
-      <button class="adminbtn" id="guideBtn"><span class="gic"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5L19 8v11.5H5zM8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg></span>
-        <span class="t"><b>라운드 기록하는 법</b><small>기록 방식 고르기부터 홀별 입력까지 그림으로</small></span><span class="chev">›</span></button>
-    </section>
-    <section class="panel">
-      <h2>지난 기록 입력</h2>
-      <p class="note" style="margin:0 0 12px">예전에 친 라운드를 홀별 타수만 빠르게 넣습니다. 퍼팅·페어웨이·구질 통계에는 들어가지 않아요.</p>
-      <button id="pastBtn" class="big">지난 라운드 기록하기</button>
-      <p class="msg err" id="pastMsg" role="status"></p>
-    </section>
-    <section class="panel">
-      <h2>내 스윙</h2>
-      <div class="handrow"><span>치는 방향<small>구질 버튼 순서와 티샷 방향 그림이 바뀌어요 · 지난 기록은 그대로</small></span>
+
+    <h3 class="ghead">기록</h3>
+    <div class="glist">
+      <button class="grow" id="guideBtn"><span class="gi" style="background:#0A84FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5zM8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg></span><span class="lbl">라운드 기록하는 법</span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="grow" id="pastBtn"><span class="gi" style="background:#12B76A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3h3"/></svg></span><span class="lbl">지난 라운드 기록하기<small>홀별 타수만 빠르게</small></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="grow" id="importBtn"><span class="gi" style="background:#14B8A6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span><span class="lbl">기록 가져오기<small>JSON 파일</small></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="grow" id="exportBtn"><span class="gi" style="background:#6366F1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/></svg></span><span class="lbl">CSV로 내보내기<small>엑셀·넘버스에서 열기</small></span><span class="chev" aria-hidden="true">›</span></button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
+    <div class="gnote"><p class="msg err" id="pastMsg" role="status"></p><p class="msg" id="importMsg" role="status"></p><p class="msg" id="moreMsg" role="status"></p></div>
+
+    <h3 class="ghead">설정</h3>
+    <div class="glist">
+      <div class="grow"><span class="gi" style="background:#F97316"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20l5-9M11 11l2.5-6.5M13.5 4.5l3 1M8 20h9"/></svg></span><span class="lbl">치는 방향</span>
         <div class="seg" id="handSeg" role="radiogroup" aria-label="치는 방향"><button data-hand="L" role="radio">좌타</button><button data-hand="R" role="radio">우타</button></div></div>
-    </section>
-    <section class="panel">
-      <h2>재미 기능</h2>
-      <label class="tgl"><span>고스트 매치<small>같은 코스의 과거 내 기록과 홀마다 대결</small></span><input type="checkbox" data-set="ghost"></label>
-      <label class="tgl"><span>홀 브리핑<small>티샷 전에 그 홀의 내 과거 기록과 코치 팁</small></span><input type="checkbox" data-set="brief"></label>
-      <label class="tgl"><span>축하 연출<small>새 배지·개인 베스트 때 꽃가루와 배지 카드</small></span><input type="checkbox" data-set="celebrate"></label>
-      <label class="tgl"><span>티샷 자세히 기록<small>출발 방향(왼쪽·오른쪽)과 미스샷(토·아래·힐)을 따로 기록 · 이 계정에만 적용</small></span><input type="checkbox" data-set="teeDetail" data-def="off"></label>
-    </section>
-    <section class="panel">
-      <h2>백업</h2>
-      <p class="note" style="margin:0 0 12px">모든 라운드를 홀별로 정리한 CSV 파일로 저장합니다. 엑셀·넘버스에서 열 수 있어요.</p>
-      <button id="exportBtn" class="big">CSV 파일로 내보내기</button>
-      <p class="msg" id="moreMsg" role="status"></p>
-    </section>
-    <section class="panel">
-      <h2>기본 코스</h2>
-      <p class="note" style="margin:0 0 12px">앱에 들어 있는 기본 코스 목록(현재 <span id="seedCount"></span>개)으로 내 코스를 다시 맞춥니다. 같은 골프장·코스가 있으면 홀별 파만 덮어쓰고, 없으면 새로 만듭니다. 직접 추가한 다른 코스는 그대로 둡니다.</p>
-      <button id="reseedBtn" class="big">기본 코스 다시 맞추기</button>
-      <p class="msg" id="reseedMsg" role="status"></p>
-    </section>
-    <section class="panel">
-      <h2>기록 가져오기</h2>
-      <p class="note" style="margin:0 0 12px">예전 기록을 JSON 파일로 한 번에 넣습니다. 버튼을 누르고 아이폰 ‘파일’ 앱에서 파일을 고르세요. 날짜·골프장·총타가 같은 라운드가 이미 있으면 중복으로 보고 건너뜁니다.</p>
-      <button id="importBtn" class="big">기록 가져오기 (JSON)</button>
-      <input type="file" id="importFile" accept=".json,application/json,text/plain" hidden>
-      <p class="msg" id="importMsg" role="status"></p>
-    </section>
-    <section class="panel" id="demoPanel" hidden>
-      <h2>체험용 예시 라운드 <small class="adm">관리자</small></h2>
-      <p class="note" style="margin:0 0 12px">고스트·홀 브리핑·배지를 미리 보려면 서원힐스CC 웨스트·사우스로 예시 라운드 3개를 만듭니다. 예시 라운드도 통계·배지에 들어가니 확인한 뒤 꼭 지워 주세요. (목록에 ‘예시’ 표시)</p>
-      <div class="row"><button id="demoAdd">예시 라운드 3개 만들기</button><button class="danger" id="demoDel">예시 라운드 모두 지우기</button></div>
-      <p class="msg" id="demoMsg" role="status"></p>
-    </section>
-    <section class="panel" id="reqPanel">
-      <h2>요청 · 의견 보내기</h2>
-      <p class="note" style="margin:0 0 12px">찾는 골프장이 없거나, 불편한 점·바라는 기능이 있으면 보내 주세요. 관리자가 확인하고 답을 남겨요.</p>
-      <div class="reqbtns"><button id="reqCourseBtn">골프장 추가 요청</button><button id="reqIdeaBtn">의견 보내기</button></div>
-      <p class="msg" id="reqMsg" role="status"></p>
-      <div id="myReqs"></div>
-    </section>
-    <section class="panel">
-      <h2>저장 방식 · 앱 정보</h2>
-      <p class="note" style="margin:0">기록은 클라우드에 저장되어 폰을 바꾸거나 앱을 지워도 남아 있습니다. 본인 계정만 읽고 쓸 수 있습니다. 필드에서 신호가 약하면 폰에 먼저 저장했다가 연결되면 자동으로 올라갑니다.</p>
-      <p class="note" style="margin:10px 0 0">앱 버전 <b id="appVer"></b> · 새 버전이 나오면 앱을 열 때 자동으로 바뀝니다.</p>
-      <p class="note" style="margin:10px 0 0">출처: 사진 Unsplash · 날씨 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · 골프장 위치 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자 · 지도 경계 통계청·Natural Earth · 글꼴 Pretendard</p>
-      <p class="note" style="margin:10px 0 0"><button class="linkbtn acc privlink" style="min-height:0;padding:0">개인정보 안내 ›</button></p>
-      <p class="note uidline" id="uidLine" style="margin:10px 0 0" hidden>내 계정 번호(UID) <b id="myUid"></b> <button class="linkbtn acc" id="uidCopy" style="min-height:0;padding:0 4px">복사</button><br><span id="adminState"></span></p>
-    </section>
-    <section class="panel">
-      <h2>앱 공유하기</h2>
-      <p class="note" style="margin:0 0 12px">지인에게 앱 주소를 보냅니다. 각자 구글 계정으로 로그인하면 기록은 따로 저장돼요.</p>
-      <button id="shareAppBtn" class="big">앱 공유하기</button>
-      <p class="msg" id="shareAppMsg" role="status"></p>
-    </section>
-    <section class="panel">
-      <h2>계정 삭제</h2>
-      <p class="note" style="margin:0 0 12px">내 라운드·코스·일정·설정·보낸 요청을 모두 지우고 로그아웃합니다. 되돌릴 수 없어요.</p>
-      <button id="delAcctBtn" class="danger big">내 기록 전부 삭제</button>
-    </section>
+      <label class="grow"><span class="gi" style="background:#8B5CF6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19.5V10a5 5 0 0 1 10 0v9.5l-2.5-1.5-2.5 1.5-2.5-1.5zM10 10.5v.5M14 10.5v.5"/></svg></span><span class="lbl">고스트 매치<small>같은 코스의 지난 내 기록과 대결</small></span><input type="checkbox" class="sw" data-set="ghost"></label>
+      <label class="grow"><span class="gi" style="background:#0EA5E9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H9.5L5 19.5zM8.5 9.5h7M8.5 12h4.5"/></svg></span><span class="lbl">홀 브리핑<small>티샷 전에 그 홀의 내 기록과 팁</small></span><input type="checkbox" class="sw" data-set="brief"></label>
+      <label class="grow"><span class="gi" style="background:#EC4899"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l4-11 7 7zM14 6.5l1-2M17.5 9.5l2-1M16 4l.5.5M19.5 5.5l.5.5M18 12.5l1.5.5"/></svg></span><span class="lbl">축하 연출<small>새 배지·개인 베스트 때</small></span><input type="checkbox" class="sw" data-set="celebrate"></label>
+      <label class="grow"><span class="gi" style="background:#10B981"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><span class="lbl">티샷 자세히 기록<small>출발 방향·미스샷(토·아래·힐)</small></span><input type="checkbox" class="sw" data-set="teeDetail" data-def="off"></label>
+    </div>
+
+    <h3 class="ghead">코스</h3>
+    <div class="glist">
+      <button class="grow" id="reseedBtn"><span class="gi" style="background:#64748B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 13-5M19.5 12a7.5 7.5 0 0 1-13 5M17.5 3.5v3.5H14M6.5 20.5V17H10"/></svg></span><span class="lbl">기본 코스 다시 맞추기<small>기본 목록으로 홀별 파·거리 맞추기</small></span><span class="val"><span id="seedCount"></span>개</span><span class="chev" aria-hidden="true">›</span></button>
+    </div>
+    <div class="gnote"><p class="msg" id="reseedMsg" role="status"></p></div>
+
+    <div id="adminGroup" hidden>
+      <h3 class="ghead">관리자</h3>
+      <div class="glist" id="demoPanel">
+        <button class="grow" id="demoAdd"><span class="gi" style="background:#F59E0B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbl">체험용 예시 라운드 만들기<small>서원힐스CC 3라운드 · 시험용</small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="grow danger" id="demoDel"><span class="gi" style="background:#F59E0B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9.5 7V5h5v2M7 7l1 12.5h8L17 7"/></svg></span><span class="lbl">예시 라운드 모두 지우기</span></button>
+      </div>
+      <div class="gnote"><p class="msg" id="demoMsg" role="status"></p></div>
+    </div>
+
+    <h3 class="ghead">지원</h3>
+    <div class="glist">
+      <button class="grow" id="reqRow"><span class="gi" style="background:#3B82F6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7"/></svg></span><span class="lbl">요청 · 의견 보내기<small>골프장 추가, 불편한 점, 바라는 기능</small></span><span class="rbadge" id="reqRowBadge" hidden></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="grow" id="shareAppBtn"><span class="gi" style="background:#22C55E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4M7 10.5H5.5v10h13v-10H17"/></svg></span><span class="lbl">앱 공유하기</span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="grow privlink"><span class="gi" style="background:#94A3B8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 3v5.5c0 4.5-3 7.5-7 8.5-4-1-7-4-7-8.5V6.5zM9 12l2 2 4-4"/></svg></span><span class="lbl">개인정보 안내</span><span class="chev" aria-hidden="true">›</span></button>
+    </div>
+    <div class="gnote"><p class="msg" id="shareAppMsg" role="status"></p></div>
+
+    <h3 class="ghead">계정</h3>
+    <div class="glist">
+      <button class="grow" id="logoutBtn"><span class="gi" style="background:#94A3B8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h4.5v15H14M10 8l-4 4 4 4M6 12h9"/></svg></span><span class="lbl">로그아웃</span></button>
+      <button class="grow danger" id="delAcctBtn"><span class="gi" style="background:#F04438"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9.5 7V5h5v2M7 7l1 12.5h8L17 7"/></svg></span><span class="lbl">내 기록 전부 삭제</span></button>
+    </div>
+
+    <footer class="mfoot">
+      <p><b>나의 골프 스코어북</b> <span id="appVer"></span></p>
+      <p>기록은 클라우드에 저장되고 내 계정만 읽고 쓸 수 있어요. 신호가 약하면 폰에 먼저 저장했다가 연결되면 올라가요.</p>
+      <p>사진 Unsplash · 날씨 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · 골프장 위치 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자 · 지도 경계 통계청·Natural Earth · 글꼴 Pretendard</p>
+      <p class="uidline" id="uidLine" hidden>UID <b id="myUid"></b> <button class="linkbtn acc" id="uidCopy" style="min-height:0;padding:0 4px">복사</button><br><span id="adminState"></span></p>
+    </footer>
+
+    <!-- 요청 · 의견: 목록에서 누르면 이 칸이 창 안으로 옮겨져 보인다 -->
+    <div id="reqHome" hidden>
+      <section class="panel" id="reqPanel" data-home="reqHome">
+        <p class="note" style="margin:0 0 12px">찾는 골프장이 없거나, 불편한 점·바라는 기능이 있으면 보내 주세요. 관리자가 확인하고 답을 남겨요.</p>
+        <div class="reqbtns"><button id="reqCourseBtn">골프장 추가 요청</button><button id="reqIdeaBtn">의견 보내기</button></div>
+        <p class="msg" id="reqMsg" role="status"></p>
+        <div id="myReqs"></div>
+      </section>
+    </div>
   </section>
 
   <!-- STATS (분석) -->
@@ -2074,7 +2118,6 @@ function scrollTop(){$("scroller").scrollTop=0}
 function show(name){
   if(pendingReload && !["Play","Setup","Info"].includes(name)){ location.reload(); return; }
   ["Login","Home","Stats","Setup","Play","Round","Rounds","Courses","Info","More","Badges"].forEach(n=>$("scr"+n).hidden = n!==name);
-  if(name==="More"&&typeof markReqSeen==="function") setTimeout(markReqSeen,0);
   $("bottomNav").hidden = name!=="Play";
   const tabs=TAB_SCREENS.includes(name);
   $("tabBar").hidden=!tabs; document.body.classList.toggle("tabs",tabs); if(tabs) updFab();
@@ -3749,6 +3792,7 @@ $("appVer").textContent=APP_VERSION;
 $("pastBtn").onclick=()=>openSetup("score",$("pastMsg"));
 $("reseedBtn").onclick=async()=>{
   const msg=t=>$("reseedMsg").textContent=t;
+  if(!confirm("기본 코스 목록으로 내 코스의 홀별 파·거리를 맞출까요?\n(직접 고친 파는 기본값으로 바뀌어요)")) return;
   if(!curUid||!ccol){msg("로그인한 뒤에 할 수 있습니다.");return}
   $("reseedBtn").disabled=true; msg("맞추는 중…");
   try{ const r=await seedCourses(curUid,true);
@@ -4137,8 +4181,9 @@ function medalSpin(box,flip){
 
 
 /* 덮는 화면(축하 카드 · 공유 이미지 미리보기) */
-function showOv(html){ const o=$("ov"); o.innerHTML=html; o.hidden=false; const c=o.querySelector("#ovClose"); if(c) c.onclick=closeOv; }
-function closeOv(){ const o=$("ov"); o.hidden=true; o.innerHTML=""; }
+function ovRestore(){ document.querySelectorAll("#ov [data-home]").forEach(n=>$(n.dataset.home).appendChild(n)) }
+function showOv(html){ ovRestore(); const o=$("ov"); o.innerHTML=html; o.hidden=false; const c=o.querySelector("#ovClose"); if(c) c.onclick=closeOv; }
+function closeOv(){ ovRestore(); const o=$("ov"); o.hidden=true; o.innerHTML=""; }
 $("ov").addEventListener("click",e=>{ if(e.target===$("ov")) closeOv() });
 const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 // 꽃가루: 라이브러리 없이 canvas로 2초 안에 끝
@@ -4368,7 +4413,7 @@ $("demoAdd").onclick=async()=>{
   msg("예시 라운드 3개를 만들었습니다. 새 라운드에서 서원힐스CC 웨스트·사우스를 고르면 고스트와 홀 브리핑이 보여요.");
 };
 $("demoDel").onclick=async()=>{
-  const msg=t=>$("demoMsg").textContent=t; if(!rcol){msg("로그인한 뒤에 할 수 있습니다.");return}
+  const msg=t=>$("demoMsg").textContent=t; if(!confirm("예시 라운드를 모두 지울까요?")) return; if(!rcol){msg("로그인한 뒤에 할 수 있습니다.");return}
   const ds=rounds.filter(r=>r.demo); for(const r of ds) await rcol.doc(r.id).delete();
   rounds=rounds.filter(r=>!r.demo); msg(ds.length?`예시 라운드 ${ds.length}개를 지웠습니다.`:"지울 예시 라운드가 없습니다.");
 };
@@ -4602,7 +4647,7 @@ const REQ_TYPE={course:"골프장 추가",bug:"불편·오류",idea:"기능 제�
 let myReqs=[], allReqs=null, allErrs=[], isAdmin=false, reqUser=null, inboxTab="req";
 function startReqs(user){
   reqUser=user; isAdmin=false; allReqs=null; allErrs=[]; myReqs=[]; reqsLoaded=false; reqFresh=new Set();
-  $("reqPanel").hidden=false; $("reqCourseHint").hidden=false; inboxOpen=false; inboxTab="req"; $("demoPanel").hidden=true; renderReqs();
+  $("reqRow").hidden=false; $("reqCourseHint").hidden=false; inboxOpen=false; inboxTab="req"; $("adminGroup").hidden=true; renderReqs();
   // 내 UID 줄은 평소엔 숨김 — 관리자 확인에 문제가 있을 때만 보여 줌(원인 찾기용)
   $("myUid").textContent=user.uid; $("adminState").textContent=""; $("uidLine").hidden=true;
   $("uidCopy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(user.uid).then(()=>$("uidCopy").textContent="복사됨",()=>{});
@@ -4611,9 +4656,9 @@ function startReqs(user){
   },()=>{}));
   // 관리자 확인: 결과를 앱 정보 칸에 한 줄로 (관리자 문서가 있을 때만)
   getDoc(doc(fs,"admins",user.uid)).then(a=>{
-    if(!a.exists()) return; isAdmin=true; $("adminState").textContent="관리자 계정"; $("demoPanel").hidden=false;
+    if(!a.exists()) return; isAdmin=true; $("adminState").textContent="관리자 계정"; $("adminGroup").hidden=false;
     // 관리자는 요청을 받는 사람이라 '요청 · 의견 보내기' 칸과 코스 탭의 '추가 요청' 링크를 숨김
-    $("reqPanel").hidden=true; $("reqCourseHint").hidden=true;
+    $("reqRow").hidden=true; $("reqCourseHint").hidden=true;
     unsubs.push(onSnapshot(collection(fs,"errors"),snap=>{ allErrs=snap.docs.map(d=>({id:d.id,...d.data()})); renderReqs(); },()=>{}));
     unsubs.push(onSnapshot(collection(fs,"requests"),snap=>{ allReqs=snap.docs.map(d=>({id:d.id,...d.data()})); renderReqs(); },
       e=>{ $("adminState").textContent="관리자 계정 · 요청함을 읽지 못함 ("+(e&&e.code||"오류")+")"; $("uidLine").hidden=false; }));
@@ -4639,9 +4684,6 @@ function markReqSeen(){
   reqFresh=new Set(un.map(r=>r.id));
   const m=reqSeenMap()||{}; un.forEach(r=>m[r.id]=reqStamp(r)); try{ localStorage.setItem("gsb.reqSeen",JSON.stringify(m)) }catch(e){}
   renderReqs();
-  // 새 답변이 있는 요청 칸으로 바로 내려가기 (더보기 아래쪽에 있어서)
-  const smooth=!matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(()=>$("reqPanel").scrollIntoView({block:"start",behavior:smooth?"smooth":"auto"}),150);
 }
 function reqRow(r,admin){
   const st=!admin&&reqFresh.has(r.id)?`<span class="rst fresh">새 답변</span>`:r.status==="done"?`<span class="rst done">${r.reply?"답변 완료":"반영됨"}</span>`:`<span class="rst new">${admin?"새 요청":"확인 중"}</span>`;
@@ -4657,15 +4699,13 @@ function renderReqs(){
   $("myReqs").innerHTML=mine.length?`<div class="rlist">${mine.slice(0,10).map(r=>reqRow(r,false)).join("")}</div>`:"";
   const ap=$("adminPanel");
   // 빨간 점: 관리자는 새 요청, 보낸 사람은 아직 안 본 답변
-  const unseen=$("scrMore").hidden?reqUnseen().length:0;
-  const dot=(n,label)=>{ $("menuBtn").classList.toggle("dot",n>0); $("menuBtn").setAttribute("aria-label",n?`메뉴 (더보기) · ${label}`:"메뉴 (더보기)") };
+  const unseen=reqUnseen().length;
+  const dot=(n,label)=>{ $("menuBtn").classList.toggle("dot",n>0); $("menuBtn").setAttribute("aria-label",n?`메뉴 (더보기) · ${label}`:"메뉴 (더보기)");
+    $("mailBadge").hidden=!n; $("mailBadge").textContent=n>9?"9+":n; $("mailBtn").setAttribute("aria-label",n?`요청함 · ${label}`:"요청함");
+    $("reqRowBadge").hidden=!unseen; $("reqRowBadge").textContent=`새 답변 ${unseen}`; };
   if(!isAdmin||!allReqs){ ap.hidden=true; dot(unseen,`새 답변 ${unseen}개`); return; }
   const list=[...allReqs].sort((a,b)=>(a.status==="done")-(b.status==="done")||(b.createdAt||0)-(a.createdAt||0)), nNew=list.filter(r=>r.status!=="done").length;
-  ap.hidden=false; dot(nNew+unseen,[nNew?`새 요청 ${nNew}개`:"",unseen?`새 답변 ${unseen}개`:""].filter(Boolean).join(" · "));
-  ap.innerHTML=`<button class="adminbtn" id="inboxBtn"><span class="gic"><svg viewBox="0 0 24 24"><path d="M3.5 13.5 6 5h12l2.5 8.5V19H3.5zM3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></svg></span>
-    <span class="t"><b>받은 요청함</b><small>${list.length?`요청 ${list.length}개`:"요청 없음"}${allErrs.length?` · 오류 기록 ${allErrs.length}건`:""} · 관리자에게만 보여요</small></span>
-    ${nNew?`<span class="cnt">새 요청 ${nNew}</span>`:""}<span class="chev">›</span></button>`;
-  $("inboxBtn").onclick=()=>{ inboxOpen=true; drawInbox(); };
+  ap.hidden=true; dot(nNew+unseen,[nNew?`새 요청 ${nNew}개`:"",unseen?`새 답변 ${unseen}개`:""].filter(Boolean).join(" · "));
   if(inboxOpen&&!$("ov").hidden&&$("inboxBox")) drawInbox();
 }
 // 오류 기록을 같은 문구끼리 묶기 (많이 난 것 먼저)
@@ -4730,7 +4770,7 @@ function reqFormOv(type){
     if(!reqUser) return;
     const r={uid:reqUser.uid,name:(reqUser.displayName||"").slice(0,40),email:(reqUser.email||"").slice(0,100),type:tp,club,region,text,status:"new",createdAt:Date.now(),appVer:APP_VERSION,device:/iPhone|iPad/.test(navigator.userAgent)?"iPhone":/Android/.test(navigator.userAgent)?"Android":"기타"};
     $("rqSend").disabled=true;
-    try{ await setDoc(doc(collection(fs,"requests")),r); closeOv(); notifyAdmin(r); $("reqPanel").scrollIntoView({block:"start",behavior:"smooth"}); }
+    try{ await setDoc(doc(collection(fs,"requests")),r); openReqSheet(); notifyAdmin(r); }
     catch(e){ $("rqSend").disabled=false; $("rqMsg").textContent="보내지 못했어요. 인터넷 연결을 확인해 주세요."; }
   };
   draw();
@@ -4746,6 +4786,13 @@ function notifyAdmin(r){
     .then(async res=>{ if(res.ok) msg("보냈어요. 관리자에게 알림이 갔어요."); else msg(`보냈어요. (관리자 알림 실패 ${res.status}${(t=>t?": "+t:"")(await res.text().catch(()=>""))})`); })
     .catch(e=>msg(`보냈어요. (관리자 알림 실패: ${e&&e.message||"연결 안 됨"})`));
 }
+// 요청 · 의견 창: #reqPanel을 창 안으로 옮겨 보여 준다. 열면 새 답변은 본 것으로
+function openReqSheet(){
+  showOv(`<div class="ovcard sheet reqsheet"><div class="gtop2"><h2>요청 · 의견</h2><button class="iconbtn" id="ovClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="reqSlot"></div></div>`);
+  $("reqSlot").appendChild($("reqPanel")); markReqSeen();
+}
+$("reqRow").onclick=openReqSheet;
+$("mailBtn").onclick=()=>{ if(isAdmin&&allReqs){ inboxOpen=true; drawInbox(); } else openReqSheet(); };
 $("reqCourseBtn").onclick=()=>reqFormOv("course");
 $("reqIdeaBtn").onclick=()=>reqFormOv("idea");
 $("reqCourseLink").onclick=()=>reqFormOv("course");
