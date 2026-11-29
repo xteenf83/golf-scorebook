@@ -1330,6 +1330,13 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 #scrSetup.fut .grid2>*{order:2}
 #scrSetup.fut #sDateWrap,#scrSetup.fut #sTimeWrap,#scrSetup.fut #sClubWrap{order:0}
 #scrSetup.fut #sTeeWrap{order:1}
+/* 필드 레슨: 날짜·골프장·메모만 (스코어·코스·동반자 없음) */
+.kindseg{margin-bottom:12px}
+#scrSetup:not(.lesson) .lessononly{display:none!important}
+#scrSetup.lesson #modeRow,#scrSetup.lesson #holesNote,#scrSetup.lesson .grid2>label:not(#sDateWrap):not(#sClubWrap):not(.lessononly),#scrSetup.lesson .grid2>div,#scrSetup.lesson .grid2>p,#scrSetup.lesson #setupInfo{display:none!important}
+#lMemo{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.6;resize:vertical;min-height:120px}
+.lrow[data-lesson] .lmain{min-width:0}
+.lrow[data-lesson] .lmain small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #scrSetup.fut #modeSeg,#scrSetup.fut #ghostWrap,#scrSetup.fut #ghostNote,#scrSetup.fut #missionWrap,#scrSetup.fut #mTargetWrap,#scrSetup.fut #newCourseWrap{display:none!important}
 .rmates{font-size:14px;color:var(--t3);margin-top:4px}
 </style>
@@ -1494,6 +1501,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
   <!-- SETUP -->
   <section class="screen" id="scrSetup" hidden>
     <section class="panel">
+      <div class="seg full kindseg" id="kindSeg" aria-label="기록 종류"><button data-k="round" class="on">라운드</button><button data-k="lesson">필드 레슨</button></div>
       <div class="setrow" id="modeRow">
         <div class="seg" id="modeSeg" aria-label="입력 방식"><button data-m="hole" class="on">홀별 입력</button><button data-m="score">홀별 타수</button><button data-m="total">총 타수</button></div>
         <div class="seg" id="holesSeg"><button data-n="18" class="on">18홀</button><button data-n="9">9홀</button></div>
@@ -1513,6 +1521,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
         <div class="full"><span class="flab">동반자 (선택)</span><div class="mrow" id="kMates"></div><datalist id="mateList"></datalist></div>
         <label class="full futonly">메모 (선택)<input id="kMemo" placeholder="예: 카트비 현장 결제, 5시 30분 출발" autocomplete="off"></label>
         <div class="full alarm futonly"><b>캘린더 알림</b><span>저장한 뒤 홈 카드의 '캘린더에 추가'를 누르면 폰 캘린더에 일정이 들어가고, 전날 저녁 8시 · 티오프 2시간 전에 캘린더가 알려 줘요.</span></div>
+        <label class="full lessononly">메모<textarea id="lMemo" rows="5" placeholder="배운 것, 코치가 짚어 준 점, 다음에 연습할 것"></textarea></label>
         <label class="full" id="newCourseWrap" hidden>새 코스 이름 (9홀 단위)<input id="sNewCourse" placeholder="예: 레이크" autocomplete="off"></label>
         <div class="full" id="scoreBox" hidden>
           <p class="note" style="margin:0 0 6px">지난 기록용: 홀을 고르고 아래 버튼으로 점수를 누르면 다음 홀로 넘어가요. 퍼팅·페어웨이·구질 통계에는 들어가지 않습니다.</p>
@@ -1528,6 +1537,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
       <p class="msg err" id="setupMsg" role="status"></p>
       <button class="primary big" id="startBtn">1번 홀부터 시작</button>
       <div class="row" id="schedActs" style="margin-top:10px;justify-content:space-between" hidden><button class="outline" id="kCal">캘린더에 추가</button><button class="linkbtn" id="kDel">이 일정 삭제</button></div>
+      <div class="row" id="lessonActs" style="margin-top:10px;justify-content:flex-end" hidden><button class="linkbtn" id="lDel">이 레슨 삭제</button></div>
     </section>
   </section>
 
@@ -2355,6 +2365,7 @@ function startNewRound(){
 // 새 라운드 화면 열기. mode: hole(홀별 입력) · score(지난 기록: 홀별 타수만)
 function openSetup(mode,msgEl=$("homeMsg")){
   if(!rcol){msgEl.textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
+  setupKind="round"; lessonEdit=null; $("lMemo").value=""; $("lessonActs").hidden=true; paintKind();
   schedStart=null; schedEdit=null; schedMates=[]; $("sTime").value="07:00"; $("kMemo").value=""; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").value=""; $("sTee").innerHTML=`<option>${DEFAULT_TEE}</option>`;
   const last=doneRounds()[0]; if(last && !$("sClub").value) $("sClub").value=last.club;
   syncClears(); $("sGhost").value="best"; $("sMission").value=""; $("sMTarget").value="";
@@ -2497,15 +2508,15 @@ function rcHtml(r,best){const c=scoreOf(r); const [,m,d]=r.date.split("-"), st=m
       <span class="lend ${pb?"gold":""}" aria-label="${pb?"개인 최고 기록":"일반 라운드"}">${STAR}</span></button>`}
 const bestScore=()=>{const t=scoreRounds().map(r=>scoreOf(r).tot); return t.length?Math.min(...t):null};
 function renderRoundList(){
-  const all=doneRounds(), best=bestScore();
-  $("allToggle").hidden=all.length<=4; $("allToggle").textContent=`전체 ${all.length}라운드 ›`;
-  if(!all.length){$("roundList").innerHTML=`<div class="empty"><b>아직 기록한 라운드가 없습니다</b>아래 ＋ 버튼으로 시작하세요.</div>`;return}
-  $("roundList").innerHTML=all.slice(0,4).map(r=>rcHtml(r,best)).join("");
+  const all=doneRounds(), best=bestScore(), mix=withLessons(all,lessons);
+  $("allToggle").hidden=mix.length<=4; $("allToggle").textContent=`전체 ${all.length}라운드${lessons.length?` · 레슨 ${lessons.length}`:""} ›`;
+  if(!mix.length){$("roundList").innerHTML=`<div class="empty"><b>아직 기록한 라운드가 없습니다</b>아래 ＋ 버튼으로 시작하세요.</div>`;return}
+  $("roundList").innerHTML=mix.slice(0,4).map(x=>x.r?rcHtml(x.r,best):lessonHtml(x.l)).join("");
 }
 /* 전체 라운드 화면: 연도 선택 + 골프장·코스 검색 */
 let roundFrom="Home";
 function openAllRounds(){
-  const ys=[...new Set(doneRounds().map(r=>r.date.slice(0,4)))].sort().reverse(), cur=$("rlYear").value;
+  const ys=[...new Set([...doneRounds(),...lessons].map(r=>r.date.slice(0,4)))].sort().reverse(), cur=$("rlYear").value;
   $("rlYear").innerHTML=`<option value="">전체 연도</option>`+ys.map(y=>`<option value="${y}">${y}년</option>`).join("");
   $("rlYear").value=ys.includes(cur)?cur:"";
   renderAllRounds(); show("Rounds");
@@ -2514,21 +2525,22 @@ function renderAllRounds(){
   const y=$("rlYear").value, q=$("rlSearch").value.trim().toLowerCase().replace(/\s+/g,"");
   const hit=r=>!q||(r.club+courseTxt(r,"")).toLowerCase().replace(/\s+/g,"").includes(q);
   const rs=doneRounds().filter(r=>(!y||r.date.startsWith(y))&&hit(r));
+  const ls=lessons.filter(l=>(!y||l.date.startsWith(y))&&(!q||(l.club+(l.memo||"")).toLowerCase().replace(/\s+/g,"").includes(q)));
   const full=rs.filter(r=>!is9(r)).map(r=>scoreOf(r).tot).filter(t=>t!=null);
-  $("rlSummary").textContent=rs.length
-    ? `${rs.length}라운드`+(full.length?` · 18홀 평균 ${(full.reduce((a,b)=>a+b,0)/full.length).toFixed(1)} · 베스트 ${Math.min(...full)}`:"")
+  $("rlSummary").textContent=rs.length||ls.length
+    ? [rs.length?`${rs.length}라운드`+(full.length?` · 18홀 평균 ${(full.reduce((a,b)=>a+b,0)/full.length).toFixed(1)} · 베스트 ${Math.min(...full)}`:""):"", ls.length?`레슨 ${ls.length}회`:""].filter(Boolean).join(" · ")
     : "";
-  if(!rs.length){$("rlList").innerHTML=`<div class="empty"><b>조건에 맞는 라운드가 없습니다</b>연도나 검색어를 바꿔 보세요.</div>`;return}
+  if(!rs.length&&!ls.length){$("rlList").innerHTML=`<div class="empty"><b>조건에 맞는 라운드가 없습니다</b>연도나 검색어를 바꿔 보세요.</div>`;return}
   let h="", last="";   // 전체 연도일 때는 연도 머리글로 나눔
   const best=bestScore();
-  rs.forEach(r=>{const yy=r.date.slice(0,4); if(!y&&yy!==last){h+=`<div class="ygrp">${yy}</div>`;last=yy} h+=rcHtml(r,best)});
+  withLessons(rs,ls).forEach(x=>{const it=x.r||x.l, yy=it.date.slice(0,4); if(!y&&yy!==last){h+=`<div class="ygrp">${yy}</div>`;last=yy} h+=x.r?rcHtml(x.r,best):lessonHtml(x.l)});
   $("rlList").innerHTML=h;
 }
 $("allToggle").onclick=openAllRounds;
 $("rlYear").onchange=renderAllRounds;
 $("rlSearch").addEventListener("input",renderAllRounds);
-$("roundList").onclick=e=>{const b=e.target.closest("[data-id]");if(b){roundFrom="Home";openRound(b.dataset.id)}};
-$("rlList").onclick=e=>{const b=e.target.closest("[data-id]");if(b){roundFrom="Rounds";openRound(b.dataset.id)}};
+$("roundList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return editLesson(l.dataset.lesson);const b=e.target.closest("[data-id]");if(b){roundFrom="Home";openRound(b.dataset.id)}};
+$("rlList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return editLesson(l.dataset.lesson);const b=e.target.closest("[data-id]");if(b){roundFrom="Rounds";openRound(b.dataset.id)}};
 $("roundBack").onclick=()=>{ if(roundFrom==="Rounds") openAllRounds(); else if(roundFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} };
 const leaveRound=()=>{ if(roundFrom==="Rounds") openAllRounds(); else if(roundFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} };
 
@@ -2621,6 +2633,7 @@ async function resolveCourse(sel, club, newName, fallback){
   return {courseId:ref.id,course:name,pars:[...DEFAULT_PARS]};
 }
 $("startBtn").onclick=async()=>{
+  if(setupKind==="lesson") return saveLesson();
   addMate();
   if($("sDate").value>today()) return saveSched();
   const date=$("sDate").value, club=$("sClub").value.trim(), mates=[...schedMates], mt=mates.length?{mates}:{};
@@ -2666,6 +2679,54 @@ $("startBtn").onclick=async()=>{
   $("startBtn").disabled=false;
 };
 
+/* ---------- 필드 레슨: 날짜·골프장·메모만 ----------
+   라운드와 섞이지 않게 따로 저장(users/{uid}/lessons) → 스코어·통계·배지·고스트에는 전혀 들어가지 않는다.
+   새 라운드 화면 맨 위 '라운드 | 필드 레슨'으로 고르고, 기록 목록에는 날짜순으로 함께 보인다. */
+let lcol=null, lessons=[], lessonEdit=null, setupKind="round";
+const sortedLessons=()=>[...lessons].sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
+function paintKind(){
+  const ls=setupKind==="lesson";
+  [...$("kindSeg").children].forEach(b=>b.classList.toggle("on",b.dataset.k===setupKind));
+  $("scrSetup").classList.toggle("lesson",ls);
+  $("schedActs").hidden=ls||!schedEdit; $("lessonActs").hidden=!ls||!lessonEdit;
+}
+$("kindSeg").onclick=e=>{const b=e.target.closest("button"); if(!b||b.dataset.k===setupKind) return;
+  setupKind=b.dataset.k; $("setupMsg").textContent=""; paintKind(); updSchedMode()};
+async function saveLesson(){
+  const date=$("sDate").value, club=$("sClub").value.trim(), memo=$("lMemo").value.trim();
+  if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
+  if(!lcol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
+  const old=lessonEdit&&lessons.find(y=>y.id===lessonEdit);
+  const body={date,club,memo,createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
+  $("startBtn").disabled=true;
+  try{
+    if(old){ await lcol.doc(old.id).set(body); lessons=lessons.map(y=>y.id===old.id?{id:old.id,...body}:y) }
+    else { const ref=await lcol.add(body); lessons=[...lessons.filter(y=>y.id!==ref.id),{id:ref.id,...body}] }
+    lessonEdit=null; show("Home"); renderHome();
+  }catch(e){$("setupMsg").textContent="저장하지 못했습니다: "+(e.message||e.code)}
+  $("startBtn").disabled=false;
+}
+function editLesson(id){
+  const x=lessons.find(y=>y.id===id); if(!x) return;
+  openSetup("hole"); if($("scrSetup").hidden) return;
+  setupKind="lesson"; lessonEdit=x.id;
+  $("sDate").value=x.date; $("sClub").value=x.club; $("lMemo").value=x.memo||""; syncClears();
+  $("lDel").textContent="이 레슨 삭제"; $("lDel").dataset.ask=""; paintKind(); updSchedMode();
+}
+$("lDel").onclick=()=>{
+  if($("lDel").dataset.ask!=="1"){ $("lDel").dataset.ask="1"; $("lDel").textContent="한 번 더 누르면 삭제돼요"; return }
+  $("lDel").dataset.ask=""; const id=lessonEdit; if(!id) return;
+  lessons=lessons.filter(y=>y.id!==id); if(lcol) lcol.doc(id).delete(); lessonEdit=null; show("Home"); renderHome();
+};
+// 기록 목록의 레슨 한 줄: 점수 자리에 '레슨', 아래 줄에 메모 첫 줄
+function lessonHtml(x){ const [,m,d]=x.date.split("-"), first=(x.memo||"").split("\n")[0].trim();
+  return `<button class="lrow" data-lesson="${x.id}"><span class="ltile" style="background:${clubColor(x.club)}">${esc(clubAbbr(x.club))}</span>
+      <span class="lmain"><b>${esc(x.club)}<em class="tg">필드 레슨</em></b><small>${esc([`${m}.${d}`,first].filter(Boolean).join(" · "))}</small></span>
+      <span class="lend" aria-hidden="true"></span></button>`}
+// 라운드 + 레슨을 날짜순(최근 먼저)으로 합친 목록
+function withLessons(rs,ls){ const a=[...rs.map(r=>({r})),...ls.map(l=>({l}))];
+  return a.sort((x,y)=>{const p=x.r||x.l, q=y.r||y.l; return q.date.localeCompare(p.date)||(q.createdAt||0)-(p.createdAt||0)}) }
+
 /* ---------- 골프 일정: 몇 주 전에 잡힌 라운드 (날짜·티 시각·골프장·코스·동반자) ----------
    따로 화면 없이 '새 라운드'(가운데 ＋)에서 날짜를 미래로 고르면 일정 저장, 오늘이면 그대로 라운드 시작.
    홈 맨 위에 가장 가까운 일정 D-day 카드, 당일엔 '라운드 시작'으로 설정이 채워진 채 바로 1번 홀.
@@ -2698,6 +2759,9 @@ $("schedBox").onclick=e=>{
 setInterval(()=>{ if(!$("scrHome").hidden&&scheds.length) renderSched() },60000);   // 당일 '○분 남음'
 // 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식·고스트·미션 숨김, 티 시각·메모 보임, 버튼 '일정 저장')
 function updSchedMode(){
+  if(setupKind==="lesson"){ $("scrSetup").classList.remove("fut");
+    $("startBtn").textContent=lessonEdit?"레슨 수정 저장":"레슨 저장";
+    if(!$("scrSetup").hidden) $("topTitle").textContent="필드 레슨"; return }
   const fut=$("sDate").value>today();
   if(fut&&setupMode!=="hole") return $("modeSeg").querySelector('[data-m="hole"]').click();   // → 다시 여기로
   $("scrSetup").classList.toggle("fut",fut);
@@ -4506,7 +4570,7 @@ async function seedCourses(uid,force=false){
 function start(user){
   unsubs.forEach(u=>u()); unsubs=[];
   const base=`users/${user.uid}`; curUid=user.uid;
-  rcol=colApi(base+"/rounds"); ccol=colApi(base+"/courses"); scol=colApi(base+"/schedules");
+  rcol=colApi(base+"/rounds"); ccol=colApi(base+"/courses"); scol=colApi(base+"/schedules"); lcol=colApi(base+"/lessons");
   userName=(user.displayName||"").trim().split(/\s+/)[0]||"";
   const ini=(user.displayName||user.email||"?").trim().charAt(0).toUpperCase();
   $("avatar2").textContent=ini;
@@ -4531,6 +4595,11 @@ function start(user){
     all.filter(x=>x.date<t).forEach(x=>scol.doc(x.id).delete());   // 날짜가 지난 일정은 저절로 지운다
     scheds=all.filter(x=>x.date>=t);
     if(!$("scrHome").hidden) renderSched();
+  },()=>{}));
+  unsubs.push(lcol.onSnapshot(snap=>{
+    lessons=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.date&&x.club);
+    if(!$("scrHome").hidden) renderHome();
+    if(!$("scrRounds").hidden) renderAllRounds();
   },()=>{}));
   unsubs.push(onSnapshot(doc(fs,"users",user.uid,"settings","app"),snap=>{
     settings=snap.exists()?snap.data():{}; renderSettings();
@@ -4920,7 +4989,7 @@ $("delAcctBtn").onclick=()=>{
     $("delGo").disabled=true; $("ovClose").disabled=true; msg("지우는 중…");
     try{
       const refs=[];
-      for(const c of ["rounds","courses","schedules","settings"]) (await getDocsFromServer(collection(fs,"users",uid,c))).docs.forEach(d=>refs.push(d.ref));
+      for(const c of ["rounds","courses","schedules","lessons","settings"]) (await getDocsFromServer(collection(fs,"users",uid,c))).docs.forEach(d=>refs.push(d.ref));
       for(let i=0;i<refs.length;i+=400){ const b=writeBatch(fs); refs.slice(i,i+400).forEach(r=>b.delete(r)); await b.commit(); }
       for(const r of myReqs) await deleteDoc(doc(fs,"requests",r.id)).catch(()=>{});
       await deleteDoc(doc(fs,"users",uid));
@@ -4944,7 +5013,7 @@ function bootInner(){
   getRedirectResult(auth).catch(e=>{ $("loginMsg").textContent=authErr(e); });
   onAuthStateChanged(auth,user=>{
     if(user){ start(user); }
-    else { unsubs.forEach(u=>u()); unsubs=[]; rcol=null; ccol=null; scol=null; curUid=null; rounds=[]; courses=[]; scheds=[]; cur=null; settings={};
+    else { unsubs.forEach(u=>u()); unsubs=[]; rcol=null; ccol=null; scol=null; lcol=null; curUid=null; rounds=[]; courses=[]; scheds=[]; lessons=[]; cur=null; settings={};
       setSync("","로그인 필요"); show("Login"); splashDone(); }
   });
   $("loginBtn").onclick=async()=>{

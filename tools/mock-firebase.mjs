@@ -8,6 +8,7 @@ const S = window.__MOCK || (window.__MOCK = (() => {
   (seed.courses || []).forEach(c => { const {id, ...b} = c; data.set(base + "/courses/" + id, b) });
   data.set(base + "/settings/app", seed.settings || {});
   (seed.schedules || []).forEach(c => { const {id, ...b} = c; data.set(base + "/schedules/" + id, b) });   // 골프 일정
+  (seed.lessons || []).forEach(c => { const {id, ...b} = c; data.set(base + "/lessons/" + id, b) });   // 필드 레슨
   (seed.errors || []).forEach(c => { const {id, ...b} = c; data.set("errors/" + id, b) });   // 오류 기록
   (seed.requests || []).forEach(r => { const {id, ...b} = r; data.set("requests/" + id, b) });   // 요청함
   if (seed.admin) data.set("admins/" + U, {});
