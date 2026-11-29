@@ -914,6 +914,12 @@ h3.sub3{padding:22px 20px 0;margin:0;font-size:17px;font-weight:700}
 .phead>div{position:absolute;left:20px;right:20px;bottom:14px;color:#fff;z-index:1}
 .phead h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-0.045em;line-height:1.2}
 .phead p{margin:2px 0 0;font-size:14.5px;font-weight:500;opacity:.9}
+/* 분석·배지·코스 머리: 얇은 사진 띠 (홈은 표지라 큰 사진 그대로) */
+#scrStats .phead,#scrBadges .phead,#scrCourses .phead{height:68px;border-radius:20px}
+#scrStats .phead img,#scrBadges .phead img,#scrCourses .phead img{object-position:50% 50%}
+#scrStats .phead::after,#scrBadges .phead::after,#scrCourses .phead::after{background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.1) 60%,rgba(0,0,0,0) 100%)}
+#scrStats .phead>div,#scrBadges .phead>div,#scrCourses .phead>div{bottom:auto;top:50%;transform:translateY(-50%)}
+#scrStats .phead h1,#scrBadges .phead h1,#scrCourses .phead h1{font-size:24px;letter-spacing:-0.03em}
 .rchips{display:flex;gap:8px;padding:0 2px 6px;overflow-x:auto;scrollbar-width:none}
 .rchips button{flex:none;height:38px;min-height:38px;padding:0 16px;border-radius:19px;background:var(--card);color:var(--t2);font-size:14.5px;font-weight:600}
 .rchips button.on{background:var(--t1);color:var(--card);font-weight:700}
