@@ -59,7 +59,7 @@
   --under:#2D74E6; --under-fill:#3182F6; --under-soft:#E8F1FE;
   --over:#E5671E; --bogey:#FFB37A; --bogey-text:#C2540F; --bogey-soft:#FFF0E6; --double:#F2683C; --triple:#D8323C; --triple-soft:#FDECEC;
   --gold:#FFC800; --gold-num:#F5C451; --gold-soft:#FFF6D6; --gold-text:#B38600;
-  --notice-bg:#EEEBFF; --notice-bg2:#F3F1FF; --notice-text:#5B4FD6; --notice-icon:#6E5BFF;
+  --notice-bg:#E6F6ED; --notice-bg2:#EEF9F2; --notice-text:#0A7A47; --notice-icon:#12B76A;
   --tab:rgba(255,255,255,.96); --tab-shadow:0 8px 28px rgba(0,0,0,.10),0 0 0 .5px rgba(0,0,0,.05);
   /* 유리(Figma iOS 26 Liquid Glass 값을 버튼 크기에 맞춰 줄임): 흰 30% + 네 방향 안쪽 빛 테두리 + 아래 그림자 */
   --glass:rgba(255,255,255,.2); --glass-on:rgba(25,31,40,.72); --glass-ink-on:#fff; --glass-pill:rgba(0,0,0,.06);
@@ -80,7 +80,7 @@
   --under:#4D9BFF; --under-fill:#4D9BFF; --under-soft:rgba(77,155,255,.16);
   --over:#FF8A3D; --bogey-text:#FFB37A; --bogey-soft:rgba(255,138,61,.16); --triple-soft:rgba(216,50,60,.2);
   --gold-soft:rgba(245,196,81,.16); --gold-text:#F5C451;
-  --notice-bg:rgba(124,108,255,.16); --notice-bg2:rgba(124,108,255,.16); --notice-text:#B8AEFF; --notice-icon:#9A8CFF;
+  --notice-bg:rgba(18,183,106,.15); --notice-bg2:rgba(18,183,106,.12); --notice-text:#5FE0A2; --notice-icon:#3DD68C;
   --tab:rgba(36,36,42,.94); --tab-shadow:0 8px 28px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.06);
   --glass:rgba(255,255,255,.08); --glass-on:rgba(255,255,255,.76); --glass-ink-on:#111; --glass-pill:rgba(255,255,255,.12);
   --glass-edge:inset 0 2px 6px rgba(255,255,255,.12),inset 0 -4px 10px rgba(0,0,0,.3),inset 0 -1px 2px rgba(0,0,0,.25); --glass-rim:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.16) 22%,rgba(255,255,255,0) 48%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.26) 100%);
@@ -95,7 +95,7 @@
   --under:#4D9BFF; --under-fill:#4D9BFF; --under-soft:rgba(77,155,255,.16);
   --over:#FF8A3D; --bogey-text:#FFB37A; --bogey-soft:rgba(255,138,61,.16); --triple-soft:rgba(216,50,60,.2);
   --gold-soft:rgba(245,196,81,.16); --gold-text:#F5C451;
-  --notice-bg:rgba(124,108,255,.16); --notice-bg2:rgba(124,108,255,.16); --notice-text:#B8AEFF; --notice-icon:#9A8CFF;
+  --notice-bg:rgba(18,183,106,.15); --notice-bg2:rgba(18,183,106,.12); --notice-text:#5FE0A2; --notice-icon:#3DD68C;
   --tab:rgba(36,36,42,.94); --tab-shadow:0 8px 28px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.06);
   --glass:rgba(255,255,255,.08); --glass-on:rgba(255,255,255,.76); --glass-ink-on:#111; --glass-pill:rgba(255,255,255,.12);
   --glass-edge:inset 0 2px 6px rgba(255,255,255,.12),inset 0 -4px 10px rgba(0,0,0,.3),inset 0 -1px 2px rgba(0,0,0,.25); --glass-rim:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.16) 22%,rgba(255,255,255,0) 48%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.26) 100%);
@@ -423,7 +423,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .tgl input:checked::after{left:21px}
 .bar.top .k{color:var(--accent);font-weight:700}
 .bar.top .t i{background:var(--over)}
-.bar.etc .t i{background:var(--line)}
+.bar.etc .t i{background:var(--t4);opacity:.45}
 .rx{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--accent-soft);font-size:13.5px;line-height:1.5}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(8,16,12,.62);display:grid;place-items:center;padding:16px}
 .ov canvas.cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -493,7 +493,7 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .lrow{display:flex;align-items:center;gap:14px;width:100%;padding:13px 14px;border-radius:16px;background:transparent;text-align:left;font-weight:500;min-height:0}
 .lrow:active{background:var(--fill)}
 .ltile{width:50px;height:50px;border-radius:17px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;background:var(--fill)}
-.ltile.gray{color:var(--t1)} .ltile small{font-size:11px;font-weight:600;color:var(--t4)}
+.ltile.gray{color:var(--t1)} .lrow .ltile:not(.sm){color:var(--t2);box-shadow:inset 0 0 0 1px var(--line2)} .ltile small{font-size:11px;font-weight:600;color:var(--t4)}
 .ltile.sm{width:46px;height:46px;border-radius:16px}
 .lmain{flex:1;min-width:0}
 .lmain b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1081,6 +1081,11 @@ div.grow:active{background:none}
 .glist .grow.danger{box-shadow:none;background:none;border:0}
 .glist .grow.danger:active{background:var(--fill)}
 .ghead{margin-top:18px}
+details.fine{margin:10px 0 0;font-size:12.5px;color:var(--t4)}
+details.fine summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:32px;font-weight:600;color:var(--t4)}
+details.fine summary::-webkit-details-marker{display:none}
+details.fine[open] summary{color:var(--t3)}
+details.fine p{margin:2px 0 0;line-height:1.55;color:var(--t3);font-size:12.5px}
 .calpick{display:grid;gap:10px;margin-top:4px}
 .calbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;border-radius:16px;background:var(--fill);color:var(--t1);text-decoration:none;min-height:44px;text-align:left}
 .calbtn b{font-size:16px;font-weight:700}
@@ -2471,10 +2476,12 @@ function renderYearly(){
 
 
 // 골프장 타일: 이름 앞 2–3글자 + 이름으로 고정 배정한 색
+// 계산 기준 같은 작은 설명은 평소 접어 두고 "ⓘ 기준"을 눌러 펼친다
+const fine=(t,lab="기준")=>`<details class="fine"><summary>ⓘ ${lab}</summary><p>${t}</p></details>`;
 const TILE_COLORS=["#0E9A5A","#3182F6","#6E5BFF","#F2683C","#00A7B5"];
 function clubAbbr(c){ const n=String(c||"").replace(/\s*(CC|GC|C\.C|G\.C|컨트리클럽|골프클럽|골프장|골프앤리조트|리조트)\s*$/i,"").trim().split(/\s+/)[0]||String(c||"");
   return n.length<=3?n:n.slice(0,2) }
-function clubColor(c){ let h=0; for(const ch of String(c||"")) h=(h*31+ch.charCodeAt(0))>>>0; return TILE_COLORS[h%TILE_COLORS.length] }
+function clubColor(c){ return "var(--card)" }   // 예전엔 골프장마다 다른 색 → 화면이 산만해서 한 가지로
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 function rcHtml(r,best){const c=scoreOf(r); const [,m,d]=r.date.split("-"), st=missionState(r), pb=best!=null&&!is9(r)&&c.tot===best;
   const tags=(is9(r)?`<em class="tg">9홀</em>`:"")+(r.demo?`<em class="tg">예시</em>`:"")+(st?`<em class="tg ${st.ok?"ok":"no"}">미션 ${st.ok?"성공":"실패"}</em>`:"");
@@ -2973,7 +2980,7 @@ function renderWxStats(){
   if(!rounds.some(r=>clubXY(r.club))){ box.hidden=true; return }
   box.hidden=false;
   const left=wxNeed().length, er=wxErrGet();
-  const st=wxFilling?"그날 날씨를 받는 중이에요…":er?`날씨를 받지 못했어요 (${esc(er.m)})`:left?`날씨를 아직 못 받은 라운드 ${left}개`:"";
+  const st=wxFilling?"그날 날씨를 받는 중이에요…":er?(isAdmin?`날씨를 받지 못했어요 (${esc(er.m)})`:`일부 라운드의 날씨를 아직 못 받았어요`):left?`날씨를 아직 못 받은 라운드 ${left}개`:"";
   const retry=left&&!wxFilling?`<button class="linkbtn acc" id="wxRetry" style="padding-left:0">다시 받기</button>`:"";
   if(rs.length<3){ box.innerHTML=`<h2>날씨별 스코어</h2><p class="note" style="margin:0">이 기간에 날씨가 붙은 18홀 라운드가 3개 이상이면 보여요 (지금 ${rs.length}개). 위치를 아는 골프장만 들어가요.</p>${st?`<p class="note" style="margin:8px 0 0">${st}</p>`:""}${retry}`;
     if($("wxRetry")) $("wxRetry").onclick=()=>{ wxErrSet(null); fillWeather(true); renderWxStats() }; return }
@@ -2992,7 +2999,7 @@ function renderWxStats(){
   html=html.replace(/<div class="wsec">[^<]*<\/div>(?=<div class="wsec">|$)/g,"");
   const ins=worst&&worst.d>=1?`${worst.g[5]} 가장 약해요 — ${worst.g[6]} 평균 <b>+${worst.d.toFixed(1)}타</b>`:"날씨를 크게 타지 않아요 — 어느 날씨든 평균과 1타 안쪽";
   box.innerHTML=`<h2>날씨별 스코어 <small>내 평균 ${all.toFixed(1)} · ${rs.length}라운드</small></h2>${html}
-    <p class="wins">${ins}</p><p class="note" style="margin:8px 0 0">티오프부터 5시간 날씨 기준 (시각을 모르면 오전 7시) · 위치를 아는 골프장만 · 고른 기간 · Open-Meteo</p>${st?`<p class="note" style="margin:6px 0 0">${st}</p>`:""}${retry}`;
+    <p class="wins">${ins}</p>${fine("티오프부터 5시간 날씨 기준 (시각을 모르면 오전 7시) · 위치를 아는 골프장만 · 고른 기간 · 날씨 Open-Meteo")}${st?`<p class="note" style="margin:6px 0 0">${st}</p>`:""}${retry}`;
   if($("wxRetry")) $("wxRetry").onclick=()=>{ wxErrSet(null); fillWeather(true); renderWxStats() };
 }
 
@@ -3571,7 +3578,7 @@ function teeShotView(L,H,R,sh){
       <text x="990" y="110" class="p${zm==="r"?" miss":""}">${R}%</text><text x="990" y="160">오른쪽 러프</text></g>
     <g filter="url(#tsds)">${trails}</g><g class="tag" filter="url(#tsds)">${tags}</g></svg></div>
     <div class="tsfw">${shots.map(([k])=>{const [,nm,,fw]=by[k];return `<div class="${tone(k)}"><b>${nm}</b><span>${fw}</span></div>`}).join("")}</div>
-    <p class="sbnote">구질 아래 숫자 = 그 구질일 때 페어웨이 적중률</p>`;
+    ${fine("구질 아래 숫자는 그 구질일 때 페어웨이 적중률이에요.")}`;
 }
 /* ---------- COURSES: 골프장 목록 → 골프장별 홀 파 확인·수정 ---------- */
 let clubSel=null;
@@ -4120,7 +4127,7 @@ function renderBadges(){
   const cell=(id,b,on,foot,prog)=>`<button class="bm" data-b="${id}">${medalSvg(id,on)}<b>${b.name}</b><small>${foot}</small>${prog!=null?`<i class="bprog"><i style="width:${Math.round(prog*100)}%"></i></i>`:""}</button>`;
   const lastPb=pbs[pbs.length-1];
   $("badgeBox").innerHTML=`<div class="bhead"><b>${k}</b><span>/ ${BADGE_LIST.length+1} 획득</span>
-      <p class="note">스코어·버디·스윙 교정 목표나 라운드 미션을 달성하면 메달이 모입니다. 메달을 누르면 자세히 볼 수 있어요.</p></div>`+
+      ${fine("스코어·버디·스윙 교정 목표나 라운드 미션을 달성하면 메달이 모여요. 메달을 누르면 자세히 볼 수 있어요.","배지란?")}</div>`+
     BADGES.map(([cat])=>`<section><h2 class="bcat">${cat}</h2><div class="bmgrid">${
       (cat==="스코어"?cell("pb",PB_BADGE,pbs.length>0,lastPb?`${pbs.length}회 · ${best}타`:"미획득",null):"")+
       BADGE_LIST.filter(b=>b.cat===cat).map(b=>{ const g=got[b.id], goal=BADGE_GOAL[b.id];
@@ -4279,10 +4286,10 @@ function renderLoss(full){
   const max=Math.max(...L.items.map(x=>x.v),L.etc,0.1);
   const row=(x,cls)=>`<div class="bar ${cls}"><div class="k">${x.label}</div><div class="t"><i style="width:${x.v/max*100}%"></i></div><div class="v">${x.v.toFixed(1)}타</div></div>`;
   const avgD=p=>{const a=L.hs.filter(h=>h.par===p);return a.length?a.reduce((s,h)=>s+h.d,0)/a.length:null};
-  $("lossBox").innerHTML=`<div class="bars">${L.items.map(x=>row(x,L.top===x?"top":"")).join("")}${L.etc>0.05?row({label:"기타",v:L.etc},"etc"):""}</div>
+  $("lossBox").innerHTML=`<div class="bars">${L.items.map(x=>row(x,L.top===x?"top":"")).join("")}${L.etc>0.05?row({label:"기타 (숏게임 등)",v:L.etc},"etc"):""}</div>
     ${L.top?`<div class="rx"><b>1위 ${L.top.label} · 라운드당 ${L.top.v.toFixed(1)}타</b><br>${LOSS_RX[L.top.k]}</div>`:""}
     <div class="kv" style="margin-top:14px">${[3,4,5].map(p=>`<div><b>${sg1(avgD(p))}</b><span>파${p} 평균 (파 대비)</span></div>`).join("")}</div>
-    <p class="note" style="margin:10px 0 0">라운드당 평균 ${sg1(L.over)}타 중 · 홀별 기록 ${L.n}라운드 기준 · 근사치입니다. 항목끼리 일부 겹칠 수 있어요 (기타 = 어프로치·숏게임 등 나머지)</p>`;
+    ${fine(`라운드당 평균 ${sg1(L.over)}타 중 · 홀별 기록 ${L.n}라운드 기준 · 근사치예요. 항목끼리 일부 겹칠 수 있어요. 기타는 어프로치·숏게임 등 나머지예요.`)}`;
 }
 // 구질 추이: 구질을 기록한 최근 10라운드의 슬라이스·훅·스트레이트+드로우 비율 (스윙 교정 효과 확인용)
 function renderShapeTrend(){
@@ -4832,7 +4839,7 @@ $("guideBtn").onclick=()=>guideOv(false);
 function guideOv(first){
   const hd=()=>isRighty()?"R":"L";
   showOv(`<div class="ovcard sheet guide">
-    <div class="gtop"><h2>${first?`${userName?userName+"님, ":""}반가워요 ⛳`:"라운드 기록하는 법"}</h2><button class="iconbtn" id="gX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="gtop"><h2>${first?`${userName?userName+"님, ":""}반가워요`:"라운드 기록하는 법"}</h2><button class="iconbtn" id="gX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="gbody" id="gBody">
       ${first?`<p class="glead">라운드 기록하는 법을 1분이면 볼 수 있어요. 아래로 넘겨 보세요.</p>
       <div class="handrow gcard"><span>먼저, 치는 방향<small>구질 버튼 순서가 바뀌어요 · 더보기에서 언제든 변경</small></span>
