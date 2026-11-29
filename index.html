@@ -1081,11 +1081,6 @@ div.grow:active{background:none}
 .glist .grow.danger{box-shadow:none;background:none;border:0}
 .glist .grow.danger:active{background:var(--fill)}
 .ghead{margin-top:18px}
-details.fine{margin:10px 0 0;font-size:12.5px;color:var(--t4)}
-details.fine summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:32px;font-weight:600;color:var(--t4)}
-details.fine summary::-webkit-details-marker{display:none}
-details.fine[open] summary{color:var(--t3)}
-details.fine p{margin:2px 0 0;line-height:1.55;color:var(--t3);font-size:12.5px}
 .calpick{display:grid;gap:10px;margin-top:4px}
 .calbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;border-radius:16px;background:var(--fill);color:var(--t1);text-decoration:none;min-height:44px;text-align:left}
 .calbtn b{font-size:16px;font-weight:700}
@@ -2476,8 +2471,6 @@ function renderYearly(){
 
 
 // 골프장 타일: 이름 앞 2–3글자 + 이름으로 고정 배정한 색
-// 계산 기준 같은 작은 설명은 평소 접어 두고 "ⓘ 기준"을 눌러 펼친다
-const fine=(t,lab="기준")=>`<details class="fine"><summary>ⓘ ${lab}</summary><p>${t}</p></details>`;
 const TILE_COLORS=["#0E9A5A","#3182F6","#6E5BFF","#F2683C","#00A7B5"];
 function clubAbbr(c){ const n=String(c||"").replace(/\s*(CC|GC|C\.C|G\.C|컨트리클럽|골프클럽|골프장|골프앤리조트|리조트)\s*$/i,"").trim().split(/\s+/)[0]||String(c||"");
   return n.length<=3?n:n.slice(0,2) }
@@ -2999,7 +2992,7 @@ function renderWxStats(){
   html=html.replace(/<div class="wsec">[^<]*<\/div>(?=<div class="wsec">|$)/g,"");
   const ins=worst&&worst.d>=1?`${worst.g[5]} 가장 약해요 — ${worst.g[6]} 평균 <b>+${worst.d.toFixed(1)}타</b>`:"날씨를 크게 타지 않아요 — 어느 날씨든 평균과 1타 안쪽";
   box.innerHTML=`<h2>날씨별 스코어 <small>내 평균 ${all.toFixed(1)} · ${rs.length}라운드</small></h2>${html}
-    <p class="wins">${ins}</p>${fine("티오프부터 5시간 날씨 기준 (시각을 모르면 오전 7시) · 위치를 아는 골프장만 · 고른 기간 · 날씨 Open-Meteo")}${st?`<p class="note" style="margin:6px 0 0">${st}</p>`:""}${retry}`;
+    <p class="wins">${ins}</p>${st?`<p class="note" style="margin:6px 0 0">${st}</p>`:""}${retry}`;
   if($("wxRetry")) $("wxRetry").onclick=()=>{ wxErrSet(null); fillWeather(true); renderWxStats() };
 }
 
@@ -3578,7 +3571,7 @@ function teeShotView(L,H,R,sh){
       <text x="990" y="110" class="p${zm==="r"?" miss":""}">${R}%</text><text x="990" y="160">오른쪽 러프</text></g>
     <g filter="url(#tsds)">${trails}</g><g class="tag" filter="url(#tsds)">${tags}</g></svg></div>
     <div class="tsfw">${shots.map(([k])=>{const [,nm,,fw]=by[k];return `<div class="${tone(k)}"><b>${nm}</b><span>${fw}</span></div>`}).join("")}</div>
-    ${fine("구질 아래 숫자는 그 구질일 때 페어웨이 적중률이에요.")}`;
+    `;
 }
 /* ---------- COURSES: 골프장 목록 → 골프장별 홀 파 확인·수정 ---------- */
 let clubSel=null;
@@ -4127,7 +4120,7 @@ function renderBadges(){
   const cell=(id,b,on,foot,prog)=>`<button class="bm" data-b="${id}">${medalSvg(id,on)}<b>${b.name}</b><small>${foot}</small>${prog!=null?`<i class="bprog"><i style="width:${Math.round(prog*100)}%"></i></i>`:""}</button>`;
   const lastPb=pbs[pbs.length-1];
   $("badgeBox").innerHTML=`<div class="bhead"><b>${k}</b><span>/ ${BADGE_LIST.length+1} 획득</span>
-      ${fine("스코어·버디·스윙 교정 목표나 라운드 미션을 달성하면 메달이 모여요. 메달을 누르면 자세히 볼 수 있어요.","배지란?")}</div>`+
+      </div>`+
     BADGES.map(([cat])=>`<section><h2 class="bcat">${cat}</h2><div class="bmgrid">${
       (cat==="스코어"?cell("pb",PB_BADGE,pbs.length>0,lastPb?`${pbs.length}회 · ${best}타`:"미획득",null):"")+
       BADGE_LIST.filter(b=>b.cat===cat).map(b=>{ const g=got[b.id], goal=BADGE_GOAL[b.id];
@@ -4289,7 +4282,7 @@ function renderLoss(full){
   $("lossBox").innerHTML=`<div class="bars">${L.items.map(x=>row(x,L.top===x?"top":"")).join("")}${L.etc>0.05?row({label:"기타 (숏게임 등)",v:L.etc},"etc"):""}</div>
     ${L.top?`<div class="rx"><b>1위 ${L.top.label} · 라운드당 ${L.top.v.toFixed(1)}타</b><br>${LOSS_RX[L.top.k]}</div>`:""}
     <div class="kv" style="margin-top:14px">${[3,4,5].map(p=>`<div><b>${sg1(avgD(p))}</b><span>파${p} 평균 (파 대비)</span></div>`).join("")}</div>
-    ${fine(`라운드당 평균 ${sg1(L.over)}타 중 · 홀별 기록 ${L.n}라운드 기준 · 근사치예요. 항목끼리 일부 겹칠 수 있어요. 기타는 어프로치·숏게임 등 나머지예요.`)}`;
+    `;
 }
 // 구질 추이: 구질을 기록한 최근 10라운드의 슬라이스·훅·스트레이트+드로우 비율 (스윙 교정 효과 확인용)
 function renderShapeTrend(){
