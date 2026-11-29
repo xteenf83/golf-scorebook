@@ -80,5 +80,10 @@ export function makeSeed(scenario = "full") {
       mission: { type: "slice", target: 3 }, ghost: { front: { roundId: rounds.find(r => r.date === "2026-10-09").id, half: "front", label: "2026.10.09 베스트" }, back: null },
       createdAt: NOW - 3 * 3600e3, updatedAt: NOW - 13 * 3600e3 });
   }
-  return { rounds, courses, settings: {}, user: { coursesSeedVersion: 99 } };
+  // 필드 레슨 (라운드와 따로 저장, 스코어 없음)
+  const lessons = scenario === "empty" ? [] : [
+    { id: "l1", date: "2026-10-16", club: "서원힐스CC", memo: "어드레스 때 오른쪽 어깨 내리기. 백스윙 탑에서 잠깐 멈췄다가 내려오기.\n벙커: 공 뒤 3cm, 페이스 열고 끝까지 피니시.", createdAt: NOW - 3 * 864e5, updatedAt: NOW - 3 * 864e5 },
+    { id: "l2", date: "2026-09-20", club: "오크밸리CC", memo: "어프로치 거리감 — 30m는 허리 높이 스윙", createdAt: NOW - 40 * 864e5, updatedAt: NOW - 40 * 864e5 },
+  ];
+  return { rounds, courses, lessons, settings: {}, user: { coursesSeedVersion: 99 } };
 }
