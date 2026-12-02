@@ -501,8 +501,8 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .ltile{width:50px;height:50px;border-radius:17px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;background:var(--fill)}
 .ltile.gray{color:var(--t1)} .lrow .ltile:not(.sm){color:var(--t2);box-shadow:inset 0 0 0 1px var(--line2)} .ltile small{font-size:11px;font-weight:600;color:var(--t4)}
 /* 날짜 타일: 위 월(연하게) · 아래 일(진하게), 굵은 블록 숫자 */
-.dtile svg{width:32px;height:44px;overflow:visible}
-.dtile path{fill:none;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+.dtile svg{width:34.3px;height:40px;overflow:visible}
+.dtile path{fill:none;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
 .dtile .dm{stroke:var(--brand);stroke-opacity:.4} .dtile .dd{stroke:var(--brand)}
 .ltile.sm{width:46px;height:46px;border-radius:16px}
 .lmain{flex:1;min-width:0}
@@ -2523,13 +2523,15 @@ function clubAbbr(c){ const n=String(c||"").replace(/\s*(CC|GC|C\.C|G\.C|컨트�
 function clubColor(c){ return "var(--card)" }   // 예전엔 골프장마다 다른 색 → 화면이 산만해서 한 가지로
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 // 기록 목록 앞 날짜 타일: 둥근 네모에 위 월, 아래 일 (두 자리 굵은 숫자)
-// 숫자는 굵은 각진 블록 글꼴을 SVG 선으로 직접 그린다 (바깥 모서리만 둥글게)
-const DIG={0:"M1.8 1.8H8.2V12.2H1.8Z",1:"M1.8 1.8H6.2V12.2",2:"M1.8 1.8H8.2V7H1.8V12.2H8.2",3:"M1.8 1.8H8.2V12.2H1.8M3.6 7H8.2",
-  4:"M1.8 1.8V7H8.2M8.2 1.8V12.2",5:"M8.2 1.8H1.8V7H8.2V12.2H1.8",6:"M8.2 1.8H1.8V12.2H8.2V7H1.8",7:"M1.8 1.8H8.2V12.2",
-  8:"M1.8 1.8H8.2V12.2H1.8ZM1.8 7H8.2",9:"M8.2 7H1.8V1.8H8.2V12.2H1.8"};
-const digRow=(t,y,cls)=>[...t].map((c,i)=>`<path class="${cls}" transform="translate(${i*12} ${y})" d="${DIG[c]}"/>`).join("");
+// 숫자는 굵은 블록 글꼴을 SVG 선으로 직접 그린다: 좁게 그린 뒤 가로로 DK배 늘려서 세로 획만 굵게(가로 획은 얇게)
+const DK=2.1, DT=2.3, DW=12.5, DG=.9;   // 늘리는 배율 · 선 굵기 · 숫자 폭 · 숫자 사이
+const DIG=(()=>{ const w=DW/DK, l=DT/2, r=+(w-DT/2).toFixed(3), T=DT/2, B=14-DT/2, M=7, s1=+(l+(r-l)*.62).toFixed(3), s3=+(l+(r-l)*.3).toFixed(3);
+  return {0:`M${l} ${T}H${r}V${B}H${l}Z`,1:`M${l} ${T}H${s1}V${B}`,2:`M${l} ${T}H${r}V${M}H${l}V${B}H${r}`,3:`M${l} ${T}H${r}V${B}H${l}M${s3} ${M}H${r}`,
+    4:`M${l} ${T}V${M}H${r}M${r} ${T}V${B}`,5:`M${r} ${T}H${l}V${M}H${r}V${B}H${l}`,6:`M${r} ${T}H${l}V${B}H${r}V${M}H${l}`,7:`M${l} ${T}H${r}V${B}`,
+    8:`M${l} ${T}H${r}V${B}H${l}ZM${l} ${M}H${r}`,9:`M${r} ${M}H${l}V${T}H${r}V${B}H${l}`} })();
+const digRow=(t,y,cls)=>[...t].map((c,i)=>`<path class="${cls}" transform="translate(${i*(DW+DG)} ${y}) scale(${DK} 1)" d="${DIG[c]}"/>`).join("");
 function dateTile(dt){ const [,m,d]=dt.split("-");
-  return `<span class="ltile dtile" role="img" aria-label="${+m}월 ${+d}일"><svg viewBox="0 0 22 30" aria-hidden="true">${digRow(m,0,"dm")}${digRow(d,16,"dd")}</svg></span>` }
+  return `<span class="ltile dtile" role="img" aria-label="${+m}월 ${+d}일"><svg viewBox="0 0 ${2*DW+DG} 30" aria-hidden="true">${digRow(m,0,"dm")}${digRow(d,16,"dd")}</svg></span>` }
 function rcHtml(r,best){const c=scoreOf(r); const [,m,d]=r.date.split("-"), st=missionState(r), pb=best!=null&&!is9(r)&&c.tot===best;
   const tags=(is9(r)?`<em class="tg">9홀</em>`:"")+(r.demo?`<em class="tg">예시</em>`:"")+(st?`<em class="tg ${st.ok?"ok":"no"}">미션 ${st.ok?"성공":"실패"}</em>`:"");
   const sub=[courseTxt(r,"·"), isTotal(r)?"총타만":""].filter(Boolean).join(" · ");
