@@ -40,6 +40,7 @@ const SHOTS = [
   ["setup-score", "done", async p => { await click(p, "#menuBtn"); await click(p, "#pastBtn") }],
   ["stats", "done", async p => { await click(p, "[data-tab=Stats]") }],
   ["courses", "done", async p => { await click(p, "[data-tab=Courses]") }],
+  ["club-visits", "done", async p => { await click(p, "[data-tab=Courses]"); await p.evaluate(() => document.querySelector(`#visitMap [data-club="서원힐스CC"] .hit`).dispatchEvent(new MouseEvent("click", { bubbles: true }))); await wait(500) }],
   ["badges", "done", async p => { await p.evaluate(() => document.querySelector("[data-tab=Badges],#badgeBtn").click()); await wait(400) }],
   ["more", "done", async p => { await p.evaluate(() => document.querySelector("#avatar,#menuBtn").click()); await wait(400) }],
   ["share", "done", async p => { await click(p, "#roundList [data-id]"); await p.evaluate(() => document.querySelector("#roundShare").click()); await wait(1500) }],

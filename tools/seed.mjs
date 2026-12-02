@@ -82,8 +82,8 @@ export function makeSeed(scenario = "full") {
   }
   // 필드 레슨 (라운드와 따로 저장, 스코어 없음)
   const lessons = scenario === "empty" ? [] : [
-    { id: "l1", date: "2026-10-16", club: "서원힐스CC", memo: "어드레스 때 오른쪽 어깨 내리기. 백스윙 탑에서 잠깐 멈췄다가 내려오기.\n벙커: 공 뒤 3cm, 페이스 열고 끝까지 피니시.", createdAt: NOW - 3 * 864e5, updatedAt: NOW - 3 * 864e5 },
-    { id: "l2", date: "2026-09-20", club: "오크밸리CC", memo: "어프로치 거리감 — 30m는 허리 높이 스윙", createdAt: NOW - 40 * 864e5, updatedAt: NOW - 40 * 864e5 },
+    { id: "l1", date: "2026-10-16", club: "서원힐스CC", holes: 18, front: half(C("서원힐스CC", "웨스트")), back: half(C("서원힐스CC", "사우스")), memo: "어드레스 때 오른쪽 어깨 내리기. 백스윙 탑에서 잠깐 멈췄다가 내려오기.\n벙커: 공 뒤 3cm, 페이스 열고 끝까지 피니시.", createdAt: NOW - 3 * 864e5, updatedAt: NOW - 3 * 864e5 },
+    { id: "l2", date: "2026-09-20", club: "음성 힐데스하임CC", holes: 9, front: { courseId: "hill", course: "Hill" }, back: null, memo: "어프로치 거리감 — 30m는 허리 높이 스윙", createdAt: NOW - 40 * 864e5, updatedAt: NOW - 40 * 864e5 },
   ];
   return { rounds, courses, lessons, settings: {}, user: { coursesSeedVersion: 99 } };
 }

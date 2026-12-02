@@ -1338,7 +1338,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 /* 필드 레슨: 날짜·골프장·메모만 (스코어·코스·동반자 없음) */
 .kindseg{margin-bottom:12px}
 #scrSetup:not(.lesson) .lessononly{display:none!important}
-#scrSetup.lesson #modeRow,#scrSetup.lesson #holesNote,#scrSetup.lesson .grid2>label:not(#sDateWrap):not(#sClubWrap):not(.lessononly),#scrSetup.lesson .grid2>div,#scrSetup.lesson .grid2>p,#scrSetup.lesson #setupInfo{display:none!important}
+#scrSetup.lesson #modeSeg,#scrSetup.lesson #holesNote,#scrSetup.lesson .grid2>label:not(#sDateWrap):not(#sClubWrap):not(#sFrontWrap):not(#sBackWrap):not(#newCourseWrap):not(.lessononly),#scrSetup.lesson .grid2>div,#scrSetup.lesson .grid2>p,#scrSetup.lesson #setupInfo{display:none!important}
 /* 기록 목록의 레슨 줄: 골프장 이름 + 오른쪽 '필드 레슨'만 */
 .lrow[data-lesson] .lval small{margin:0;font-size:14.5px;font-weight:600;color:var(--t3)}
 /* 레슨 메모 화면: 날짜·골프장은 고정, 메모만 (말하기 또는 타이핑) */
@@ -1523,7 +1523,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
         <label id="sDateWrap">날짜<input type="date" id="sDate"></label>
         <label class="futonly" id="sTimeWrap">티 시각<input type="time" id="sTime"></label>
         <label id="sClubWrap">골프장<span class="clr"><input id="sClub" list="clubList" placeholder="예: 서원힐스CC" autocomplete="off"><button type="button" class="x" aria-label="골프장 이름 지우기">×</button></span><datalist id="clubList"></datalist></label>
-        <label><span id="sFrontLbl">전반 코스</span><select id="sFront"></select></label>
+        <label id="sFrontWrap"><span id="sFrontLbl">전반 코스</span><select id="sFront"></select></label>
         <label id="sBackWrap">후반 코스<select id="sBack"></select></label>
         <label id="sTeeWrap">티<select id="sTee"></select></label>
         <label id="ghostWrap">고스트 (과거 나와 대결)<select id="sGhost"><option value="best">베스트</option><option value="last">직전 라운드</option><option value="none">없음</option></select></label>
@@ -2557,7 +2557,7 @@ function renderAllRounds(){
   const y=$("rlYear").value, q=$("rlSearch").value.trim().toLowerCase().replace(/\s+/g,"");
   const hit=r=>!q||(r.club+courseTxt(r,"")).toLowerCase().replace(/\s+/g,"").includes(q);
   const rs=doneRounds().filter(r=>(!y||r.date.startsWith(y))&&hit(r));
-  const ls=lessons.filter(l=>(!y||l.date.startsWith(y))&&(!q||(l.club+(l.memo||"")).toLowerCase().replace(/\s+/g,"").includes(q)));
+  const ls=lessons.filter(l=>(!y||l.date.startsWith(y))&&(!q||(l.club+courseTxt(l,"")+(l.memo||"")).toLowerCase().replace(/\s+/g,"").includes(q)));
   const full=rs.filter(r=>!is9(r)).map(r=>scoreOf(r).tot).filter(t=>t!=null);
   $("rlSummary").textContent=rs.length||ls.length
     ? [rs.length?`${rs.length}라운드`+(full.length?` · 18홀 평균 ${(full.reduce((a,b)=>a+b,0)/full.length).toFixed(1)} · 베스트 ${Math.min(...full)}`:""):"", ls.length?`레슨 ${ls.length}회`:""].filter(Boolean).join(" · ")
@@ -2728,9 +2728,14 @@ async function saveLesson(){
   const date=$("sDate").value, club=$("sClub").value.trim();
   if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
   if(!lcol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
-  const body={date,club,memo:"",createdAt:Date.now(),updatedAt:Date.now()};
+  const nine=setupHoles===9, nn=$("sNewCourse").value.trim();
   $("startBtn").disabled=true;
   try{
+    // 코스: 등록된 코스면 그대로, '새 코스'는 이름을 적었을 때만 만든다 (라운드와 같은 {courseId,course} 모양)
+    const co=async(sel,fb)=>{ if(sel!=="__new"){const c=courses.find(y=>y.id===sel);return c?{courseId:c.id,course:c.name}:null}
+      if(!nn||!ccol) return null; const r=await resolveCourse(sel,club,fb,fb); return {courseId:r.courseId,course:r.course} };
+    const front=await co($("sFront").value,nn), back=nine?null:await co($("sBack").value,$("sFront").value==="__new"?nn+" (후반)":nn);
+    const body={date,club,holes:nine?9:18,front,back,memo:"",createdAt:Date.now(),updatedAt:Date.now()};
     const ref=await lcol.add(body); lessons=[...lessons.filter(y=>y.id!==ref.id),{id:ref.id,...body}];
     openLesson(ref.id,"Home");
   }catch(e){$("setupMsg").textContent="저장하지 못했습니다: "+(e.message||e.code)}
@@ -2740,7 +2745,7 @@ async function saveLesson(){
 function openLesson(id,from="Home"){
   const x=lessons.find(y=>y.id===id); if(!x) return;
   lessonId=id; lessonFrom=from; show("Lesson");
-  $("topBack").setAttribute("aria-label",from==="Rounds"?"전체 라운드로":"홈으로");
+  $("topBack").setAttribute("aria-label",from==="Rounds"?"전체 라운드로":from==="Courses"?"코스로":"홈으로");
   const [y,m,d]=x.date.split("-");
   $("topEyebrow").textContent=`필드 레슨 · ${y}.${m}.${d}`; $("topTitle").textContent=x.club;
   $("lMemo").value=x.memo||""; $("lSaved").textContent=""; $("lHeard").textContent="";
@@ -2760,20 +2765,19 @@ function flushLesson(){
 $("lMemo").addEventListener("input",()=>{ growLessonMemo(); $("lSaved").textContent="";
   clearTimeout(lessonTimer); lessonTimer=setTimeout(flushLesson,700) });
 $("lMemo").addEventListener("blur",flushLesson);
-function leaveLesson(){ flushLesson(); lessonId=null;
-  if(lessonFrom==="Rounds") openAllRounds(); else {show("Home");renderHome()} }
+function lessonBack(){ if(lessonFrom==="Rounds") openAllRounds(); else if(lessonFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} }
+function leaveLesson(){ flushLesson(); lessonId=null; lessonBack() }
 $("lDel").onclick=()=>{
   if($("lDel").dataset.ask!=="1"){ $("lDel").dataset.ask="1"; $("lDel").textContent="한 번 더 누르면 삭제돼요"; return }
   const id=lessonId; if(!id) return; clearTimeout(lessonTimer); lessonId=null;
-  lessons=lessons.filter(y=>y.id!==id); if(lcol) lcol.doc(id).delete();
-  if(lessonFrom==="Rounds") openAllRounds(); else {show("Home");renderHome()}
+  lessons=lessons.filter(y=>y.id!==id); if(lcol) lcol.doc(id).delete(); lessonBack();
 };
 window.addEventListener("pagehide",flushLesson);
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) flushLesson() });
 // 기록 목록의 레슨 한 줄: 골프장 이름 + 오른쪽 '필드 레슨'
 function lessonHtml(x){
   return `<button class="lrow" data-lesson="${x.id}">${dateTile(x.date)}
-      <span class="lmain"><b>${esc(x.club)}</b></span>
+      <span class="lmain"><b>${esc(x.club)}</b>${courseTxt(x,"·")?`<small>${esc(courseTxt(x,"·"))}</small>`:""}</span>
       <span class="lval"><small>필드 레슨</small></span>
       <span class="lend" aria-hidden="true"></span></button>`}
 // 라운드 + 레슨을 날짜순(최근 먼저)으로 합친 목록
@@ -3053,7 +3057,7 @@ async function fillClubLoc(){
   if(clubLocBusy) return fillWeather(); clubLocBusy=true;
   const st=clubLocStore(), now=Date.now(), byNorm={}; let changed=false;
   CLUB_LOC_BASE.forEach(k=>{ byNorm[clubNorm(k)]=k });
-  const names=[...new Set([...rounds.map(r=>r.club),...courses.map(c=>c.club)].filter(Boolean).map(s=>String(s).trim()))];
+  const names=[...new Set([...rounds.map(r=>r.club),...lessons.map(l=>l.club),...courses.map(c=>c.club)].filter(Boolean).map(s=>String(s).trim()))];
   for(const c of names){
     if(CLUB_LOC[c]) continue;
     const same=byNorm[clubNorm(c)];
@@ -3713,8 +3717,10 @@ let clubSel=null;
 // 가 본 골프장만 초록 점으로 찍는다(1회는 작은 점, 자주 갈수록 조금씩 크게). 점을 누르면 그 골프장 방문 기록 창.
 // 늘 본토 전체를 보여 주고, 제주는 지도가 너무 길어지지 않게 조금 위로 올려 그린다
 const JEJU_UP=5;
+// 다녀간 기록 = 끝난 라운드 + 필드 레슨 (지도·방문 수에만, 스코어 통계에는 레슨 없음)
+const visitsAll=()=>[...doneRounds(),...lessons];
 function renderVisitMap(){
-  const V={}; doneRounds().forEach(r=>{if(r.club) V[r.club]=(V[r.club]||0)+1});
+  const V={}; visitsAll().forEach(r=>{if(r.club) V[r.club]=(V[r.club]||0)+1});
   const seen=Object.keys(V), M=KOREA_MAP;
   const xy=c=>{const l=CLUB_LOC[c];return [(l[3]-M.lon0)*M.kx,(M.lat1-l[2])*M.ky-(l[0]==="제주"?JEJU_UP:0)]};
   const pin=seen.filter(c=>clubCountry(c)==="한국");
@@ -3790,12 +3796,12 @@ function worldXY(lat,lon){ const M=WORLD_MAP; let l=lon+M.rot; l=((l+540)%360)-1
   return [M.tx+M.k*x, M.ty-M.k*y] }
 // 나라별 [이름, 골프장 수, 라운드 수] — 라운드 많은 순
 function worldVisits(){ const C={};
-  doneRounds().forEach(r=>{ const n=clubCountry(r.club); if(!n) return; const o=C[n]||(C[n]={clubs:new Set(),n:0}); o.clubs.add(r.club); o.n++ });
+  visitsAll().forEach(r=>{ const n=clubCountry(r.club); if(!n) return; const o=C[n]||(C[n]={clubs:new Set(),n:0}); o.clubs.add(r.club); o.n++ });
   return Object.entries(C).map(([k,o])=>[k,o.clubs.size,o.n]).sort((a,b)=>b[2]-a[2]) }
 function worldSvg(mini){ const M=WORLD_MAP, on=new Set(worldVisits().map(([k])=>(COUNTRY[k]||[])[0]).filter(Boolean)), f=n=>n.toFixed(1);
   const land=Object.entries(M.p).map(([k,d])=>`<path class="cty${on.has(k)?" on":""}" d="${d}"/>`).join("");
   let dots="";
-  if(!mini){ const V={}; doneRounds().forEach(r=>{ if(r.club&&CLUB_LOC[r.club]) V[r.club]=(V[r.club]||0)+1 });
+  if(!mini){ const V={}; visitsAll().forEach(r=>{ if(r.club&&CLUB_LOC[r.club]) V[r.club]=(V[r.club]||0)+1 });
     dots=Object.keys(V).sort((a,b)=>V[b]-V[a]).map(c=>{ const l=CLUB_LOC[c], [x,y]=worldXY(l[2],l[3]);
       return `<g data-club="${esc(c)}"><title>${esc(c)}</title><circle class="dot" cx="${f(x)}" cy="${f(y)}" r="4"/><circle class="hit" cx="${f(x)}" cy="${f(y)}" r="9"/></g>` }).join("") }
   return `<svg viewBox="${M.vb.join(" ")}" ${mini?'aria-hidden="true"':`role="img" aria-label="세계 골프 지도"`}>${land}${dots}</svg>` }
@@ -3861,17 +3867,24 @@ function cvRow(r,best){ const c=scoreOf(r), [y,m,d]=r.date.split("-"), st=missio
     <span class="lmain"><b>${esc(courseTxt(r,"·")||"코스 미정")}${tags}</b><small>${wd}요일${r.tee?` · ${esc(r.tee)} 티`:""}</small></span>
     <span class="lval lsc"><b>${c.tot??"–"}<em>타</em></b><small>${relTxt(c.rel)}</small></span>
     <span class="lend ${pb?"gold":""}" aria-label="${pb?"이 골프장 베스트":"일반 라운드"}">${STAR}</span></button>` }
+// 방문 창의 레슨 한 줄
+function cvLessonRow(l){ const [y,m,d]=l.date.split("-"), wd="일월화수목금토"[new Date(+y,m-1,+d).getDay()];
+  return `<button class="lrow" data-lesson="${l.id}"><span class="ltile sm gray"><small>${y}</small>${m}.${d}</span>
+    <span class="lmain"><b>${esc(courseTxt(l,"·")||"코스 미정")}</b><small>${wd}요일</small></span>
+    <span class="lval"><small>필드 레슨</small></span><span class="lend" aria-hidden="true"></span></button>` }
 function clubVisits(club){
-  const rs=doneRounds().filter(r=>r.club===club); if(!rs.length) return;
+  const rs=doneRounds().filter(r=>r.club===club), ls=lessons.filter(l=>l.club===club); if(!rs.length&&!ls.length) return;
+  const mix=withLessons(rs,ls);
   const sc=rs.filter(isScoreR).map(r=>scoreOf(r).tot), loc=CLUB_LOC[club];
   const best=sc.length?Math.min(...sc):null, avg=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1).replace(/\.0$/,""):null;
   const kv=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
   showOv(`<div class="ovcard sheet cvis"><div class="cvh"><div><h3>${esc(club)}</h3>${loc?`<small>${esc(loc[0])} ${esc(loc[1])}</small>`:""}</div>
       <button class="iconbtn" id="ovClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="cvk">${kv(`${rs.length}<em>회</em>`,"방문")}${kv(best??"–","베스트")}${kv(avg??"–","평균")}${kv(rs[rs.length-1].date.slice(2,7).replace("-","."),"첫 방문")}</div>
-    <div class="lrows cvl">${rs.map(r=>cvRow(r,best)).join("")}</div>
+    <div class="cvk">${kv(`${mix.length}<em>회</em>`,"방문")}${kv(best??"–","베스트")}${kv(avg??"–","평균")}${kv((mix[mix.length-1].r||mix[mix.length-1].l).date.slice(2,7).replace("-","."),"첫 방문")}</div>
+    <div class="lrows cvl">${mix.map(x=>x.r?cvRow(x.r,best):cvLessonRow(x.l)).join("")}</div>
     ${courses.some(c=>c.club===club)?`<button class="sitem cvc" id="cvCourse">코스 정보 보기<small>코스별 홀 파·거리</small><span class="chev">›</span></button>`:""}</div>`);
-  $("ov").querySelector(".cvl").onclick=e=>{const b=e.target.closest("[data-id]"); if(!b) return; closeOv(); roundFrom="Courses"; openRound(b.dataset.id)};
+  $("ov").querySelector(".cvl").onclick=e=>{const l=e.target.closest("[data-lesson]"); if(l){ closeOv(); return openLesson(l.dataset.lesson,"Courses") }
+    const b=e.target.closest("[data-id]"); if(!b) return; closeOv(); roundFrom="Courses"; openRound(b.dataset.id)};
   const cb=$("cvCourse"); if(cb) cb.onclick=()=>{closeOv(); openClub(club)};
 }
 $("clSearch").addEventListener("input",renderCourses);
@@ -4659,6 +4672,8 @@ function start(user){
     if(!$("scrLesson").hidden&&lessonId&&!lessons.some(y=>y.id===lessonId)) leaveLesson();
     if(!$("scrHome").hidden) renderHome();
     if(!$("scrRounds").hidden) renderAllRounds();
+    if(!$("scrCourses").hidden&&!clubSel) renderVisitMap();
+    fillClubLoc();
   },()=>{}));
   unsubs.push(onSnapshot(doc(fs,"users",user.uid,"settings","app"),snap=>{
     settings=snap.exists()?snap.data():{}; renderSettings();
