@@ -1334,9 +1334,16 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 .kindseg{margin-bottom:12px}
 #scrSetup:not(.lesson) .lessononly{display:none!important}
 #scrSetup.lesson #modeRow,#scrSetup.lesson #holesNote,#scrSetup.lesson .grid2>label:not(#sDateWrap):not(#sClubWrap):not(.lessononly),#scrSetup.lesson .grid2>div,#scrSetup.lesson .grid2>p,#scrSetup.lesson #setupInfo{display:none!important}
-#lMemo{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.6;resize:vertical;min-height:120px}
-.lrow[data-lesson] .lmain{min-width:0}
-.lrow[data-lesson] .lmain small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 기록 목록의 레슨 줄: 골프장 이름 + 오른쪽 '필드 레슨'만 */
+.lrow[data-lesson] .lval small{margin:0;font-size:14.5px;font-weight:600;color:var(--t3)}
+/* 레슨 메모 화면: 날짜·골프장은 고정, 메모만 (말하기 또는 타이핑) */
+.lmemo{padding:6px 16px 6px 20px}
+.lmemo .voice{align-items:flex-start}
+.lmemo .mic,.lmemo .micic{margin-top:12px}
+.lmemo .micic{margin-top:24px}
+.lmemo textarea{min-height:220px;padding:22px 0 16px}
+#scrSetup.lesson #startBtn{margin-top:18px}
+.lmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 4px 0}
 #scrSetup.fut #modeSeg,#scrSetup.fut #ghostWrap,#scrSetup.fut #ghostNote,#scrSetup.fut #missionWrap,#scrSetup.fut #mTargetWrap,#scrSetup.fut #newCourseWrap{display:none!important}
 .rmates{font-size:14px;color:var(--t3);margin-top:4px}
 </style>
@@ -1521,7 +1528,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
         <div class="full"><span class="flab">동반자 (선택)</span><div class="mrow" id="kMates"></div><datalist id="mateList"></datalist></div>
         <label class="full futonly">메모 (선택)<input id="kMemo" placeholder="예: 카트비 현장 결제, 5시 30분 출발" autocomplete="off"></label>
         <div class="full alarm futonly"><b>캘린더 알림</b><span>저장한 뒤 홈 카드의 '캘린더에 추가'를 누르면 폰 캘린더에 일정이 들어가고, 전날 저녁 8시 · 티오프 2시간 전에 캘린더가 알려 줘요.</span></div>
-        <label class="full lessononly">메모<textarea id="lMemo" rows="5" placeholder="배운 것, 코치가 짚어 준 점, 다음에 연습할 것"></textarea></label>
         <label class="full" id="newCourseWrap" hidden>새 코스 이름 (9홀 단위)<input id="sNewCourse" placeholder="예: 레이크" autocomplete="off"></label>
         <div class="full" id="scoreBox" hidden>
           <p class="note" style="margin:0 0 6px">지난 기록용: 홀을 고르고 아래 버튼으로 점수를 누르면 다음 홀로 넘어가요. 퍼팅·페어웨이·구질 통계에는 들어가지 않습니다.</p>
@@ -1537,7 +1543,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
       <p class="msg err" id="setupMsg" role="status"></p>
       <button class="primary big" id="startBtn">1번 홀부터 시작</button>
       <div class="row" id="schedActs" style="margin-top:10px;justify-content:space-between" hidden><button class="outline" id="kCal">캘린더에 추가</button><button class="linkbtn" id="kDel">이 일정 삭제</button></div>
-      <div class="row" id="lessonActs" style="margin-top:10px;justify-content:flex-end" hidden><button class="linkbtn" id="lDel">이 레슨 삭제</button></div>
     </section>
   </section>
 
@@ -1616,6 +1621,20 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
     </div>
     <p class="note" id="rlSummary" style="margin:0"></p>
     <div class="lrows" id="rlList"></div>
+  </section>
+
+  <!-- FIELD LESSON: 메모만 -->
+  <section class="screen" id="scrLesson" hidden>
+    <section class="panel memocard lmemo">
+      <div class="voice">
+        <button type="button" class="mic" id="lMic" hidden aria-label="말하기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        <svg class="micic" id="lMicIc" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+        <textarea id="lMemo" aria-label="레슨 메모" placeholder="배운 것, 코치가 짚어 준 점, 다음에 연습할 것" autocomplete="off"></textarea>
+      </div>
+      <div class="heard" id="lHeard" role="status"></div>
+    </section>
+    <p class="note voicetip" id="lVoiceLbl">키보드의 🎤(받아쓰기)로 말해서 남길 수 있어요</p>
+    <div class="lmeta"><span class="note" id="lSaved" role="status"></span><button class="linkbtn" id="lDel">이 레슨 삭제</button></div>
   </section>
 
   <!-- BADGES -->
@@ -2134,18 +2153,18 @@ function clone(o){return JSON.parse(JSON.stringify(o))}
 
 let userName="";
 const TITLES={Login:["Golf Scorebook","나의 골프 스코어북"],Stats:["Statistics","통계 · 추이"],Setup:["New Round","새 라운드"],
-  Round:["Scorecard","라운드 기록"],Rounds:["All Rounds","전체 라운드"],Courses:["Courses","골프장 · 코스"],Info:["Edit","라운드 정보 수정"],More:["Settings","더보기"],Badges:["Badges","배지"]};
+  Round:["Scorecard","라운드 기록"],Rounds:["All Rounds","전체 라운드"],Courses:["Courses","골프장 · 코스"],Info:["Edit","라운드 정보 수정"],More:["Settings","더보기"],Badges:["Badges","배지"],Lesson:["Field Lesson","필드 레슨"]};
 const TAB_SCREENS=["Home","Stats","Courses","Badges","More"];
 function scrollTop(){$("scroller").scrollTop=0}
 function show(name){
   if(pendingReload && !["Play","Setup","Info"].includes(name)){ location.reload(); return; }
-  ["Login","Home","Stats","Setup","Play","Round","Rounds","Courses","Info","More","Badges"].forEach(n=>$("scr"+n).hidden = n!==name);
+  ["Login","Home","Stats","Setup","Play","Round","Rounds","Courses","Info","More","Badges","Lesson"].forEach(n=>$("scr"+n).hidden = n!==name);
   $("bottomNav").hidden = name!=="Play";
   const tabs=TAB_SCREENS.includes(name);
   $("tabBar").hidden=!tabs; document.body.classList.toggle("tabs",tabs); if(tabs) updFab();
   document.querySelectorAll(".tab[data-tab]").forEach(t=>t.classList.toggle("on",t.dataset.tab===name));
   $("menuBtn").hidden = name!=="Home";
-  const sub=["Setup","Rounds","Info","More"].includes(name);
+  const sub=["Setup","Rounds","Info","More","Lesson"].includes(name);
   $("topBar").classList.toggle("nav",name==="Play"); $("topBar").classList.toggle("sub",sub); $("topBack").hidden = name!=="Play"&&!sub;
   $("topBack").setAttribute("aria-label", name==="Play"?"홈으로 (자동 저장됨)":name==="Info"?"돌아가기":"홈으로");
   const [eb,tt]= name==="Home" ? [`${handName()} · ${new Date().getFullYear()} 시즌`, userName?`안녕하세요, ${userName}님`:"나의 골프 스코어북"] : (TITLES[name]||TITLES.Login);
@@ -2365,7 +2384,7 @@ function startNewRound(){
 // 새 라운드 화면 열기. mode: hole(홀별 입력) · score(지난 기록: 홀별 타수만)
 function openSetup(mode,msgEl=$("homeMsg")){
   if(!rcol){msgEl.textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
-  setupKind="round"; lessonEdit=null; $("lMemo").value=""; $("lessonActs").hidden=true; paintKind();
+  setupKind="round"; paintKind();
   schedStart=null; schedEdit=null; schedMates=[]; $("sTime").value="07:00"; $("kMemo").value=""; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").value=""; $("sTee").innerHTML=`<option>${DEFAULT_TEE}</option>`;
   const last=doneRounds()[0]; if(last && !$("sClub").value) $("sClub").value=last.club;
   syncClears(); $("sGhost").value="best"; $("sMission").value=""; $("sMTarget").value="";
@@ -2539,8 +2558,8 @@ function renderAllRounds(){
 $("allToggle").onclick=openAllRounds;
 $("rlYear").onchange=renderAllRounds;
 $("rlSearch").addEventListener("input",renderAllRounds);
-$("roundList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return editLesson(l.dataset.lesson);const b=e.target.closest("[data-id]");if(b){roundFrom="Home";openRound(b.dataset.id)}};
-$("rlList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return editLesson(l.dataset.lesson);const b=e.target.closest("[data-id]");if(b){roundFrom="Rounds";openRound(b.dataset.id)}};
+$("roundList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return openLesson(l.dataset.lesson,"Home");const b=e.target.closest("[data-id]");if(b){roundFrom="Home";openRound(b.dataset.id)}};
+$("rlList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return openLesson(l.dataset.lesson,"Rounds");const b=e.target.closest("[data-id]");if(b){roundFrom="Rounds";openRound(b.dataset.id)}};
 $("roundBack").onclick=()=>{ if(roundFrom==="Rounds") openAllRounds(); else if(roundFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} };
 const leaveRound=()=>{ if(roundFrom==="Rounds") openAllRounds(); else if(roundFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} };
 
@@ -2682,46 +2701,67 @@ $("startBtn").onclick=async()=>{
 /* ---------- 필드 레슨: 날짜·골프장·메모만 ----------
    라운드와 섞이지 않게 따로 저장(users/{uid}/lessons) → 스코어·통계·배지·고스트에는 전혀 들어가지 않는다.
    새 라운드 화면 맨 위 '라운드 | 필드 레슨'으로 고르고, 기록 목록에는 날짜순으로 함께 보인다. */
-let lcol=null, lessons=[], lessonEdit=null, setupKind="round";
-const sortedLessons=()=>[...lessons].sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
+let lcol=null, lessons=[], setupKind="round", lessonId=null, lessonFrom="Home", lessonTimer=null;
 function paintKind(){
   const ls=setupKind==="lesson";
   [...$("kindSeg").children].forEach(b=>b.classList.toggle("on",b.dataset.k===setupKind));
   $("scrSetup").classList.toggle("lesson",ls);
-  $("schedActs").hidden=ls||!schedEdit; $("lessonActs").hidden=!ls||!lessonEdit;
+  $("schedActs").hidden=ls||!schedEdit;
 }
 $("kindSeg").onclick=e=>{const b=e.target.closest("button"); if(!b||b.dataset.k===setupKind) return;
   setupKind=b.dataset.k; $("setupMsg").textContent=""; paintKind(); updSchedMode()};
+// 새 라운드 화면에서 '필드 레슨' → 날짜·골프장만 저장하고 바로 메모 화면으로
 async function saveLesson(){
-  const date=$("sDate").value, club=$("sClub").value.trim(), memo=$("lMemo").value.trim();
+  const date=$("sDate").value, club=$("sClub").value.trim();
   if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
   if(!lcol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
-  const old=lessonEdit&&lessons.find(y=>y.id===lessonEdit);
-  const body={date,club,memo,createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
+  const body={date,club,memo:"",createdAt:Date.now(),updatedAt:Date.now()};
   $("startBtn").disabled=true;
   try{
-    if(old){ await lcol.doc(old.id).set(body); lessons=lessons.map(y=>y.id===old.id?{id:old.id,...body}:y) }
-    else { const ref=await lcol.add(body); lessons=[...lessons.filter(y=>y.id!==ref.id),{id:ref.id,...body}] }
-    lessonEdit=null; show("Home"); renderHome();
+    const ref=await lcol.add(body); lessons=[...lessons.filter(y=>y.id!==ref.id),{id:ref.id,...body}];
+    openLesson(ref.id,"Home");
   }catch(e){$("setupMsg").textContent="저장하지 못했습니다: "+(e.message||e.code)}
   $("startBtn").disabled=false;
 }
-function editLesson(id){
+// 레슨 메모 화면: 날짜·골프장은 그대로 두고 메모만 고친다 (입력하면 잠시 뒤 자동 저장)
+function openLesson(id,from="Home"){
   const x=lessons.find(y=>y.id===id); if(!x) return;
-  openSetup("hole"); if($("scrSetup").hidden) return;
-  setupKind="lesson"; lessonEdit=x.id;
-  $("sDate").value=x.date; $("sClub").value=x.club; $("lMemo").value=x.memo||""; syncClears();
-  $("lDel").textContent="이 레슨 삭제"; $("lDel").dataset.ask=""; paintKind(); updSchedMode();
+  lessonId=id; lessonFrom=from; show("Lesson");
+  $("topBack").setAttribute("aria-label",from==="Rounds"?"전체 라운드로":"홈으로");
+  const [y,m,d]=x.date.split("-");
+  $("topEyebrow").textContent=`필드 레슨 · ${y}.${m}.${d}`; $("topTitle").textContent=x.club;
+  $("lMemo").value=x.memo||""; $("lSaved").textContent=""; $("lHeard").textContent="";
+  $("lDel").textContent="이 레슨 삭제"; $("lDel").dataset.ask="";
+  growLessonMemo();
 }
+function growLessonMemo(){const t=$("lMemo"); t.style.height="auto"; t.style.height=t.scrollHeight+"px"}
+function flushLesson(){
+  clearTimeout(lessonTimer); lessonTimer=null;
+  const x=lessons.find(y=>y.id===lessonId); if(!x) return;
+  const memo=$("lMemo").value.replace(/\s+$/,"");
+  if(memo===(x.memo||"")) return;
+  x.memo=memo; x.updatedAt=Date.now();
+  if(lcol) lcol.doc(x.id).update({memo,updatedAt:x.updatedAt});
+  $("lSaved").textContent="저장됨";
+}
+$("lMemo").addEventListener("input",()=>{ growLessonMemo(); $("lSaved").textContent="";
+  clearTimeout(lessonTimer); lessonTimer=setTimeout(flushLesson,700) });
+$("lMemo").addEventListener("blur",flushLesson);
+function leaveLesson(){ flushLesson(); lessonId=null;
+  if(lessonFrom==="Rounds") openAllRounds(); else {show("Home");renderHome()} }
 $("lDel").onclick=()=>{
   if($("lDel").dataset.ask!=="1"){ $("lDel").dataset.ask="1"; $("lDel").textContent="한 번 더 누르면 삭제돼요"; return }
-  $("lDel").dataset.ask=""; const id=lessonEdit; if(!id) return;
-  lessons=lessons.filter(y=>y.id!==id); if(lcol) lcol.doc(id).delete(); lessonEdit=null; show("Home"); renderHome();
+  const id=lessonId; if(!id) return; clearTimeout(lessonTimer); lessonId=null;
+  lessons=lessons.filter(y=>y.id!==id); if(lcol) lcol.doc(id).delete();
+  if(lessonFrom==="Rounds") openAllRounds(); else {show("Home");renderHome()}
 };
-// 기록 목록의 레슨 한 줄: 점수 자리에 '레슨', 아래 줄에 메모 첫 줄
-function lessonHtml(x){ const [,m,d]=x.date.split("-"), first=(x.memo||"").split("\n")[0].trim();
+window.addEventListener("pagehide",flushLesson);
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) flushLesson() });
+// 기록 목록의 레슨 한 줄: 골프장 이름 + 오른쪽 '필드 레슨'
+function lessonHtml(x){
   return `<button class="lrow" data-lesson="${x.id}"><span class="ltile" style="background:${clubColor(x.club)}">${esc(clubAbbr(x.club))}</span>
-      <span class="lmain"><b>${esc(x.club)}<em class="tg">필드 레슨</em></b><small>${esc([`${m}.${d}`,first].filter(Boolean).join(" · "))}</small></span>
+      <span class="lmain"><b>${esc(x.club)}</b></span>
+      <span class="lval"><small>필드 레슨</small></span>
       <span class="lend" aria-hidden="true"></span></button>`}
 // 라운드 + 레슨을 날짜순(최근 먼저)으로 합친 목록
 function withLessons(rs,ls){ const a=[...rs.map(r=>({r})),...ls.map(l=>({l}))];
@@ -2760,7 +2800,7 @@ setInterval(()=>{ if(!$("scrHome").hidden&&scheds.length) renderSched() },60000)
 // 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식·고스트·미션 숨김, 티 시각·메모 보임, 버튼 '일정 저장')
 function updSchedMode(){
   if(setupKind==="lesson"){ $("scrSetup").classList.remove("fut");
-    $("startBtn").textContent=lessonEdit?"레슨 수정 저장":"레슨 저장";
+    $("startBtn").textContent="레슨 저장";
     if(!$("scrSetup").hidden) $("topTitle").textContent="필드 레슨"; return }
   const fut=$("sDate").value>today();
   if(fut&&setupMode!=="hole") return $("modeSeg").querySelector('[data-m="hole"]').click();   // → 다시 여기로
@@ -3245,6 +3285,7 @@ $("ttSave").onclick=async()=>{
 // 왼쪽 위 ←: 기록 중이면 홈으로(자동 저장됨), 완료한 라운드를 고치는 중이면 '수정 완료'와 같음
 $("topBack").onclick=()=>{
   if(!$("scrInfo").hidden) return infoReturn();
+  if(!$("scrLesson").hidden) return leaveLesson();
   if(!$("scrSetup").hidden||!$("scrRounds").hidden||!$("scrMore").hidden){ show("Home"); renderHome(); return }
   if($("scrPlay").hidden||!cur) return;
   if(cur.status==="done") return $("doneEditBtn").click();
@@ -3319,28 +3360,32 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 // 마이크 버튼을 숨기고 키보드의 🎤(받아쓰기)를 쓰게 한다. Safari 탭 등 다른 환경에서만 버튼을 보인다.
 const iosHomeApp = (navigator.standalone===true || matchMedia("(display-mode: standalone)").matches)
   && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1));
-if(SR && !iosHomeApp){
-  $("micBtn").hidden=false; $("micIc").setAttribute("hidden",""); $("voiceLbl").textContent="마이크를 누르고 말하면 메모로 남아요 · 바쁠 땐 대충 남기고 나중에 보며 입력하세요";
+// 마이크 버튼 하나를 입력 칸 하나에 연결 (홀 메모 · 레슨 메모)
+function bindMic(btn,ic,ta,heard,lbl,lblTxt){
+  if(!SR||iosHomeApp) return;
+  $(btn).hidden=false; $(ic).setAttribute("hidden",""); $(lbl).textContent=lblTxt;
   let rec=null;
-  $("micBtn").onclick=()=>{
+  $(btn).onclick=()=>{
     if(rec){rec.abort();return}   // stop()은 결과를 기다리다 멈출 수 있어 바로 끊는다
     rec=new SR(); rec.lang="ko-KR"; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=1;
     let finalText="";
-    $("micBtn").classList.add("on"); $("heard").className="heard"; $("heard").textContent="듣는 중… 말씀하세요";
-    const base=$("memoIn").value.replace(/\s+$/,""), join=t=>(base?base+" ":"")+t;
-    rec.onresult=e=>{let t="";for(const r of e.results){t+=r[0].transcript;if(r.isFinal)finalText=t} $("memoIn").value=join(t)};
-    rec.onerror=e=>{$("heard").className="heard err";
-      $("heard").textContent = e.error==="not-allowed"||e.error==="service-not-allowed" ? "마이크 권한이 없습니다. 아이폰 설정에서 마이크·Siri 허용을 확인하거나 키보드의 🎤를 쓰세요."
+    $(btn).classList.add("on"); $(heard).className="heard"; $(heard).textContent="듣는 중… 말씀하세요";
+    const base=$(ta).value.replace(/\s+$/,""), join=t=>(base?base+" ":"")+t;
+    rec.onresult=e=>{let t="";for(const r of e.results){t+=r[0].transcript;if(r.isFinal)finalText=t} $(ta).value=join(t)};
+    rec.onerror=e=>{$(heard).className="heard err";
+      $(heard).textContent = e.error==="not-allowed"||e.error==="service-not-allowed" ? "마이크 권한이 없습니다. 아이폰 설정에서 마이크·Siri 허용을 확인하거나 키보드의 🎤를 쓰세요."
         : e.error==="no-speech" ? "말소리를 듣지 못했어요. 다시 눌러 주세요." : "음성 인식 오류 ("+e.error+")"};
     // 10초 안에 끝나지 않으면 강제로 끊어 "듣는 중"에 갇히지 않게 한다
     const guard=setTimeout(()=>{ if(rec){ try{rec.abort()}catch(e){} } },10000);
-    rec.onend=()=>{clearTimeout(guard); $("micBtn").classList.remove("on"); rec=null;
+    rec.onend=()=>{clearTimeout(guard); $(btn).classList.remove("on"); rec=null;
       const t=finalText.trim();
-      $("memoIn").value=t?join(t):base; $("memoIn").dispatchEvent(new Event("input"));
-      if($("heard").textContent==="듣는 중… 말씀하세요") $("heard").textContent=""};
-    try{rec.start()}catch(e){clearTimeout(guard);$("micBtn").classList.remove("on");rec=null;$("heard").textContent=""}
+      $(ta).value=t?join(t):base; $(ta).dispatchEvent(new Event("input"));
+      if($(heard).textContent==="듣는 중… 말씀하세요") $(heard).textContent=""};
+    try{rec.start()}catch(e){clearTimeout(guard);$(btn).classList.remove("on");rec=null;$(heard).textContent=""}
   };
 }
+bindMic("micBtn","micIc","memoIn","heard","voiceLbl","마이크를 누르고 말하면 메모로 남아요 · 바쁠 땐 대충 남기고 나중에 보며 입력하세요");
+bindMic("lMic","lMicIc","lMemo","lHeard","lVoiceLbl","마이크를 누르고 말하면 메모로 남아요 · 타이핑도 돼요");
 
 /* ---------- ROUND DETAIL ---------- */
 /* 라운드 기록 화면: 토스 종목 상세처럼 흰 바탕 + 밑줄 탭(요약·스코어·샷·일기).
@@ -4598,6 +4643,7 @@ function start(user){
   },()=>{}));
   unsubs.push(lcol.onSnapshot(snap=>{
     lessons=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.date&&x.club);
+    if(!$("scrLesson").hidden&&lessonId&&!lessons.some(y=>y.id===lessonId)) leaveLesson();
     if(!$("scrHome").hidden) renderHome();
     if(!$("scrRounds").hidden) renderAllRounds();
   },()=>{}));
