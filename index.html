@@ -1728,7 +1728,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
    같은 골프장+코스명이 있으면 pars(와 dist)만 덮어쓰고, 없으면 새로 만든다. 목록을 바꾸면 버전을 올릴 것.
    dist: 티별 홀 거리(m). 모르는 홀은 null. */
 const COURSES_SEED_VERSION = 18;
-const APP_VERSION = "v126";   // sw.js의 CACHE 이름 숫자와 함께 올릴 것
+const APP_VERSION = "v127";   // sw.js의 CACHE 이름 숫자와 함께 올릴 것
 const DEFAULT_COURSES = [
  {"club":"서원힐스CC","name":"웨스트","pars":[5,4,4,3,4,4,3,5,4],"dist":{
    "Black":[515,425,378,165,367,316,170,565,343],"Blue":[495,398,347,147,343,293,154,536,322],
@@ -2525,9 +2525,10 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 
 // 기록 목록 앞 날짜 타일: 둥근 네모에 위 월, 아래 일 (두 자리 굵은 숫자)
 // 숫자는 굵은 블록 글꼴을 SVG 선으로 직접 그린다: 좁게 그린 뒤 가로로 DK배 늘려서 세로 획만 굵게(가로 획은 얇게)
 const DK=2.1, DT=2.3, DW=12.5, DG=.9;   // 늘리는 배율 · 선 굵기 · 숫자 폭 · 숫자 사이
-const DIG=(()=>{ const w=DW/DK, l=DT/2, r=+(w-DT/2).toFixed(3), T=DT/2, B=14-DT/2, M=7, s1=+(l+(r-l)*.62).toFixed(3), s3=+(l+(r-l)*.3).toFixed(3);
-  return {0:`M${l} ${T}H${r}V${B}H${l}Z`,1:`M${l} ${T}H${s1}V${B}`,2:`M${l} ${T}H${r}V${M}H${l}V${B}H${r}`,3:`M${l} ${T}H${r}V${B}H${l}M${s3} ${M}H${r}`,
-    4:`M${l} ${T}V${M}H${r}M${r} ${T}V${B}`,5:`M${r} ${T}H${l}V${M}H${r}V${B}H${l}`,6:`M${r} ${T}H${l}V${B}H${r}V${M}H${l}`,7:`M${l} ${T}H${r}V${B}`,
+// 1은 짧은 깃발, 7은 사선 (둘이 헷갈리지 않게)
+const DIG=(()=>{ const w=DW/DK, l=DT/2, r=+(w-DT/2).toFixed(3), T=DT/2, B=14-DT/2, M=7, x=k=>+(l+(r-l)*k).toFixed(3), s3=x(.3);
+  return {0:`M${l} ${T}H${r}V${B}H${l}Z`,1:`M${x(.25)} ${T}H${x(.65)}V${B}`,2:`M${l} ${T}H${r}V${M}H${l}V${B}H${r}`,3:`M${l} ${T}H${r}V${B}H${l}M${s3} ${M}H${r}`,
+    4:`M${l} ${T}V${M}H${r}M${r} ${T}V${B}`,5:`M${r} ${T}H${l}V${M}H${r}V${B}H${l}`,6:`M${r} ${T}H${l}V${B}H${r}V${M}H${l}`,7:`M${l} ${T}H${r}V${T+2.2}L${x(.18)} ${B}`,
     8:`M${l} ${T}H${r}V${B}H${l}ZM${l} ${M}H${r}`,9:`M${r} ${M}H${l}V${T}H${r}V${B}H${l}`} })();
 const digRow=(t,y,cls)=>[...t].map((c,i)=>`<path class="${cls}" transform="translate(${i*(DW+DG)} ${y}) scale(${DK} 1)" d="${DIG[c]}"/>`).join("");
 function dateTile(dt){ const [,m,d]=dt.split("-");
