@@ -500,6 +500,9 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .lrow:active{background:var(--fill)}
 .ltile{width:50px;height:50px;border-radius:17px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;letter-spacing:-0.04em;line-height:1.1;background:var(--fill)}
 .ltile.gray{color:var(--t1)} .lrow .ltile:not(.sm){color:var(--t2);box-shadow:inset 0 0 0 1px var(--line2)} .ltile small{font-size:11px;font-weight:600;color:var(--t4)}
+.lrow .ltile.dtile{gap:1px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dtile b{display:block;font-size:17px;font-weight:800;line-height:1.05}
+.dtile b:first-child{color:var(--t3)} .dtile b:last-child{color:var(--t1)}
 .ltile.sm{width:46px;height:46px;border-radius:16px}
 .lmain{flex:1;min-width:0}
 .lmain b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2518,10 +2521,12 @@ function clubAbbr(c){ const n=String(c||"").replace(/\s*(CC|GC|C\.C|G\.C|컨트�
   return n.length<=3?n:n.slice(0,2) }
 function clubColor(c){ return "var(--card)" }   // 예전엔 골프장마다 다른 색 → 화면이 산만해서 한 가지로
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+// 기록 목록 앞 날짜 타일: 둥근 네모에 위 월, 아래 일 (두 자리 굵은 숫자)
+function dateTile(dt){ const [,m,d]=dt.split("-"); return `<span class="ltile dtile" aria-label="${+m}월 ${+d}일"><b>${m}</b><b>${d}</b></span>` }
 function rcHtml(r,best){const c=scoreOf(r); const [,m,d]=r.date.split("-"), st=missionState(r), pb=best!=null&&!is9(r)&&c.tot===best;
   const tags=(is9(r)?`<em class="tg">9홀</em>`:"")+(r.demo?`<em class="tg">예시</em>`:"")+(st?`<em class="tg ${st.ok?"ok":"no"}">미션 ${st.ok?"성공":"실패"}</em>`:"");
-  const sub=[`${m}.${d}`, courseTxt(r,"·"), isTotal(r)?"총타만":""].filter(Boolean).join(" · ");
-  return `<button class="lrow" data-id="${r.id}"><span class="ltile" style="background:${clubColor(r.club)}">${esc(clubAbbr(r.club))}</span>
+  const sub=[courseTxt(r,"·"), isTotal(r)?"총타만":""].filter(Boolean).join(" · ");
+  return `<button class="lrow" data-id="${r.id}">${dateTile(r.date)}
       <span class="lmain"><b>${esc(r.club)}${tags}</b><small>${esc(sub)}</small></span>
       <span class="lval lsc"><b>${c.tot??"–"}<em>타</em></b><small>${relTxt(c.rel)}</small></span>
       <span class="lend ${pb?"gold":""}" aria-label="${pb?"개인 최고 기록":"일반 라운드"}">${STAR}</span></button>`}
@@ -2759,7 +2764,7 @@ window.addEventListener("pagehide",flushLesson);
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) flushLesson() });
 // 기록 목록의 레슨 한 줄: 골프장 이름 + 오른쪽 '필드 레슨'
 function lessonHtml(x){
-  return `<button class="lrow" data-lesson="${x.id}"><span class="ltile" style="background:${clubColor(x.club)}">${esc(clubAbbr(x.club))}</span>
+  return `<button class="lrow" data-lesson="${x.id}">${dateTile(x.date)}
       <span class="lmain"><b>${esc(x.club)}</b></span>
       <span class="lval"><small>필드 레슨</small></span>
       <span class="lend" aria-hidden="true"></span></button>`}
