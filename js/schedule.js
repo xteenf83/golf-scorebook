@@ -49,7 +49,7 @@ $("sDate").addEventListener("change",updSchedMode); $("sDate").addEventListener(
 function fillFromSched(x){
   openSetup("hole"); if($("scrSetup").hidden) return false;
   schedStart=x; schedMates=Array.isArray(x.mates)?[...x.mates]:[];
-  $("sDate").value=x.date; $("sTime").value=x.time||"07:00"; $("kMemo").value=x.memo||""; $("sClub").value=x.club; syncClears();
+  $("sDate").value=x.date; $("sTime").value=x.time||"07:00"; $("sClub").value=x.club; syncClears();
   const nine=x.holes===9; $("holesSeg").querySelector(`[data-n="${nine?9:18}"]`).click();
   fillCourseSelects();
   const has=h=>!!(h&&h.courseId&&courses.some(c=>c.id===h.courseId));
@@ -83,7 +83,8 @@ async function saveSched(kind=schedKind){
   const nine=setupHoles===9, co=id=>{const c=courses.find(y=>y.id===id);return c?{courseId:c.id,course:c.name}:null};
   const old=schedEdit&&scheds.find(y=>y.id===schedEdit);
   const body={date,time,club,holes:nine?9:18,front:co($("sFront").value),back:nine?null:co($("sBack").value),
-    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE}),mates:[...schedMates],memo:$("kMemo").value.trim(),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
+    // 메모 칸은 없앴지만 예전 일정에 적어 둔 메모는 그대로 둔다
+    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
   $("startBtn").disabled=$("kindLink").disabled=true;
   try{
     if(old){ await scol.doc(old.id).set(body); scheds=scheds.map(y=>y.id===old.id?{id:old.id,...body}:y) }
