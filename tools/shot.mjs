@@ -34,7 +34,6 @@ const SHOTS = [
   ["info", "done", async p => { await click(p, "#roundList [data-id]"); await click(p, "#roundMore"); await click(p, "#mInfo") }],
   ["course-detail", "done", async p => { await click(p, "[data-tab=Courses]"); await click(p, "#courseList [data-club]") }],
   ["badge-detail", "done", async p => { await click(p, "[data-tab=Badges]"); await click(p, ".bm"); await wait(1600) }],
-  ["setup-lesson", "done", async p => { await p.evaluate(() => document.querySelector("[data-tab=new],#fabTab,.fabbtn").click()); await wait(400); await click(p, '#kindLink') }],
   ["lesson-memo", "done", async p => { await click(p, "#allToggle"); await click(p, '#rlList [data-lesson="l1"]') }],
   ["lesson-list", "done", async p => { await click(p, "#allToggle") }],
   ["setup-score", "done", async p => { await click(p, "#menuBtn"); await click(p, "#pastBtn") }],

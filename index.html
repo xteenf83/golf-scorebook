@@ -1338,8 +1338,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 /* 필드 레슨은 드물어서 큰 버튼 대신 시작 버튼 아래 작은 글자 버튼으로 전환 */
 .kindrow{display:flex;justify-content:center;margin-top:6px}
 #scrSetup.fut .kindrow{display:none}
-#scrSetup:not(.lesson) .lessononly{display:none!important}
-#scrSetup.lesson #modeSeg,#scrSetup.lesson #holesNote,#scrSetup.lesson .grid2>label:not(#sDateWrap):not(#sClubWrap):not(#sFrontWrap):not(#sBackWrap):not(#newCourseWrap):not(.lessononly),#scrSetup.lesson .grid2>div,#scrSetup.lesson .grid2>p,#scrSetup.lesson #setupInfo{display:none!important}
 /* 기록 목록의 레슨 줄: 골프장 이름 + 오른쪽 '필드 레슨'만 */
 .lrow[data-lesson] .lval small{margin:0;font-size:14.5px;font-weight:600;color:var(--t3)}
 /* 레슨 메모 화면: 날짜·골프장은 고정, 메모만 (말하기 또는 타이핑) */
@@ -1348,7 +1346,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 .lmemo .mic,.lmemo .micic{margin-top:12px}
 .lmemo .micic{margin-top:24px}
 .lmemo textarea{min-height:220px;padding:22px 0 16px}
-#scrSetup.lesson #startBtn{margin-top:18px}
 .lmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 4px 0}
 #scrSetup.fut #modeSeg,#scrSetup.fut #ghostWrap,#scrSetup.fut #ghostNote,#scrSetup.fut #missionWrap,#scrSetup.fut #mTargetWrap,#scrSetup.fut #newCourseWrap{display:none!important}
 .rmates{font-size:14px;color:var(--t3);margin-top:4px}
@@ -1547,7 +1544,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
       <p class="note" id="setupInfo" style="margin:10px 0 16px"></p>
       <p class="msg err" id="setupMsg" role="status"></p>
       <button class="primary big" id="startBtn">1번 홀부터 시작</button>
-      <div class="kindrow"><button type="button" class="linkbtn" id="kindLink">필드 레슨으로 기록하기</button></div>
+      <div class="kindrow"><button type="button" class="linkbtn" id="kindLink">필드 레슨으로 시작</button></div>
       <div class="row" id="schedActs" style="margin-top:10px;justify-content:space-between" hidden><button class="outline" id="kCal">캘린더에 추가</button><button class="linkbtn" id="kDel">이 일정 삭제</button></div>
     </section>
   </section>
@@ -1640,7 +1637,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
       <div class="heard" id="lHeard" role="status"></div>
     </section>
     <p class="note voicetip" id="lVoiceLbl">키보드의 🎤(받아쓰기)로 말해서 남길 수 있어요</p>
-    <div class="lmeta"><span class="note" id="lSaved" role="status"></span><button class="linkbtn" id="lDel">이 레슨 삭제</button></div>
+    <div class="lmeta"><span class="note" id="lSaved" role="status"></span><span class="row"><button class="linkbtn" id="lDel">이 레슨 삭제</button><button class="outline" id="lEnd">레슨 마치기</button></span></div>
   </section>
 
   <!-- BADGES -->
@@ -2398,7 +2395,6 @@ function startNewRound(){
 // 새 라운드 화면 열기. mode: hole(홀별 입력) · score(지난 기록: 홀별 타수만)
 function openSetup(mode,msgEl=$("homeMsg")){
   if(!rcol){msgEl.textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
-  setupKind="round"; paintKind();
   schedStart=null; schedEdit=null; schedMates=[]; $("sTime").value="07:00"; $("kMemo").value=""; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").value=""; $("sTee").innerHTML=`<option>${DEFAULT_TEE}</option>`;
   const last=doneRounds()[0]; if(last && !$("sClub").value) $("sClub").value=last.club;
   syncClears(); $("sGhost").value="best"; $("sMission").value=""; $("sMTarget").value="";
@@ -2677,7 +2673,6 @@ async function resolveCourse(sel, club, newName, fallback){
   return {courseId:ref.id,course:name,pars:[...DEFAULT_PARS]};
 }
 $("startBtn").onclick=async()=>{
-  if(setupKind==="lesson") return saveLesson();
   addMate();
   if($("sDate").value>today()) return saveSched();
   const date=$("sDate").value, club=$("sClub").value.trim(), mates=[...schedMates], mt=mates.length?{mates}:{};
@@ -2726,21 +2721,15 @@ $("startBtn").onclick=async()=>{
 /* ---------- 필드 레슨: 날짜·골프장·메모만 ----------
    라운드와 섞이지 않게 따로 저장(users/{uid}/lessons) → 스코어·통계·배지·고스트에는 전혀 들어가지 않는다.
    새 라운드 화면 맨 위 '라운드 | 필드 레슨'으로 고르고, 기록 목록에는 날짜순으로 함께 보인다. */
-let lcol=null, lessons=[], setupKind="round", lessonId=null, lessonFrom="Home", lessonTimer=null;
-function paintKind(){
-  const ls=setupKind==="lesson";
-  $("kindLink").textContent=ls?"라운드로 기록하기":"필드 레슨으로 기록하기";
-  $("scrSetup").classList.toggle("lesson",ls);
-  $("schedActs").hidden=ls||!schedEdit;
-}
-$("kindLink").onclick=()=>{ setupKind=setupKind==="lesson"?"round":"lesson"; $("setupMsg").textContent=""; paintKind(); updSchedMode()};
-// 새 라운드 화면에서 '필드 레슨' → 날짜·골프장만 저장하고 바로 메모 화면으로
+let lcol=null, lessons=[], lessonId=null, lessonFrom="Home", lessonTimer=null;
+// 새 라운드 화면 맨 아래 '필드 레슨으로 시작' → 위에 고른 날짜·골프장·코스 그대로 레슨을 만들고 바로 메모 화면으로
+$("kindLink").onclick=()=>{ $("setupMsg").textContent=""; saveLesson() };
 async function saveLesson(){
   const date=$("sDate").value, club=$("sClub").value.trim();
   if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
   if(!lcol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
   const nine=setupHoles===9, nn=$("sNewCourse").value.trim();
-  $("startBtn").disabled=true;
+  $("kindLink").disabled=true;
   try{
     // 코스: 등록된 코스면 그대로, '새 코스'는 이름을 적었을 때만 만든다 (라운드와 같은 {courseId,course} 모양)
     const co=async(sel,fb)=>{ if(sel!=="__new"){const c=courses.find(y=>y.id===sel);return c?{courseId:c.id,course:c.name}:null}
@@ -2750,10 +2739,10 @@ async function saveLesson(){
     const ref=await lcol.add(body); lessons=[...lessons.filter(y=>y.id!==ref.id),{id:ref.id,...body}];
     openLesson(ref.id,"Home");
   }catch(e){$("setupMsg").textContent="저장하지 못했습니다: "+(e.message||e.code)}
-  $("startBtn").disabled=false;
+  $("kindLink").disabled=false;
 }
 // 진행 중 레슨 = 오늘 날짜 레슨 (가장 최근 것). 진행 중 라운드가 있으면 라운드가 먼저.
-const liveLesson=()=>lessons.filter(x=>x.date===today()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0]||null;
+const liveLesson=()=>lessons.filter(x=>x.date===today()&&!x.endedAt).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0]||null;
 // 쓰는 즉시 이 기기에도 임시 저장 → 앱이 꺼지거나 인터넷이 끊겨도 메모가 날아가지 않음 (클라우드에 반영되면 지움)
 const LDRAFT="gsb.lessonDraft", LOPEN="gsb.lessonOpen";
 function lDrafts(v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(LDRAFT)||"{}")||{}; localStorage.setItem(LDRAFT,JSON.stringify(v)) }catch(e){ return {} } }
@@ -2771,7 +2760,7 @@ function openLesson(id,from="Home"){
   $("lMemo").value=lessonText(x); $("lSaved").textContent=""; $("lHeard").textContent="";
   try{ localStorage.setItem(LOPEN,JSON.stringify({id,from,at:Date.now()})) }catch(e){}
   if($("lMemo").value.replace(/\s+$/,"")!==(x.memo||"")) flushLesson();   // 지난번에 못 올라간 메모가 있으면 지금 올림
-  $("lDel").textContent="이 레슨 삭제"; $("lDel").dataset.ask="";
+  $("lDel").textContent="이 레슨 삭제"; $("lDel").dataset.ask=""; $("lEnd").hidden=x!==liveLesson();
   growLessonMemo();
 }
 function growLessonMemo(){const t=$("lMemo"); t.style.height="auto"; t.style.height=t.scrollHeight+"px"}
@@ -2791,12 +2780,16 @@ $("lMemo").addEventListener("input",()=>{ growLessonMemo(); $("lSaved").textCont
 $("lMemo").addEventListener("blur",flushLesson);
 function lessonBack(){ if(lessonFrom==="Rounds") openAllRounds(); else if(lessonFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} }
 function leaveLesson(){ flushLesson(); lessonId=null; try{ localStorage.removeItem(LOPEN) }catch(e){} lessonBack() }
+// 레슨 마치기: 홈 '진행 중' 카드를 내리고 앱을 다시 열어도 이 화면으로 오지 않게. 메모는 나중에도 목록에서 더할 수 있음
+$("lEnd").onclick=()=>{ const x=lessons.find(y=>y.id===lessonId); if(!x) return;
+  flushLesson(); x.endedAt=Date.now(); if(lcol) lcol.doc(x.id).update({endedAt:x.endedAt});
+  lessonId=null; try{ localStorage.removeItem(LOPEN) }catch(e){} show("Home"); renderHome() };
 // 앱을 새로 열었을 때 레슨 메모 화면을 보던 중이었으면(12시간 안) 그 화면으로 바로 (라운드 autoResume과 같은 방식)
 let lessonResumed=false;
 function lessonAutoResume(){
   if(lessonResumed) return; lessonResumed=true;
   let o=null; try{ o=JSON.parse(localStorage.getItem(LOPEN)||"null") }catch(e){}
-  if(o&&o.id&&Date.now()-(o.at||0)<12*3600e3&&!$("scrHome").hidden&&!playingRound()&&lessons.some(y=>y.id===o.id)) openLesson(o.id,o.from==="Rounds"?"Home":o.from||"Home");
+  if(o&&o.id&&Date.now()-(o.at||0)<12*3600e3&&!$("scrHome").hidden&&!playingRound()&&lessons.some(y=>y.id===o.id&&!y.endedAt)) openLesson(o.id,o.from==="Rounds"?"Home":o.from||"Home");
 }
 $("lDel").onclick=()=>{
   if($("lDel").dataset.ask!=="1"){ $("lDel").dataset.ask="1"; $("lDel").textContent="한 번 더 누르면 삭제돼요"; return }
@@ -2848,9 +2841,6 @@ $("schedBox").onclick=e=>{
 setInterval(()=>{ if(!$("scrHome").hidden&&scheds.length) renderSched() },60000);   // 당일 '○분 남음'
 // 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식·고스트·미션 숨김, 티 시각·메모 보임, 버튼 '일정 저장')
 function updSchedMode(){
-  if(setupKind==="lesson"){ $("scrSetup").classList.remove("fut");
-    $("startBtn").textContent="레슨 저장";
-    if(!$("scrSetup").hidden) $("topTitle").textContent="필드 레슨"; return }
   const fut=$("sDate").value>today();
   if(fut&&setupMode!=="hole") return $("modeSeg").querySelector('[data-m="hole"]').click();   // → 다시 여기로
   $("scrSetup").classList.toggle("fut",fut);
