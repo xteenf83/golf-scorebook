@@ -142,15 +142,6 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .skeys .lab{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .skeys .linkbtn{margin-top:6px}
 .full{grid-column:1/-1}
-
-/* home stats */
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
-.tile{padding:12px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
-.tile:nth-child(4n){border-right:0}
-.tile:nth-last-child(-n+4){border-bottom:0}
-.tile b{display:block;font-family:var(--f-display);font-size:24px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
-.tile span{font-size:11px;color:var(--muted)}
-@media (max-width:420px){.tiles{grid-template-columns:repeat(2,1fr)}.tile:nth-child(4n){border-right:1px solid var(--line)}.tile:nth-child(2n){border-right:0}.tile:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.tile:nth-last-child(-n+2){border-bottom:0}}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{border:0;border-radius:0;padding:6px 12px;font-size:13px;background:transparent}
 .seg button.on{background:var(--accent);color:var(--accent-ink)}
@@ -178,7 +169,6 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .empty{padding:20px 8px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--ink);margin-bottom:4px}
 @media (max-width:340px){.menu{grid-template-columns:1fr}}
-
 /* (예전 입력 화면 공통: 새 라운드 홀별 타수만 버튼에서 사용) */
 .field{display:flex;flex-direction:column;gap:6px}
 .field > .lab{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
@@ -188,7 +178,6 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .opt small{font-size:11px;font-weight:500;color:var(--muted)}
 .opt.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .opt.on small{color:var(--accent-ink);opacity:.85}
-.opt.on.overc{background:var(--over);border-color:var(--over)}
 .pen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .step{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px;background:var(--paper)}
 .step span{font-size:13px;font-weight:600}
@@ -202,7 +191,6 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .voice textarea{font:inherit;font-size:16px;resize:vertical;min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
 .heard{font-size:12px;color:var(--accent);min-height:1.2em}
 .heard.err{color:var(--warn)}
-
 /* round detail */
 .scroll{overflow-x:auto}
 /* 타수 표시: 모양만으로 구분하고 색은 하나 (○ 버디 · ◎ 이글 · □ 보기 · 두 줄 □ 더블 이상) */
@@ -211,7 +199,6 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .kv b{display:block;font-family:var(--f-display);font-size:22px;font-weight:500}
 .kv span{font-size:11px;color:var(--muted)}
 .kv b em{font-style:normal;font-family:var(--f-num);font-size:13px;font-weight:700}
-
 /* courses */
 /* 내 골프 지도: 코스 탭 맨 위. 가 본 시·도는 옅은 초록, 가 본 골프장은 초록 점(자주 갈수록 조금씩 크게) */
 .vmap{padding-bottom:10px}
@@ -252,7 +239,6 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .wl .lval{font-size:14px;color:var(--t3);font-variant-numeric:tabular-nums}
 .course{border-top:1px solid var(--line);padding-block:12px;display:flex;flex-direction:column;gap:8px}
 .course:first-child{border-top:0;padding-top:0}
-.tag9{display:inline-block;font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .tag{font-size:10px;font-weight:700;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
 .pars{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
 .pars button{padding:6px 0;font-family:var(--f-num);font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.1}
@@ -291,10 +277,8 @@ input,select,textarea{border-radius:12px;background:var(--paper)}
 .panel input,.panel select{background:var(--bg)}
 button.primary.big{border-radius:16px;padding:16px;font-size:17px}
 .linkbtn.acc{color:var(--accent);text-decoration:none;font-weight:700;font-size:13px}
-
 /* hero card */
 @keyframes pulse{50%{opacity:.3}}
-
 /* recent rounds */
 .rlfilter{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
 .rlfilter select{min-width:110px}
@@ -302,25 +286,7 @@ button.primary.big{border-radius:16px;padding:16px;font-size:17px}
 .sechead{display:flex;justify-content:space-between;align-items:center;margin-bottom:-8px}
 .sechead b{font-size:16px}
 .rounds{display:flex;flex-direction:column;gap:10px}
-.rc{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;width:100%;text-align:left;font-weight:400;box-shadow:var(--shadow)}
-.rc .date{text-align:center;border-radius:12px;background:var(--bg);padding:6px 0;line-height:1.1}
-.rc .date b{display:block;font-family:var(--f-display);font-size:20px;font-weight:500}
-.rc .date small{font-size:10.5px;color:var(--muted)}
-.rc .m{min-width:0}
-.rc .m b{font-size:15px;display:block;overflow-wrap:anywhere}
-.rc .m small{font-size:12px;color:var(--muted)}
-.rc .s{text-align:right;line-height:1}
-.rc .s b{font-family:var(--f-display);font-size:27px;font-weight:500;display:block;font-variant-numeric:tabular-nums}
-.rc .s small{font-family:var(--f-num);font-size:11.5px}
 .rounds .empty{background:var(--paper);border:1px dashed var(--line);border-radius:18px}
-
-/* more */
-.acct{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
-.acct .meta b{display:block;font-size:16px}
-.acct .meta .note{overflow-wrap:anywhere}
-
-/* round detail */
-.tiles{border-radius:20px;box-shadow:var(--shadow)}
 .course .pars button{border-radius:10px}
 .dtable{overflow-x:auto;margin-top:8px}
 .dtable table{width:100%;border-collapse:collapse;font-family:var(--f-num);font-size:11px;font-variant-numeric:tabular-nums}
@@ -339,16 +305,9 @@ button.primary.big{border-radius:16px;padding:16px;font-size:17px}
 .crow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 2px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:500;font-size:15px;color:var(--ink)}
 .crow:first-child{border-top:0}
 .crow .nm{min-width:0;overflow-wrap:anywhere}
-.crow .nm .cl{color:var(--muted)}
 .crow .rt{display:flex;align-items:center;gap:8px;white-space:nowrap;font-family:var(--f-num);font-size:13px;color:var(--muted)}
 .crow .rt.warn{color:var(--warn);font-weight:600}
 .crow .chev{font-size:20px}
-.parsum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--accent-soft)}
-.parsum span{font-size:14px;font-weight:600}
-.parsum b{font-family:var(--f-display);font-size:30px;font-weight:500;line-height:1}
-.parsum.warn{background:transparent;border:1.5px solid var(--warn)}
-.parsum.warn b,.parsum.warn small{color:var(--warn)}
-.parsum small{flex-basis:100%;font-size:12px;font-weight:600}
 .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;box-sizing:border-box;min-height:46px;text-align:left}
 input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
@@ -365,7 +324,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .ytable tr.hl td{font-weight:700;color:var(--accent)}
 .ytable tbody tr:last-child th,.ytable tbody tr:last-child td{border-bottom:0}
 /* UI 다듬기: 한글 문장은 본문 폰트(Plex Mono에는 한글이 없어 글자 간격이 벌어짐), 작은 뒤로 버튼, 홀 화면 세로 길이 줄이기 */
-.running,.crow .rt{font-family:var(--f-body);font-variant-numeric:tabular-nums}
+.crow .rt{font-family:var(--f-body);font-variant-numeric:tabular-nums}
 .back{border:0;background:none;padding:10px 4px;min-height:44px;margin-block:-10px -6px;color:var(--accent);font-size:15px;font-weight:700}
 .opt{min-height:46px;padding:7px 2px}
 /* 홈 카드 묶음: 옆으로 넘기면 다음 카드 (scroll-snap) */
@@ -414,13 +373,6 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .bhist b{font-family:var(--f-display);font-weight:500;font-size:17px;color:#fff}
 .bround{margin-top:18px;background:#1f1f21;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-size:15px}
 .ovcard .nb i .mdl{width:40px;height:auto;display:block;margin:0 auto}
-.tgl{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink);font-weight:600}
-.tgl:first-of-type{border-top:0}
-.tgl small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
-.tgl input{-webkit-appearance:none;appearance:none;flex:0 0 46px;width:46px;min-width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;padding:0;border:0;cursor:pointer}
-.tgl input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
-.tgl input:checked{background:var(--accent)}
-.tgl input:checked::after{left:21px}
 .bar.top .k{color:var(--accent);font-weight:700}
 .bar.top .t i{background:var(--over)}
 .bar.etc .t i{background:var(--t4);opacity:.45}
@@ -447,7 +399,6 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .shb:active{transform:scale(.94)}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
-
 /* ===== 디자인 v3 공통 (HANDOFF 2·3장) ===== */
 body{font-family:var(--font);letter-spacing:-0.02em;font-feature-settings:'tnum';font-size:16px;font-weight:500;color:var(--t1)}
 button,input,select,textarea{letter-spacing:inherit;font-feature-settings:inherit}
@@ -477,7 +428,6 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .under{color:var(--under)} .even{color:var(--t2)} .over{color:var(--over)}
 .empty{color:var(--t3)}
 .empty b{color:var(--t1)}
-
 /* 세그먼트: 회색 트랙 + 손잡이 */
 .seg{display:inline-flex;background:var(--fill);border:0;border-radius:12px;padding:3px;gap:2px;overflow:visible}
 .seg button{min-height:36px;border:0;border-radius:9px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--t3);background:transparent}
@@ -536,18 +486,6 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .sm.k{border:1.5px solid #F2883C;border-radius:7px;color:var(--bogey-text)}
 .sm.d{background:var(--double);border-radius:7px;color:#fff}
 .sm.t{background:var(--triple);border-radius:7px;color:#fff}
-/* 18홀 결과 띠 */
-.rstrip{display:flex;gap:3px}
-.rstrip i{flex:1;height:8px;border-radius:2px;background:var(--line2)}
-.rstrip i.u{background:var(--under-fill)} .rstrip i.k{background:var(--bogey)} .rstrip i.d{background:var(--double)} .rstrip i.t{background:var(--triple)}
-
-/* 켜기/끄기 스위치 */
-.panel .tgl input,.tgl input{min-height:0;padding:0;border-radius:15px;flex:0 0 51px;width:51px;min-width:51px;height:31px;background:var(--line2)}
-.panel .tgl input::after,.tgl input::after{top:2px;left:2px;width:27px;height:27px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
-.panel .tgl input:checked,.tgl input:checked{background:var(--brand)}
-.panel .tgl input:checked::after,.tgl input:checked::after{left:22px}
-.tgl{font-size:16px;color:var(--t1);border-top-color:var(--line)}
-.tgl small{font-size:13.5px;color:var(--t3)}
 /* 떠 있는 탭 바: 캡슐(홈·분석·코스·배지) + 초록 원 버튼 */
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:10;pointer-events:none}
 @media (display-mode:standalone){.tabbar{bottom:max(14px, env(safe-area-inset-bottom,0px))}}
@@ -563,7 +501,6 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .fab{flex:none;width:68px;height:68px;border-radius:34px;padding:0;background:color-mix(in srgb,var(--brand) 72%,transparent);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);color:#fff;display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(255,255,255,.4),inset 0 -4px 10px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.1),0 12px 18px rgba(14,154,90,.32);pointer-events:auto}
 .fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .fab svg path.fill{fill:currentColor;stroke:none}
-
 /* 유리 가장자리 빛: 고른 흰 테두리 대신 위는 밝게 → 옆은 사라지고 → 아래는 은은하게 (빛이 위에서 들어오는 느낌) */
 .pbar>button,.tabcap,.fab{position:relative}
 .pbar>button::before,.tabcap::before,.fab::before,.rmenu::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--glass-rim);pointer-events:none;
@@ -707,7 +644,6 @@ header.top.nav .cloud.off,header.top.nav .cloud.err,header.top.nav .cloud.show{w
 #nextBtn.go{animation:gopulse 1.4s ease-in-out 2}
 @keyframes gopulse{50%{box-shadow:0 0 0 6px var(--brand-soft)}}
 #scrPlay .field[data-step]{scroll-margin:70px 0 110px}
-
 /* ===== 홈 (HANDOFF 4-2) ===== */
 #scrHome{gap:0}
 #scrHome>*+*{margin-top:12px}
@@ -747,10 +683,6 @@ button.outline{height:40px;min-height:40px;padding:0 16px;border-radius:20px;bac
 .lmain .tg.ok{color:var(--brand-text);background:var(--brand-soft)} .lmain .tg.no{color:var(--t3)}
 .ltile.sm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ltile.sm{width:44px;height:44px;border-radius:15px}
-.ltile.t-o{background:#FFF0EA;color:var(--over)} .ltile.t-b{background:#E8F1FE;color:var(--under)} .ltile.t-g{background:var(--brand-soft);color:var(--brand)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ltile.t-o{background:rgba(242,104,60,.18)}:root:not([data-theme="light"]) .ltile.t-b{background:rgba(77,155,255,.18)}}
-:root[data-theme="dark"] .ltile.t-o{background:rgba(242,104,60,.18)} :root[data-theme="dark"] .ltile.t-b{background:rgba(77,155,255,.18)}
-
 /* ===== 라운드 기록 (HANDOFF 4-4): 흰 바탕 + 밑줄 탭 ===== */
 body.plain{--bg:var(--card)}
 body.plain .statusbar{background:var(--card)}
@@ -854,7 +786,6 @@ svg.flow text.me{fill:var(--brand-text);font-weight:700;font-size:12.5px}
 .sbars i{display:block;width:100%;border-radius:7px;background:var(--line);min-height:3px} .sbars i.hit{background:var(--brand)} .sbars i.miss{background:#F2883C}
 .sbars span{font-size:11.5px;color:var(--t3);font-weight:500;white-space:nowrap;letter-spacing:-0.05em}
 .sbars small{font-size:10.5px;color:var(--t4);white-space:nowrap;letter-spacing:-0.04em;margin-top:-3px}
-.sbnote{margin:8px 0 0;font-size:12px;color:var(--t4)}
 .tipbox{margin-top:14px;background:var(--fill2);border-radius:14px;padding:13px 14px;font-size:14.5px;color:var(--t2);line-height:1.5}
 .ptiles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding-top:6px}
 .ptiles>div{background:var(--fill2);border-radius:16px;padding:14px}
@@ -901,7 +832,6 @@ h3.sub3{padding:22px 20px 0;margin:0;font-size:17px;font-weight:700}
 .cvc{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px}
 .cvc small{flex:1}
 .cvc .chev{color:var(--t4);font-size:20px}
-
 /* ===== 분석 (HANDOFF 4-5) ===== */
 #scrStats,#scrHome,#scrCourses,#scrBadges{padding-top:6px}
 /* 홈 머리 사진: 위 칸(클라우드·메뉴)을 사진 오른쪽 위에 얹는다 */
@@ -924,9 +854,6 @@ h3.sub3{padding:22px 20px 0;margin:0;font-size:17px;font-weight:700}
 #scrStats .phead::after,#scrBadges .phead::after,#scrCourses .phead::after{background:linear-gradient(90deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.1) 60%,rgba(0,0,0,0) 100%)}
 #scrStats .phead>div,#scrBadges .phead>div,#scrCourses .phead>div{bottom:auto;top:50%;transform:translateY(-50%)}
 #scrStats .phead h1,#scrBadges .phead h1,#scrCourses .phead h1{font-size:24px;letter-spacing:-0.03em}
-.rchips{display:flex;gap:8px;padding:0 2px 6px;overflow-x:auto;scrollbar-width:none}
-.rchips button{flex:none;height:38px;min-height:38px;padding:0 16px;border-radius:19px;background:var(--card);color:var(--t2);font-size:14.5px;font-weight:600}
-.rchips button.on{background:var(--t1);color:var(--card);font-weight:700}
 /* 분석 기간: 최근▾ · 시즌▾ · 전체. 스크롤해도 위에 붙어 있고, 고르면 아래 분석이 모두 그 기간으로 */
 .pbar{position:sticky;top:0;z-index:8;margin:-6px -16px -6px;padding:6px 16px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pbar>button{height:44px;min-height:44px;border-radius:22px;padding:0 10px;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);box-shadow:var(--glass-edge),var(--glass-shadow);color:var(--t1);font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;min-width:0}
@@ -966,17 +893,10 @@ svg.ibars text{font-size:12px;font-weight:700;fill:var(--t5);text-anchor:middle;
 .tsfw b{display:block;font-size:12.5px;font-weight:600;color:var(--t1);white-space:nowrap;letter-spacing:-0.04em}
 .tsfw span{font-size:11.5px;color:var(--t4)}
 .tsfw .miss b{color:var(--bogey-text)} .tsfw .hit b{color:var(--brand-text)}
-.ic b.h15{font-size:15px;font-weight:700;margin:16px 0 6px}
 .ic .sbars>div{height:110px}
 .ic .tipbox.ico{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px;border-radius:16px}
 .tic{width:36px;height:36px;border-radius:12px;background:var(--brand-soft);color:var(--brand-text);display:grid;place-items:center;flex:none}
 .tic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ic b.h19{font-size:19px;font-weight:700;letter-spacing:-0.03em;margin-bottom:14px}
-.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.rings>div{display:flex;flex-direction:column;align-items:center;gap:10px}
-.rings svg{width:76px;height:76px} .rings .trk{fill:none;stroke:var(--fill);stroke-width:9}
-.rings text{text-anchor:middle;font-size:17px;font-weight:800;fill:var(--t1);font-family:var(--font)}
-.rings span{font-size:13px;font-weight:600;color:var(--t2);text-align:center;line-height:1.35}
 details.more{margin-top:4px}
 details.more>summary{list-style:none;cursor:pointer;background:var(--card);border-radius:20px;padding:16px 20px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;min-height:44px}
 details.more>summary::-webkit-details-marker{display:none}
@@ -990,7 +910,6 @@ details.more>.screen{margin-top:12px}
 .rx{background:var(--fill2);color:var(--t2)}
 .ytable thead th{border-bottom-color:var(--t1);font-weight:700}
 .ytable tbody th,.ytable thead th:first-child{background:var(--card)}
-
 /* ===== 시작 화면 (HANDOFF 4-1) ===== */
 /* 시작 화면은 fixed: iOS 26은 맨 위 고정 요소의 배경색(#1F3A22)으로 상태 표시줄 칸을 칠한다.
    시작 화면이 사라지면 그다음 고정 요소인 #scroller(앱 배경색)를 다시 읽는다 — #scroller에 배경색이 없으면 초록이 남으니 지우지 말 것 */
@@ -1010,7 +929,6 @@ details.more>.screen{margin-top:12px}
 .sp-track{width:96px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
 .sp-track i{display:block;width:40%;height:4px;border-radius:2px;background:#fff;animation:spLoad 1.6s ease-in-out infinite}
 @keyframes spLoad{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-
 /* ===== 그 밖의 화면 (HANDOFF 4-7) ===== */
 header.top.sub{justify-content:flex-start;gap:2px;margin-left:-10px}
 header.top.sub .tt{flex:1}
@@ -1127,17 +1045,9 @@ div.grow:active{background:none}
 .rst.fresh{background:#F04438;color:#fff}
 .rst.done{background:var(--notice-bg);color:var(--brand-text)}
 .rtype{font-size:12px;font-weight:700;color:var(--t3);flex:none}
-.adminbtn{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:0;min-height:52px;text-align:left;color:var(--t1)}
-.adminbtn .gic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--notice-bg);color:var(--notice-text);flex:none}
-.adminbtn .gic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.adminbtn .t{flex:1;min-width:0;display:flex;flex-direction:column}
-.adminbtn .t b{font-size:17px;font-weight:800}
-.adminbtn .t small{font-size:13px;font-weight:500;color:var(--t3);margin-top:2px}
-.adminbtn .chev{font-size:24px;color:var(--t4);line-height:1}
-.adminbtn .cnt,.adminh .cnt{font-size:13px;font-weight:800;color:#fff;background:#E5671E;border-radius:999px;padding:3px 9px;flex:none}
+.adminh .cnt{font-size:13px;font-weight:800;color:#fff;background:#E5671E;border-radius:999px;padding:3px 9px;flex:none}
 .ovcard.inbox{max-width:420px;text-align:left}
 #inboxBox{overflow:auto;max-height:68vh;margin:0 -2px;padding:0 2px}
-h2 .adm{font-size:12px;font-weight:700;color:var(--t3);background:var(--fill);border-radius:7px;padding:3px 7px;margin-left:6px;vertical-align:middle}
 .adminh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .adminh h2{margin:0}
 .adminh .cnt{font-size:13px;font-weight:800;color:#fff;background:#E5671E;border-radius:999px;padding:3px 9px}
@@ -1179,14 +1089,13 @@ h2 .adm{font-size:12px;font-weight:700;color:var(--t3);background:var(--fill);bo
 .crow{color:var(--t1);border-top-color:var(--line);font-size:16px}
 .crow .rt{font-family:var(--font);color:var(--t3)}
 .dtable table{font-family:var(--font)} .dtable th,.dtable td{border-bottom-color:var(--line)}
-.parsum{background:var(--brand-soft);border-radius:16px} .parsum b{font-family:var(--font);font-weight:800}
-.tag9{color:var(--brand-text);background:var(--brand-soft)} .tag{color:var(--bogey-text);border-color:var(--bogey-text)}
+ .tag{color:var(--bogey-text);border-color:var(--bogey-text)}
 .bhead b{font-family:var(--font);font-size:40px;font-weight:800;letter-spacing:-0.045em;color:var(--brand-text)}
 .bhead span{color:var(--t3)}
 .bcat{font-size:20px} .bm b{font-size:13.5px;font-weight:700} .bm small{color:var(--t4)}
 .bprog{background:var(--line)} .bprog i{background:var(--brand)}
 .bhist b{font-family:var(--font);font-weight:700}
-.acct{display:grid} .avatar{background:var(--brand-soft);color:var(--brand-text)}
+ .avatar{background:var(--brand-soft);color:var(--brand-text)}
 .ygrp{font-family:var(--font);color:var(--t3);font-size:14px;margin:10px 4px 0}
 .rlfilter select{background:var(--card)} #scrRounds .clr input{background:var(--card)}
 .sgrid .sc{background:var(--fill);min-height:0;border:0} .sgrid .sc small,.sgrid .sc b,.sgrid .ss{font-family:var(--font)}
@@ -1198,7 +1107,6 @@ h2 .adm{font-size:12px;font-weight:700;color:var(--t3);background:var(--fill);bo
 .ovcard .lab{color:var(--brand-text)} .ovcard .nb{background:var(--brand-soft)}
 .ovcard .row .linkbtn{display:inline-flex;align-items:center;padding:0 14px}
 #ov .ovcard .row{gap:8px}
-
 /* ===== 홀 기록: 한 화면에 더 많이 (스크롤 줄이기) ===== */
 .play.screen{gap:10px}
 .holecard{gap:12px;padding:16px 18px 14px}
@@ -1242,7 +1150,6 @@ h2 .adm{font-size:12px;font-weight:700;color:var(--t3);background:var(--fill);bo
 .memobtn.has::after{content:"";position:absolute;top:12px;right:13px;width:8px;height:8px;border-radius:50%;background:var(--notice-icon)}
 .bottomnav .pill.gray{flex:0 0 84px}
 .bottomnav .in.edit .pill.gray{flex:1}
-
 /* 분석: 추세 점선 + 옆으로 넘기는 숫자 카드 묶음 */
 svg.ibars text.ax{font-size:12px;font-weight:500;fill:var(--t4)}
 svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-linecap:round}
@@ -1264,7 +1171,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 .sdots{display:flex;justify-content:center;gap:6px}
 .sdots i{width:6px;height:6px;border-radius:3px;background:var(--line2);transition:width .2s}
 .sdots i.on{width:16px;background:var(--t1)}
-
 /* 그래프 카드 ↔ 숫자 요약 카드 */
 .sstats{gap:0!important}
 .sstats .sh{margin-bottom:6px}
@@ -1520,7 +1426,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
         <label id="sDateWrap">날짜<input type="date" id="sDate"></label>
         <label class="futonly" id="sTimeWrap">티 시각<input type="time" id="sTime"></label>
         <label id="sClubWrap">골프장<span class="clr"><input id="sClub" list="clubList" placeholder="예: 서원힐스CC" autocomplete="off"><button type="button" class="x" aria-label="골프장 이름 지우기">×</button></span><datalist id="clubList"></datalist></label>
-        <label id="sFrontWrap"><span id="sFrontLbl">전반 코스</span><select id="sFront"></select></label>
+        <label><span id="sFrontLbl">전반 코스</span><select id="sFront"></select></label>
         <label id="sBackWrap">후반 코스<select id="sBack"></select></label>
         <label id="sTeeWrap">티<select id="sTee"></select></label>
         <label id="ghostWrap">고스트 (과거 나와 대결)<select id="sGhost"><option value="best">베스트</option><option value="last">직전 라운드</option><option value="none">없음</option></select></label>
@@ -2133,7 +2039,7 @@ function fillTeeSelect(sel, cs, want, allowNone){
 }
 const FW = [["L","왼쪽 미스"],["H","페어웨이"],["R","오른쪽 미스"]];
 
-let db=null, rcol=null, ccol=null, rounds=[], courses=[], cur=null, hole=0, range=5;
+let rcol=null, ccol=null, rounds=[], courses=[], cur=null, hole=0, range=5;
 let saving=false, dirty=false, saveTimer=null, pendingDel=null;
 
 function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
@@ -2522,11 +2428,6 @@ function renderYearly(){
 }
 
 
-// 골프장 타일: 이름 앞 2–3글자 + 이름으로 고정 배정한 색
-const TILE_COLORS=["#0E9A5A","#3182F6","#6E5BFF","#F2683C","#00A7B5"];
-function clubAbbr(c){ const n=String(c||"").replace(/\s*(CC|GC|C\.C|G\.C|컨트리클럽|골프클럽|골프장|골프앤리조트|리조트)\s*$/i,"").trim().split(/\s+/)[0]||String(c||"");
-  return n.length<=3?n:n.slice(0,2) }
-function clubColor(c){ return "var(--card)" }   // 예전엔 골프장마다 다른 색 → 화면이 산만해서 한 가지로
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
 // 기록 목록 앞 날짜 타일: 둥근 네모에 위 월, 아래 일 (두 자리 굵은 숫자)
 // 숫자는 굵은 블록 글꼴을 SVG 선으로 직접 그린다: 좁게 그린 뒤 가로로 DK배 늘려서 세로 획만 굵게(가로 획은 얇게)
@@ -2581,8 +2482,10 @@ $("rlYear").onchange=renderAllRounds;
 $("rlSearch").addEventListener("input",renderAllRounds);
 $("roundList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return openLesson(l.dataset.lesson,"Home");const b=e.target.closest("[data-id]");if(b){roundFrom="Home";openRound(b.dataset.id)}};
 $("rlList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return openLesson(l.dataset.lesson,"Rounds");const b=e.target.closest("[data-id]");if(b){roundFrom="Rounds";openRound(b.dataset.id)}};
-$("roundBack").onclick=()=>{ if(roundFrom==="Rounds") openAllRounds(); else if(roundFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} };
-const leaveRound=()=>{ if(roundFrom==="Rounds") openAllRounds(); else if(roundFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} };
+// 기록(라운드·레슨)을 닫을 때 연 곳으로 돌아가기: 전체 라운드 · 코스 · 홈
+function backTo(from){ if(from==="Rounds") openAllRounds(); else if(from==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} }
+const leaveRound=()=>backTo(roundFrom);
+$("roundBack").onclick=leaveRound;
 
 /* ---------- SETUP ---------- */
 function clubs(){return [...new Set(courses.map(c=>c.club))].sort()}
@@ -2778,7 +2681,7 @@ $("lMemo").addEventListener("input",()=>{ growLessonMemo(); $("lSaved").textCont
   if(lessonId){ const d=lDrafts(); d[lessonId]=$("lMemo").value; lDrafts(d) }
   clearTimeout(lessonTimer); lessonTimer=setTimeout(flushLesson,700) });
 $("lMemo").addEventListener("blur",flushLesson);
-function lessonBack(){ if(lessonFrom==="Rounds") openAllRounds(); else if(lessonFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} }
+const lessonBack=()=>backTo(lessonFrom);
 function leaveLesson(){ flushLesson(); lessonId=null; try{ localStorage.removeItem(LOPEN) }catch(e){} lessonBack() }
 // 레슨 마치기: 홈 '진행 중' 카드를 내리고 앱을 다시 열어도 이 화면으로 오지 않게. 메모는 나중에도 목록에서 더할 수 있음
 $("lEnd").onclick=()=>{ const x=lessons.find(y=>y.id===lessonId); if(!x) return;
@@ -4122,10 +4025,6 @@ function ghostDiff(r,onlyDone){
   const g=ghostStrokes(r); let d=0,n=0;
   r.holes.forEach((h,i)=>{ if(g[i]==null||(onlyDone&&!h.done)) return; d+=h.par+h.d-g[i]; n++ });
   return n?{d,n}:null;
-}
-function ghostResultTxt(r,g){
-  const ls=[...new Set(["front","back"].map(k=>r.ghost[k]&&r.ghost[k].label).filter(Boolean))].join(" · ");
-  return (g.d<0?`고스트(${ls})에 ${-g.d}타 차 승리 🏆`:g.d>0?`고스트(${ls})에 ${g.d}타 차 패배`:`고스트(${ls})와 동률`)+(g.n<r.holes.length?` · ${g.n}홀 비교`:"");
 }
 function updGhostNote(){
   const show=setupMode==="hole"&&setOn("ghost");
