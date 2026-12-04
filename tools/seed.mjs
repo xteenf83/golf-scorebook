@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 export const NOW = new Date("2026-10-19T09:30:00+09:00").getTime();
 
 function defaultCourses(root) {
-  const s = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const s = readFileSync(new URL("../js/seed-data.js", import.meta.url), "utf8");
   const m = s.match(/const DEFAULT_COURSES = (\[[\s\S]*?\n\]);/);
   return new Function("return " + m[1])().map((c, i) => ({ id: "c" + i, ...c, createdAt: 1 }));
 }

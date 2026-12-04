@@ -1,0 +1,135 @@
+"use strict";
+// 새 라운드 준비 화면
+/* ---------- SETUP ---------- */
+function clubs(){return [...new Set(courses.map(c=>c.club))].sort()}
+function fillClubList(){$("clubList").innerHTML=clubs().map(c=>`<option value="${esc(c)}">`).join("")}
+function fillCourseSelects(){
+  const club=$("sClub").value.trim(); const cs=courses.filter(c=>c.club===club).sort((a,b)=>a.name.localeCompare(b.name));
+  const opts=cs.map(c=>`<option value="${c.id}">${esc(c.name)} (파${c.pars.reduce((a,b)=>a+b,0)})</option>`).join("")+`<option value="__new">＋ 새 코스</option>`;
+  const pf=$("sFront").value, pb=$("sBack").value;
+  $("sFront").innerHTML=opts; $("sBack").innerHTML=opts;
+  if(cs.length){ $("sFront").value = cs.some(c=>c.id===pf)?pf:cs[0].id; $("sBack").value = cs.some(c=>c.id===pb)?pb:(cs[1]||cs[0]).id; }
+  else { $("sFront").value="__new"; $("sBack").value="__new"; }
+  updSetupInfo();
+}
+function updSetupInfo(){
+  fillScoreGrid();
+  const club=$("sClub").value.trim(); const isNew=$("sFront").value==="__new"||(setupHoles===18&&$("sBack").value==="__new");
+  fillTeeSelect($("sTee"), (setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)), $("sTee").value||DEFAULT_TEE);
+  $("newCourseWrap").hidden=!isNew || !club;
+  $("setupInfo").textContent = !club ? "골프장을 입력하세요. 등록된 골프장은 목록에서 고를 수 있습니다."
+    : isNew ? "새 코스는 기본 배치(파 4·4·3·5·4·4·3·4·5)로 만들어집니다. 실제 파와 다르면 코스 탭에서 이 코스를 열고 수정을 눌러 맞춰 주세요."
+    : "등록된 코스의 홀별 파가 자동으로 적용됩니다.";
+  updGhostNote();
+  const unv=(setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)).filter(c=>c&&c.unverified);
+  if($("sDate").value>today()) $("setupInfo").textContent="미래 날짜라 일정으로 저장돼요. 그날 홈 카드에서 '라운드 시작'을 누르면 바로 1번 홀부터 시작해요.";
+  else if(club&&!isNew&&unv.length) $("setupInfo").textContent=`⚠ ${[...new Set(unv.map(c=>c.name))].join(", ")} 코스는 홀별 파가 아직 확인되지 않았어요. 티잉그라운드 안내판과 다르면 코스 탭에서 수정해 주세요. 한 번 완주하면 확인된 코스로 바뀝니다.`;
+}
+let setupMode="hole", setupHoles=18;
+$("holesSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;setupHoles=+b.dataset.n;
+  [...$("holesSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  const nine=setupHoles===9;
+  $("sBackWrap").hidden=nine; $("tOutWrap").hidden=nine; $("tInWrap").hidden=nine; $("holesNote").hidden=!nine;
+  $("sFrontLbl").textContent=nine?"코스":"전반 코스"; $("tTotal").placeholder=nine?"예: 46":"예: 92"; $("sMTarget").placeholder=nine?"예: 46":"예: 95";
+  updSetupInfo()};
+$("modeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;setupMode=b.dataset.m;
+  [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
+  $("totalBox").hidden=setupMode!=="total"; $("scoreBox").hidden=setupMode!=="score";
+  fillScoreGrid(); fillMission(); updGhostNote(); updSchedMode()};
+/* 홀별 타수만: 고른 코스의 파로 9/18칸을 만들고, 칸을 고른 뒤 아래 버튼(버디·파·보기…)을 누르면 다음 홀로 넘어간다.
+   파는 코스 기준정보라 여기서는 보기만 한다. */
+let gridPars=[], gridVals=[], gridAt=0;
+function fillScoreGrid(){
+  if(setupMode!=="score") return;
+  const parsOf=id=>{const c=courses.find(x=>x.id===id);return c?[...c.pars]:[...DEFAULT_PARS]};
+  const want=setupHoles===9?parsOf($("sFront").value):[...parsOf($("sFront").value),...parsOf($("sBack").value)];
+  const key=[$("sFront").value,$("sBack").value,setupHoles].join("|");
+  if($("scoreGrid").dataset.key!==key){ gridVals=want.map((_,i)=>gridVals[i]??null); gridAt=Math.min(gridAt,want.length-1); }
+  gridPars=want; $("scoreGrid").dataset.key=key;
+  renderScoreGrid();
+}
+function renderScoreGrid(){
+  const half=(a,lbl)=>{const n=gridVals.slice(a,a+9), done=n.every(v=>v!=null), t=n.reduce((x,y)=>x+(y||0),0), p=gridPars.slice(a,a+9).reduce((x,y)=>x+y,0);
+    return `<div class="sgrid"><span class="sl">${lbl}</span>${gridPars.slice(a,a+9).map((pp,j)=>{const i=a+j,v=gridVals[i];
+      return `<button type="button" class="sc ${i===gridAt?"at":""} ${v!=null?relCls(v-pp):""}" data-i="${i}"><small>${i+1}</small><i>파${pp}</i><b>${v??"·"}</b></button>`}).join("")}
+      <b class="ss">${done?`${t}<small>${relTxt(t-p)}</small>`:""}</b></div>`};
+  const p=gridPars[gridAt];
+  $("scoreGrid").innerHTML=half(0,gridPars.length===9?"":"전반")+(gridPars.length===18?half(9,"후반"):"")+
+    `<div class="skeys"><div class="lab">${gridAt+1}번 홀 · 파${p}</div><div class="btns s8">${SCORE_OPTS.map(([d,n])=>`<button type="button" class="opt" data-d="${d}"><b>${p+d}</b><small>${d===5?"+5":n}</small></button>`).join("")}</div>
+    ${gridVals[gridAt]!=null?`<button type="button" class="linkbtn" data-clear="1">${gridAt+1}번 홀 지우기</button>`:""}</div>`;
+}
+$("scoreGrid").addEventListener("click",e=>{
+  const c=e.target.closest(".sc"); if(c){gridAt=+c.dataset.i; return renderScoreGrid();}
+  if(e.target.closest("[data-clear]")){gridVals[gridAt]=null; return renderScoreGrid();}
+  const k=e.target.closest("[data-d]"); if(!k) return;
+  gridVals[gridAt]=gridPars[gridAt]+(+k.dataset.d);
+  const next=gridVals.findIndex((v,i)=>i>gridAt&&v==null); gridAt = next>=0?next:Math.min(gridAt+1,gridPars.length-1);
+  renderScoreGrid();
+});
+$("sClub").addEventListener("input",fillCourseSelects);
+/* 미리 채워진 골프장 이름: 칸을 누르면 전체 선택(바로 타이핑하면 바뀜), 오른쪽 ×로 한 번에 지우기 */
+document.querySelectorAll(".clr").forEach(w=>{
+  const inp=w.querySelector("input"), x=w.querySelector(".x");
+  const sync=()=>x.hidden=!inp.value;
+  inp.addEventListener("input",sync);
+  inp.addEventListener("focus",()=>setTimeout(()=>{ try{inp.setSelectionRange(0,inp.value.length)}catch(e){} },0));
+  x.addEventListener("click",e=>{e.preventDefault(); inp.value=""; inp.dispatchEvent(new Event("input",{bubbles:true})); inp.focus()});
+  sync();
+  w.syncClear=sync;
+});
+const syncClears=()=>document.querySelectorAll(".clr").forEach(w=>w.syncClear&&w.syncClear());
+$("sFront").onchange=updSetupInfo; $("sBack").onchange=updSetupInfo;
+async function resolveCourse(sel, club, newName, fallback){
+  if(sel!=="__new"){const c=courses.find(x=>x.id===sel);return {courseId:c.id,course:c.name,pars:[...c.pars]}}
+  const name=newName||fallback;
+  const ex=courses.find(c=>c.club===club&&c.name===name);
+  if(ex) return {courseId:ex.id,course:ex.name,pars:[...ex.pars]};
+  const ref=await ccol.add({club,name,pars:[...DEFAULT_PARS],createdAt:Date.now()});
+  courses.push({id:ref.id,club,name,pars:[...DEFAULT_PARS]});
+  return {courseId:ref.id,course:name,pars:[...DEFAULT_PARS]};
+}
+$("startBtn").onclick=async()=>{
+  addMate();
+  if($("sDate").value>today()) return saveSched();
+  const date=$("sDate").value, club=$("sClub").value.trim(), mates=[...schedMates], mt=mates.length?{mates}:{};
+  if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
+  const mb=missionBody(); if(mb.error){$("setupMsg").textContent=mb.error;return}
+  $("startBtn").disabled=true;
+  try{
+    const nn=$("sNewCourse").value.trim();
+    const front=await resolveCourse($("sFront").value,club,nn,"전반");
+    const nine=setupHoles===9;
+    const back=nine?null:await resolveCourse($("sBack").value,club,($("sFront").value==="__new"&&$("sBack").value==="__new")?(nn?nn+" (후반)":"후반"):nn,"후반");
+    const pars=nine?[...front.pars]:[...front.pars,...back.pars];
+    if(setupMode==="total"){
+      const tot=+$("tTotal").value, o=nine?null:(+$("tOut").value||null), i=nine?null:(+$("tIn").value||null);
+      if(!(nine?(tot>=20&&tot<=100):(tot>=40&&tot<=200))){$("setupMsg").textContent="총 타수를 입력해 주세요.";$("startBtn").disabled=false;return}
+      if(o&&i&&o+i!==tot){$("setupMsg").textContent=`전반 ${o} + 후반 ${i} = ${o+i}타로 총 타수 ${tot}타와 다릅니다.`;$("startBtn").disabled=false;return}
+      const body={date,club,front,back,holesPlayed:setupHoles,tee:$("sTee").value||DEFAULT_TEE,type:"total",total:tot,par:pars.reduce((a,b)=>a+b,0),status:"done",...(mb.mission?{mission:mb.mission}:{}),...mt,createdAt:Date.now(),updatedAt:Date.now()};
+      if(o) body.out=o; if(i) body.in=i;
+      const ref=await rcol.add(body); consumeSched(); ["tTotal","tOut","tIn"].forEach(k=>$(k).value="");
+      $("startBtn").disabled=false; rounds.push({id:ref.id,...body}); openRound(ref.id,true); return;
+    }
+    if(setupMode==="score"){
+      const v=gridVals.slice(0,gridPars.length);
+      const miss=gridPars.map((_,i)=>v[i]!=null?null:i+1).filter(Boolean);
+      if(miss.length){$("setupMsg").textContent=`타수를 넣지 않은 홀: ${miss.join(", ")}번`;$("startBtn").disabled=false;return}
+      const holes=pars.map((p,i)=>({par:p,d:v[i]-p,done:true}));
+      const body={date,club,front,back,holes,holesPlayed:setupHoles,tee:$("sTee").value||DEFAULT_TEE,status:"done",...(mb.mission?{mission:mb.mission}:{}),...mt,createdAt:Date.now(),updatedAt:Date.now()};
+      const ref=await rcol.add(body); consumeSched(); gridVals=[]; gridAt=0; $("scoreGrid").dataset.key=""; $("sNewCourse").value="";
+      $("startBtn").disabled=false; rounds.push({id:ref.id,...body}); openRound(ref.id,true); return;
+    }
+    const holes=pars.map(newHole);
+    const body={date,club,front,back,holes,holesPlayed:setupHoles,tee:$("sTee").value||DEFAULT_TEE,status:"playing",...(mb.mission?{mission:mb.mission}:{}),...mt,...(schedStart&&schedStart.time?{teeTime:schedStart.time}:{}),createdAt:Date.now(),updatedAt:Date.now()};
+    // 고스트: 9홀 코스(courseId)마다 따로 고른다. 그 코스 기록이 없으면 그 9홀은 고스트 없음
+    if(setOn("ghost")&&$("sGhost").value!=="none"){
+      const pick=h=>{const x=h&&pickGhost(h.courseId,$("sGhost").value,null); if(x) delete x.tot; return x||null};
+      const gf=pick(front), gb=nine?null:pick(back); if(gf||gb) body.ghost={front:gf,back:gb};
+    }
+    const ref=await rcol.add(body);
+    consumeSched();
+    cur={id:ref.id,...body}; hole=0; $("sNewCourse").value="";
+    renderPlay(); show("Play");
+  }catch(e){$("setupMsg").textContent="시작하지 못했습니다: "+(e.message||e.code)}
+  $("startBtn").disabled=false;
+};

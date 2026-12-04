@@ -38,7 +38,7 @@ jobs:
           path: beta
       - name: Collect site files
         run: |
-          FILES="index.html manifest.webmanifest sw.js firebase-config.js icons images"
+          FILES="index.html manifest.webmanifest sw.js firebase-config.js css js icons images"
           mkdir _site
           (cd main && cp -r $FILES ../_site/)
           if [ -f beta/index.html ]; then

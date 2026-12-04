@@ -3,7 +3,10 @@
 아이폰 홈 화면에서 쓰는 개인용 골프 스코어북 PWA. 자세한 기능·데이터 설명은 `README.md`, 디자인 기준은 `design/v3/HANDOFF.md`.
 
 ## 구조
-- 앱 전체가 `index.html` 한 파일(빌드 도구 없음). 외부 라이브러리는 Firebase·글꼴(Pretendard)만.
+- 빌드 도구 없음. `index.html`(화면 틀) + `css/app.css` + `js/*.js`(기능별, 적힌 순서대로 실행·전역 공간 공유). 외부 라이브러리는 Firebase·글꼴(Pretendard)만.
+- 파일 사이에서 맨 위(top-level)에서 바로 실행되는 코드는 **앞 파일 것만** 쓸 수 있다(뒤 파일의 const는 아직 없음). 시작 코드는 `js/app.js`(맨 마지막)에.
+- 새 js 파일은 `index.html` 아래 `<script defer src="js/이름.js?v=NN">`로 넣는다(sw.js는 index.html을 읽어 자동 캐시).
+- 버전은 `node tools/bump.mjs` 한 번으로 올린다(APP_VERSION·sw.js 캐시 이름·css/js 주소 ?v= 를 함께).
 - `sw.js`: 오프라인 캐시. `firebase-config.js`: 공개되어도 되는 Firebase 웹 설정(진짜 비밀 아님).
 - `tools/`: 개발용 점검 도구(배포 안 됨). `tools/ics-worker/`: Cloudflare Worker(캘린더 .ics).
 

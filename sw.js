@@ -1,8 +1,8 @@
-// 오프라인 캐시: 앱 화면 파일·사진은 "인터넷 먼저, 안 되면 저장본", 라이브러리·글꼴(Pretendard)은 "저장본 먼저".
+// 오프라인 캐시: 앱 화면 파일은 "인터넷 먼저, 안 되면 저장본", 사진·버전 붙은 css·js·라이브러리·글꼴(Pretendard)은 "저장본 먼저".
 // 데이터(Firestore)와 로그인 요청은 건드리지 않습니다 — Firestore가 자체적으로 오프라인 저장을 합니다.
 // 베타(/beta/)는 같은 사이트 안이라 저장 공간을 함께 쓰므로 이름을 따로 두고, 서로의 저장본을 지우지 않는다
 const IS_BETA = self.registration.scope.includes("/beta/");
-const CACHE = (IS_BETA ? "beta-" : "") + "golf-scorebook-v130";
+const CACHE = (IS_BETA ? "beta-" : "") + "golf-scorebook-v131";
 const SHELL = ["./", "./index.html", "./firebase-config.js", "./manifest.webmanifest",
   "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png",
   "./images/splash-aerial-bunkers.jpg", "./images/home-live-aerial.jpg", "./images/insights-header-bunker.jpg", "./images/share-card-lush.jpg",
@@ -14,7 +14,10 @@ const CDN_HOSTS = ["www.gstatic.com", "cdn.jsdelivr.net"];
 self.addEventListener("install", e => {
   // cache:"reload" = 새 버전 설치 때 보관된 옛 사본이 아니라 서버의 최신 파일을 받음
   e.waitUntil(caches.open(CACHE).then(c => Promise.all([
-    c.addAll(SHELL.map(u => new Request(u, { cache: "reload" }))),
+    // 앱 파일 + index.html이 불러오는 css·js(버전 붙은 주소 그대로)를 함께 받아 둔다
+    c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))
+      .then(() => c.match("./index.html")).then(r => r.text())
+      .then(t => c.addAll([...new Set(t.match(/(?:css|js)\/[\w-]+\.(?:css|js)\?v=\d+/g))].map(u => new Request("./" + u, { cache: "reload" })))),
     c.add(new Request(FONT_CSS, { mode: "cors" })).catch(() => {})   // 글꼴을 못 받아도 설치는 계속 (기본 글꼴로 표시)
   ])).then(() => self.skipWaiting()));
 });
@@ -52,8 +55,9 @@ self.addEventListener("fetch", e => {
   if (url.origin === location.origin) {
     if (url.pathname.includes("/__/")) return;
     if (!IS_BETA && url.pathname.includes("/beta/")) return;   // 정식 앱은 베타 파일을 건드리지 않음
-    // 사진·아이콘은 바뀌지 않으므로 저장본 먼저 (시작 화면 사진이 바로 뜨게)
-    e.respondWith(/\.(jpg|png)$/.test(url.pathname) ? cacheFirst(req) : networkFirst(req, e));
+    // 사진·아이콘은 바뀌지 않으므로 저장본 먼저 (시작 화면 사진이 바로 뜨게).
+    // css·js는 주소에 버전(?v=)이 붙어 있어 버전마다 다른 파일 → 저장본 먼저. index.html과 늘 같은 버전끼리 열린다
+    e.respondWith(/\.(jpg|png)$/.test(url.pathname) || /\/(css|js)\/[^/]+\?v=/.test(url.pathname + url.search) ? cacheFirst(req) : networkFirst(req, e));
   } else if (CDN_HOSTS.includes(url.hostname) &&
              (url.hostname === "www.gstatic.com" ? url.pathname.startsWith("/firebasejs/") : url.pathname.startsWith("/gh/orioncactus/pretendard@"))) {
     e.respondWith(cacheFirst(req));

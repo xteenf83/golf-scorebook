@@ -5,12 +5,12 @@ description: 골프 스코어북 앱을 배포한다(버전 올리기 → 점검
 
 # 배포 절차
 
-배포 = `main` 브랜치에 푸시. `.github/workflows/pages.yml`이 `index.html manifest.webmanifest sw.js firebase-config.js icons images`만 GitHub Pages(https://xteenf83.github.io/golf-scorebook/)로 올린다.
+배포 = `main` 브랜치에 푸시. `.github/workflows/pages.yml`이 `index.html manifest.webmanifest sw.js firebase-config.js css js icons images`만 GitHub Pages(https://xteenf83.github.io/golf-scorebook/)로 올린다.
 `beta` 브랜치는 같은 사이트의 `/beta/`(https://xteenf83.github.io/golf-scorebook/beta/)로 함께 올라가는 미리보기 주소다. 지인들은 정식 주소만 쓴다.
 
 ## 1. 버전 올리기 (앱 화면·동작이 바뀐 경우 반드시)
-- `index.html`의 `const APP_VERSION = "vNN";` 과 `sw.js`의 `"golf-scorebook-vNN"` 숫자를 **같이** 1 올린다.
-  둘 중 하나만 올리면 폰의 홈 화면 앱이 옛 파일을 계속 쓴다.
+- `node tools/bump.mjs` 를 실행한다. `js/seed-data.js`의 `APP_VERSION`, `sw.js`의 캐시 이름, `index.html`의 css·js 주소 `?v=` 숫자를 **함께** 1 올린다.
+  손으로 하나만 올리면 폰의 홈 화면 앱이 옛 파일을 계속 쓰거나 옛것·새것을 섞어 연다.
 - 새 이미지·파일을 추가했다면 `sw.js`의 캐시 목록에 넣는다(오프라인 동작 유지).
   최상위에 새 파일/폴더를 만들었다면 `pages.yml`의 `cp` 줄에도 넣어야 배포된다.
 - 바뀐 기능은 `README.md`의 해당 설명도 고친다.
