@@ -1177,7 +1177,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 .mrow .chip{font-size:14px;font-weight:600;background:var(--fill);border-radius:999px;padding:2px 2px 2px 12px;display:inline-flex;gap:2px;align-items:center}
 .mrow .chip button{border:0;background:none;color:var(--t3);padding:4px 8px;min-height:0;font-size:15px}
 .mrow input{flex:1;min-width:140px}
-.alarm{display:flex;flex-direction:column;gap:4px;background:var(--fill);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--t2)}
 /* 새 라운드 화면 맨 위: 입력 방식 + 18/9홀 한 줄 */
 .setrow{display:flex;gap:6px;margin-bottom:12px;min-width:0}
 .setrow #modeSeg{flex:1;min-width:0}

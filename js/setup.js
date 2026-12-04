@@ -22,7 +22,7 @@ function updSetupInfo(){
     : "등록된 코스의 홀별 파가 자동으로 적용됩니다.";
   updGhostNote();
   const unv=(setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)).filter(c=>c&&c.unverified);
-  if($("sDate").value>today()) $("setupInfo").textContent=schedKind==="lesson"?"미래 날짜라 필드 레슨 일정으로 저장돼요. 그날 홈 카드에서 '레슨 시작'을 누르면 바로 레슨 메모로 넘어가요.":"미래 날짜라 일정으로 저장돼요. 그날 홈 카드에서 '라운드 시작'을 누르면 바로 1번 홀부터 시작해요.";
+  if($("sDate").value>today()){ if(club) $("setupInfo").textContent="" }   // 일정은 설명 없이
   else if(club&&!isNew&&unv.length) $("setupInfo").textContent=`⚠ ${[...new Set(unv.map(c=>c.name))].join(", ")} 코스는 홀별 파가 아직 확인되지 않았어요. 티잉그라운드 안내판과 다르면 코스 탭에서 수정해 주세요. 한 번 완주하면 확인된 코스로 바뀝니다.`;
 }
 let setupMode="hole", setupHoles=18;
