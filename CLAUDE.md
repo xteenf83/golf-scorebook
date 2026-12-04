@@ -16,11 +16,19 @@
 - 화면을 바꾸는 요청은 **시안(스크린샷)을 먼저** 보여 주고 확인받은 뒤 반영.
 - 기본 코스에 골프장을 추가하면 `CLUB_LOC` 좌표도 함께 넣고 `COURSES_SEED_VERSION`을 1 올림.
 
+## 코드가 늘어지지 않게
+- **바꾸면 옛것은 지운다**: 기능·디자인을 바꾸면 옛 코드(함수·CSS·HTML·localStorage 키)를 같은 커밋에서 지운다. 시안에서 탈락한 안도 남기지 않는다.
+- **만들기 전에 찾는다**: 비슷한 함수·스타일이 있으면 그걸 고쳐 쓴다. 같은 코드를 복사해 두 번 쓰지 않는다(두 번째부터는 함수로 묶기).
+- **기능 하나는 한곳에**: 새 기능의 JS는 `/* ---------- 기능 이름 ---------- */` 머리 주석 아래 한 덩어리로, CSS도 한곳에 모은다.
+- **정리 주기**: 버전이 10 오를 때마다(v130, v140…) `node tools/dead-code.mjs`와 겹친 코드 정리를 한 번 하고 `shot-diff`로 화면이 그대로인지 확인한다.
+
 ## 점검
 ```sh
 node tools/flow-test.mjs        # 홀 입력 흐름 회귀 테스트
 node tools/calc-check.mjs       # 분석 숫자 손계산 대조
 node tools/shot.mjs shots --only=home,stats   # 화면 스크린샷 (라이트/다크)
+node tools/dead-code.mjs        # 안 쓰는 함수·CSS·id 찾기
+node tools/shot-diff.mjs [기준=origin/main]   # 기준 커밋과 모든 화면 픽셀 비교 (정리 뒤 화면이 그대로인지)
 ```
 
 ## 배포

@@ -12,6 +12,8 @@ const req = createRequire(import.meta.url);
 let pw; try { pw = req("playwright") } catch { pw = req(path.join(execFileSync("npm", ["root", "-g"]).toString().trim(), "playwright")) }
 export const { chromium } = pw;
 export const ROOT = path.resolve(new URL("..", import.meta.url).pathname);
+// 앱 파일을 읽을 폴더 (shot-diff가 기준 커밋을 따로 꺼내 비교할 때 바꿈)
+const APP_ROOT = process.env.APP_ROOT || ROOT;
 const CACHE = process.env.SHOT_CACHE || "/tmp/claude-0/shot-cache";
 mkdirSync(CACHE, { recursive: true });
 
@@ -28,7 +30,7 @@ export async function routeAll(ctx) {
     const u = new URL(route.request().url());
     try {
       if (u.hostname === "app.local") {
-        const p = path.join(ROOT, decodeURIComponent(u.pathname));
+        const p = path.join(APP_ROOT, decodeURIComponent(u.pathname));
         if (!existsSync(p)) return route.fulfill({ status: 404, body: "" });
         return route.fulfill({ body: readFileSync(p), contentType: TYPES[p.split(".").pop()] || "application/octet-stream" });
       }
@@ -47,6 +49,8 @@ export async function openApp(browser, { scenario = "full", scheme = "light", wi
   await routeAll(ctx);
   const sd = seed || makeSeed(scenario === "login" ? "empty" : scenario); sd.signedIn = scenario !== "login";
   await ctx.addInitScript(s => { window.__SEED = s }, sd);
+  // 무작위(공유 카드 사진 등)를 매번 같게: 화면 전후 비교(shot-diff)에서 우연한 차이가 안 나도록
+  await ctx.addInitScript(() => { let x = 20261204; Math.random = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648 });
   const p = await ctx.newPage();
   p.errs = []; p.on("pageerror", e => p.errs.push(e.message));
   await p.clock.setFixedTime(new Date(NOW));

@@ -20,8 +20,10 @@ description: 골프 스코어북 앱을 배포한다(버전 올리기 → 점검
 node tools/flow-test.mjs      # "모두 통과"
 node tools/calc-check.mjs     # "모두 일치"
 node tools/shot.mjs <스크래치폴더>/shots --only=<바꾼 화면>   # 오류·가로 넘침 메시지가 없어야 함
+node tools/dead-code.mjs      # "안 쓰는 코드 없음" (이번에 바꾸며 남은 옛 코드가 있으면 지우고 배포)
 ```
 바꾼 화면은 스크린샷을 직접 열어 라이트/다크 모두 확인한다. 서비스워커를 건드렸으면 `node tools/offline-test.mjs`도.
+화면을 바꾸지 않는 수정(정리·버그 고침)은 `node tools/shot-diff.mjs`로 배포본과 모든 화면이 같은지 확인한다(다르면 `shots/diff/`를 열어 의도한 차이인지 본다).
 
 ## 3. 베타로 먼저 확인 (화면·흐름이 크게 바뀌었거나 사용자가 원할 때)
 - `git push origin HEAD:beta` (beta는 미리보기 전용이라 정식 기록 대신 덮어써도 됨: 필요하면 `--force-with-lease`).
