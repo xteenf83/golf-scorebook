@@ -1335,7 +1335,9 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 #scrSetup.fut #sDateWrap,#scrSetup.fut #sTimeWrap,#scrSetup.fut #sClubWrap{order:0}
 #scrSetup.fut #sTeeWrap{order:1}
 /* 필드 레슨: 날짜·골프장·메모만 (스코어·코스·동반자 없음) */
-.kindseg{margin-bottom:12px}
+/* 필드 레슨은 드물어서 큰 버튼 대신 시작 버튼 아래 작은 글자 버튼으로 전환 */
+.kindrow{display:flex;justify-content:center;margin-top:6px}
+#scrSetup.fut .kindrow{display:none}
 #scrSetup:not(.lesson) .lessononly{display:none!important}
 #scrSetup.lesson #modeSeg,#scrSetup.lesson #holesNote,#scrSetup.lesson .grid2>label:not(#sDateWrap):not(#sClubWrap):not(#sFrontWrap):not(#sBackWrap):not(#newCourseWrap):not(.lessononly),#scrSetup.lesson .grid2>div,#scrSetup.lesson .grid2>p,#scrSetup.lesson #setupInfo{display:none!important}
 /* 기록 목록의 레슨 줄: 골프장 이름 + 오른쪽 '필드 레슨'만 */
@@ -1512,7 +1514,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
   <!-- SETUP -->
   <section class="screen" id="scrSetup" hidden>
     <section class="panel">
-      <div class="seg full kindseg" id="kindSeg" aria-label="기록 종류"><button data-k="round" class="on">라운드</button><button data-k="lesson">필드 레슨</button></div>
       <div class="setrow" id="modeRow">
         <div class="seg" id="modeSeg" aria-label="입력 방식"><button data-m="hole" class="on">홀별 입력</button><button data-m="score">홀별 타수</button><button data-m="total">총 타수</button></div>
         <div class="seg" id="holesSeg"><button data-n="18" class="on">18홀</button><button data-n="9">9홀</button></div>
@@ -1546,6 +1547,7 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
       <p class="note" id="setupInfo" style="margin:10px 0 16px"></p>
       <p class="msg err" id="setupMsg" role="status"></p>
       <button class="primary big" id="startBtn">1번 홀부터 시작</button>
+      <div class="kindrow"><button type="button" class="linkbtn" id="kindLink">필드 레슨으로 기록하기</button></div>
       <div class="row" id="schedActs" style="margin-top:10px;justify-content:space-between" hidden><button class="outline" id="kCal">캘린더에 추가</button><button class="linkbtn" id="kDel">이 일정 삭제</button></div>
     </section>
   </section>
@@ -2719,12 +2721,11 @@ $("startBtn").onclick=async()=>{
 let lcol=null, lessons=[], setupKind="round", lessonId=null, lessonFrom="Home", lessonTimer=null;
 function paintKind(){
   const ls=setupKind==="lesson";
-  [...$("kindSeg").children].forEach(b=>b.classList.toggle("on",b.dataset.k===setupKind));
+  $("kindLink").textContent=ls?"라운드로 기록하기":"필드 레슨으로 기록하기";
   $("scrSetup").classList.toggle("lesson",ls);
   $("schedActs").hidden=ls||!schedEdit;
 }
-$("kindSeg").onclick=e=>{const b=e.target.closest("button"); if(!b||b.dataset.k===setupKind) return;
-  setupKind=b.dataset.k; $("setupMsg").textContent=""; paintKind(); updSchedMode()};
+$("kindLink").onclick=()=>{ setupKind=setupKind==="lesson"?"round":"lesson"; $("setupMsg").textContent=""; paintKind(); updSchedMode()};
 // 새 라운드 화면에서 '필드 레슨' → 날짜·골프장만 저장하고 바로 메모 화면으로
 async function saveLesson(){
   const date=$("sDate").value, club=$("sClub").value.trim();
