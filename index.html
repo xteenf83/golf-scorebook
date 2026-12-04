@@ -2281,7 +2281,8 @@ document.addEventListener("click",e=>{ if(!$("rangeMenu").hidden&&!e.target.clos
 function homeHead(){
   const p=playingRound();
   $("homeTitle").textContent = userName?`안녕하세요, ${userName}님`:"나의 골프 스코어북";
-  $("homeSub").innerHTML = p ? `<i class="live"></i>라운드 진행 중 · ${esc(p.club)}` : `${handName()} · ${new Date().getFullYear()} 시즌`;
+  const ls=!p&&liveLesson();
+  $("homeSub").innerHTML = p ? `<i class="live"></i>라운드 진행 중 · ${esc(p.club)}` : ls ? `<i class="live"></i>필드 레슨 중 · ${esc(ls.club)}` : `${handName()} · ${new Date().getFullYear()} 시즌`;
   renderInstallNote();
 }
 function renderHome(){
@@ -2305,6 +2306,13 @@ function renderHome(){
       <img src="images/home-live-aerial.jpg" alt="" onerror="this.style.visibility='hidden'"><button class="iconbtn more" id="resumeMore" aria-label="진행 중 라운드 메뉴 (삭제)"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></section>`;
     $("resumeMore").onclick=()=>acts(true);
     acts(false);
+  } else if(liveLesson()){
+    // 오늘 필드 레슨: 라운드처럼 홈 맨 위에서 바로 메모 이어 쓰기
+    const x=liveLesson(), n=(lessonText(x).match(/\S.*$/gm)||[]).length;
+    $("resumeBox").innerHTML=`<section class="panel live"><div class="lmain"><b>필드 레슨 중이에요</b><small>${esc([courseTxt(x,"·"),n?`메모 ${n}줄`:"아직 메모 없음"].filter(Boolean).join(" · "))}</small>
+      <div id="resumeActs"><button class="outline" id="lessonResume">메모 이어 쓰기</button></div></div>
+      <img src="images/home-live-aerial.jpg" alt="" onerror="this.style.visibility='hidden'"></section>`;
+    $("lessonResume").onclick=()=>openLesson(x.id,"Home");
   } else $("resumeBox").innerHTML="";
   renderSched(); renderHero(); renderMissionNote();
   renderRoundList();
@@ -2744,6 +2752,15 @@ async function saveLesson(){
   }catch(e){$("setupMsg").textContent="저장하지 못했습니다: "+(e.message||e.code)}
   $("startBtn").disabled=false;
 }
+// 진행 중 레슨 = 오늘 날짜 레슨 (가장 최근 것). 진행 중 라운드가 있으면 라운드가 먼저.
+const liveLesson=()=>lessons.filter(x=>x.date===today()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0]||null;
+// 쓰는 즉시 이 기기에도 임시 저장 → 앱이 꺼지거나 인터넷이 끊겨도 메모가 날아가지 않음 (클라우드에 반영되면 지움)
+const LDRAFT="gsb.lessonDraft", LOPEN="gsb.lessonOpen";
+function lDrafts(v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(LDRAFT)||"{}")||{}; localStorage.setItem(LDRAFT,JSON.stringify(v)) }catch(e){ return {} } }
+const lessonText=x=>{ const d=lDrafts()[x.id]; return d!=null?d:(x.memo||"") };
+function lessonSynced(){ const d=lDrafts(); let ch=false;
+  for(const id of Object.keys(d)){ const x=lessons.find(y=>y.id===id); if(!x||(x.memo||"")===d[id].replace(/\s+$/,"")){ delete d[id]; ch=true } }
+  if(ch) lDrafts(d) }
 // 레슨 메모 화면: 날짜·골프장은 그대로 두고 메모만 고친다 (입력하면 잠시 뒤 자동 저장)
 function openLesson(id,from="Home"){
   const x=lessons.find(y=>y.id===id); if(!x) return;
@@ -2751,7 +2768,9 @@ function openLesson(id,from="Home"){
   $("topBack").setAttribute("aria-label",from==="Rounds"?"전체 라운드로":from==="Courses"?"코스로":"홈으로");
   const [y,m,d]=x.date.split("-");
   $("topEyebrow").textContent=`필드 레슨 · ${y}.${m}.${d}`; $("topTitle").textContent=x.club;
-  $("lMemo").value=x.memo||""; $("lSaved").textContent=""; $("lHeard").textContent="";
+  $("lMemo").value=lessonText(x); $("lSaved").textContent=""; $("lHeard").textContent="";
+  try{ localStorage.setItem(LOPEN,JSON.stringify({id,from,at:Date.now()})) }catch(e){}
+  if($("lMemo").value.replace(/\s+$/,"")!==(x.memo||"")) flushLesson();   // 지난번에 못 올라간 메모가 있으면 지금 올림
   $("lDel").textContent="이 레슨 삭제"; $("lDel").dataset.ask="";
   growLessonMemo();
 }
@@ -2762,17 +2781,27 @@ function flushLesson(){
   const memo=$("lMemo").value.replace(/\s+$/,"");
   if(memo===(x.memo||"")) return;
   x.memo=memo; x.updatedAt=Date.now();
+  try{ localStorage.setItem(LOPEN,JSON.stringify({id:x.id,from:lessonFrom,at:Date.now()})) }catch(e){}
   if(lcol) lcol.doc(x.id).update({memo,updatedAt:x.updatedAt});
   $("lSaved").textContent="저장됨";
 }
 $("lMemo").addEventListener("input",()=>{ growLessonMemo(); $("lSaved").textContent="";
+  if(lessonId){ const d=lDrafts(); d[lessonId]=$("lMemo").value; lDrafts(d) }
   clearTimeout(lessonTimer); lessonTimer=setTimeout(flushLesson,700) });
 $("lMemo").addEventListener("blur",flushLesson);
 function lessonBack(){ if(lessonFrom==="Rounds") openAllRounds(); else if(lessonFrom==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} }
-function leaveLesson(){ flushLesson(); lessonId=null; lessonBack() }
+function leaveLesson(){ flushLesson(); lessonId=null; try{ localStorage.removeItem(LOPEN) }catch(e){} lessonBack() }
+// 앱을 새로 열었을 때 레슨 메모 화면을 보던 중이었으면(12시간 안) 그 화면으로 바로 (라운드 autoResume과 같은 방식)
+let lessonResumed=false;
+function lessonAutoResume(){
+  if(lessonResumed) return; lessonResumed=true;
+  let o=null; try{ o=JSON.parse(localStorage.getItem(LOPEN)||"null") }catch(e){}
+  if(o&&o.id&&Date.now()-(o.at||0)<12*3600e3&&!$("scrHome").hidden&&!playingRound()&&lessons.some(y=>y.id===o.id)) openLesson(o.id,o.from==="Rounds"?"Home":o.from||"Home");
+}
 $("lDel").onclick=()=>{
   if($("lDel").dataset.ask!=="1"){ $("lDel").dataset.ask="1"; $("lDel").textContent="한 번 더 누르면 삭제돼요"; return }
   const id=lessonId; if(!id) return; clearTimeout(lessonTimer); lessonId=null;
+  try{ localStorage.removeItem(LOPEN); const d=lDrafts(); delete d[id]; lDrafts(d) }catch(e){}
   lessons=lessons.filter(y=>y.id!==id); if(lcol) lcol.doc(id).delete(); lessonBack();
 };
 window.addEventListener("pagehide",flushLesson);
@@ -4672,7 +4701,9 @@ function start(user){
   },()=>{}));
   unsubs.push(lcol.onSnapshot(snap=>{
     lessons=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.date&&x.club);
+    if(!snap.metadata.hasPendingWrites) lessonSynced();   // 클라우드에 올라간 뒤에만 임시 저장을 지움
     if(!$("scrLesson").hidden&&lessonId&&!lessons.some(y=>y.id===lessonId)) leaveLesson();
+    if(!snap.metadata.fromCache||lessons.length) lessonAutoResume();
     if(!$("scrHome").hidden) renderHome();
     if(!$("scrRounds").hidden) renderAllRounds();
     if(!$("scrCourses").hidden&&!clubSel) renderVisitMap();
