@@ -43,7 +43,8 @@ jobs:
           (cd main && cp -r $FILES ../_site/)
           if [ -f beta/index.html ]; then
             mkdir _site/beta
-            (cd beta && cp -r $FILES ../_site/beta/)
+            # beta가 옛 구조일 수 있으니 있는 파일만 복사 (예: css·js 폴더가 없던 버전)
+            (cd beta && for f in $FILES; do [ -e "$f" ] && cp -r "$f" ../_site/beta/; done; true)
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
