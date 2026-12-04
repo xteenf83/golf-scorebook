@@ -5,11 +5,14 @@
    새 라운드 화면 맨 위 '라운드 | 필드 레슨'으로 고르고, 기록 목록에는 날짜순으로 함께 보인다. */
 let lcol=null, lessons=[], lessonId=null, lessonFrom="Home", lessonTimer=null;
 // 새 라운드 화면 맨 아래 '필드 레슨으로 시작' → 위에 고른 날짜·골프장·코스 그대로 레슨을 만들고 바로 메모 화면으로
-$("kindLink").onclick=()=>{ $("setupMsg").textContent=""; saveLesson() };
+// (날짜가 미래면 같은 자리가 '필드 레슨 일정으로 저장' ↔ '라운드 일정으로 저장')
+$("kindLink").onclick=()=>{ $("setupMsg").textContent=""; addMate();
+  if($("sDate").value>today()) return saveSched(schedKind==="lesson"?"round":"lesson");
+  saveLesson() };
 async function saveLesson(){
   const date=$("sDate").value, club=$("sClub").value.trim();
-  if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
-  if(!lcol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
+  if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return false}
+  if(!lcol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return false}
   const nine=setupHoles===9, nn=$("sNewCourse").value.trim();
   $("kindLink").disabled=true;
   try{
@@ -19,9 +22,9 @@ async function saveLesson(){
     const front=await co($("sFront").value,nn), back=nine?null:await co($("sBack").value,$("sFront").value==="__new"?nn+" (후반)":nn);
     const body={date,club,holes:nine?9:18,front,back,memo:"",createdAt:Date.now(),updatedAt:Date.now()};
     const ref=await lcol.add(body); lessons=[...lessons.filter(y=>y.id!==ref.id),{id:ref.id,...body}];
-    openLesson(ref.id,"Home");
+    $("kindLink").disabled=false; openLesson(ref.id,"Home"); return true;
   }catch(e){$("setupMsg").textContent="저장하지 못했습니다: "+(e.message||e.code)}
-  $("kindLink").disabled=false;
+  $("kindLink").disabled=false; return false;
 }
 // 진행 중 레슨 = 오늘 날짜 레슨 (가장 최근 것). 진행 중 라운드가 있으면 라운드가 먼저.
 const liveLesson=()=>lessons.filter(x=>x.date===today()&&!x.endedAt).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0]||null;

@@ -1193,7 +1193,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 /* 필드 레슨: 날짜·골프장·메모만 (스코어·코스·동반자 없음) */
 /* 필드 레슨은 드물어서 큰 버튼 대신 시작 버튼 아래 작은 글자 버튼으로 전환 */
 .kindrow{display:flex;justify-content:center;margin-top:6px}
-#scrSetup.fut .kindrow{display:none}
 /* 기록 목록의 레슨 줄: 골프장 이름 + 오른쪽 '필드 레슨'만 */
 .lrow[data-lesson] .lval small{margin:0;font-size:14.5px;font-weight:600;color:var(--t3)}
 /* 레슨 메모 화면: 날짜·골프장은 고정, 메모만 (말하기 또는 타이핑) */

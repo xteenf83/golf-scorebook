@@ -163,7 +163,7 @@ function startNewRound(){
 // 새 라운드 화면 열기. mode: hole(홀별 입력) · score(지난 기록: 홀별 타수만)
 function openSetup(mode,msgEl=$("homeMsg")){
   if(!rcol){msgEl.textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
-  schedStart=null; schedEdit=null; schedMates=[]; $("sTime").value="07:00"; $("kMemo").value=""; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").value=""; $("sTee").innerHTML=`<option>${DEFAULT_TEE}</option>`;
+  schedStart=null; schedEdit=null; schedKind="round"; schedMates=[]; $("sTime").value="07:00"; $("kMemo").value=""; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").value=""; $("sTee").innerHTML=`<option>${DEFAULT_TEE}</option>`;
   const last=doneRounds()[0]; if(last && !$("sClub").value) $("sClub").value=last.club;
   syncClears(); $("sGhost").value="best"; $("sMission").value=""; $("sMTarget").value="";
   $("modeSeg").querySelector(`[data-m="${mode}"]`).click();
