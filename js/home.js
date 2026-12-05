@@ -160,7 +160,7 @@ function startNewRound(){
   const p=playingRound(); if(p) return openPlay(p.id);
   openSetup("hole");
 }
-// 새 라운드 화면 열기. mode: hole(홀별 입력) · score(지난 기록: 홀별 타수만)
+// 새 라운드 화면 열기. mode: hole(상세 기록) · score(타수만)
 function openSetup(mode,msgEl=$("homeMsg")){
   if(!rcol){msgEl.textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
   schedStart=null; schedEdit=null; schedKind="round"; schedMates=[]; timeAuto=hmNow(); $("sTime").value=timeAuto; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").value=""; $("sTee").innerHTML=`<option>${DEFAULT_TEE}</option>`;

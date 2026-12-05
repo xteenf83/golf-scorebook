@@ -26,6 +26,9 @@ function updSetupInfo(){
   else if(club&&!isNew&&unv.length) $("setupInfo").textContent=`⚠ ${[...new Set(unv.map(c=>c.name))].join(", ")} 코스는 홀별 파가 아직 확인되지 않았어요. 티잉그라운드 안내판과 다르면 코스 탭에서 수정해 주세요. 한 번 완주하면 확인된 코스로 바뀝니다.`;
 }
 let setupMode="hole", setupHoles=18;
+/* 타수만: 오늘·앞으로 칠 라운드는 홀 입력 화면에서 한 홀씩 (타수·메모만, 바로바로 저장),
+   지난 날짜는 이 화면의 칸에 한꺼번에 */
+function liveScore(){ return setupMode==="score"&&$("sDate").value>=today() }
 $("holesSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;setupHoles=+b.dataset.n;
   [...$("holesSeg").children].forEach(x=>x.classList.toggle("on",x===b));
   const nine=setupHoles===9;
@@ -34,9 +37,9 @@ $("holesSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;setupH
   updSetupInfo()};
 $("modeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;setupMode=b.dataset.m;
   [...$("modeSeg").children].forEach(x=>x.classList.toggle("on",x===b));
-  $("totalBox").hidden=setupMode!=="total"; $("scoreBox").hidden=setupMode!=="score";
-  fillScoreGrid(); fillMission(); updGhostNote(); updSchedMode()};
-/* 홀별 타수만: 고른 코스의 파로 9/18칸을 만들고, 칸을 고른 뒤 아래 버튼(버디·파·보기…)을 누르면 다음 홀로 넘어간다.
+  $("totalBox").hidden=setupMode!=="total";
+  fillMission(); updSchedMode()};
+/* 지난 날짜 타수만: 고른 코스의 파로 9/18칸을 만들고, 칸을 고른 뒤 아래 버튼(버디·파·보기…)을 누르면 다음 홀로 넘어간다.
    파는 코스 기준정보라 여기서는 보기만 한다. */
 let gridPars=[], gridVals=[], gridAt=0;
 function fillScoreGrid(){
@@ -110,7 +113,7 @@ $("startBtn").onclick=async()=>{
       const ref=await rcol.add(body); consumeSched(); ["tTotal","tOut","tIn"].forEach(k=>$(k).value="");
       $("startBtn").disabled=false; rounds.push({id:ref.id,...body}); openRound(ref.id,true); return;
     }
-    if(setupMode==="score"){
+    if(setupMode==="score"&&!liveScore()){
       const v=gridVals.slice(0,gridPars.length);
       const miss=gridPars.map((_,i)=>v[i]!=null?null:i+1).filter(Boolean);
       if(miss.length){$("setupMsg").textContent=`타수를 넣지 않은 홀: ${miss.join(", ")}번`;$("startBtn").disabled=false;return}
@@ -119,10 +122,10 @@ $("startBtn").onclick=async()=>{
       const ref=await rcol.add(body); consumeSched(); gridVals=[]; gridAt=0; $("scoreGrid").dataset.key=""; $("sNewCourse").value="";
       $("startBtn").disabled=false; rounds.push({id:ref.id,...body}); openRound(ref.id,true); return;
     }
-    const holes=pars.map(newHole);
+    const holes=setupMode==="score"?pars.map(par=>({par,d:0,done:false})):pars.map(newHole);   // 타수만: 퍼팅·티샷 칸 없이
     const body={date,club,front,back,holes,holesPlayed:setupHoles,tee:$("sTee").value||DEFAULT_TEE,status:"playing",...(mb.mission?{mission:mb.mission}:{}),...mt,createdAt:Date.now(),updatedAt:Date.now()};
     // 고스트: 9홀 코스(courseId)마다 따로 고른다. 그 코스 기록이 없으면 그 9홀은 고스트 없음
-    if(setOn("ghost")&&$("sGhost").value!=="none"){
+    if(!$("ghostWrap").hidden&&$("sGhost").value!=="none"){
       const pick=h=>{const x=h&&pickGhost(h.courseId,$("sGhost").value,null); if(x) delete x.tot; return x||null};
       const gf=pick(front), gb=nine?null:pick(back); if(gf||gb) body.ghost={front:gf,back:gb};
     }

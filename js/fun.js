@@ -70,7 +70,7 @@ function ghostDiff(r,onlyDone){
   return n?{d,n}:null;
 }
 function updGhostNote(){
-  const show=setupMode==="hole"&&setOn("ghost");
+  const show=(setupMode==="hole"||liveScore())&&setOn("ghost");
   $("ghostWrap").hidden=!show; $("ghostNote").hidden=!show; if(!show) return;
   const mode=$("sGhost").value; if(mode==="none"){$("ghostNote").textContent="고스트 없이 칩니다.";return}
   const ids=setupHoles===9?[$("sFront").value]:[$("sFront").value,$("sBack").value];
@@ -328,7 +328,7 @@ function celebrate(r){
 const MISSIONS={ob:["OB 2개 이하",2],slice:["슬라이스 3개 이하",3],hook:["훅 3개 이하",3],three:["3퍼트 2개 이하",2],fw:["페어웨이 50% 이상",50],dbl:["더블 이상 4개 이하",4],score:["목표 타수 ○○ 이하",null]};
 const missionName=m=>m.type==="score"?`${m.target}타 이하`:MISSIONS[m.type][0];
 function fillMission(){
-  const keep=$("sMission").value, ks=setupMode==="hole"?Object.keys(MISSIONS):["score"];   // 홀별 입력이 아니면 목표 타수만
+  const keep=$("sMission").value, ks=setupMode==="hole"?Object.keys(MISSIONS):["score"];   // 상세 기록이 아니면 목표 타수만
   $("sMission").innerHTML=`<option value="">없음</option>`+ks.map(k=>`<option value="${k}">${MISSIONS[k][0]}</option>`).join("");
   $("sMission").value=ks.includes(keep)?keep:"";
   $("mTargetWrap").hidden=$("sMission").value!=="score";

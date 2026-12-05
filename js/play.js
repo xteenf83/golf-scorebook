@@ -27,6 +27,8 @@ function holeLen(r,i){
   return tees.includes(tee)?dist[tee][i%9]:null;
 }
 const SCORE_CHIP=d=>d<=-3?"알바트로스":({"-2":"이글","-1":"버디","0":"파","1":"보기","2":"더블 보기","3":"트리플 보기","4":"쿼드러플 보기"})[d]||"+"+d;
+// 타수만 라운드: 퍼팅 칸이 없는 홀 → 티샷·벌타·퍼팅 없이 스코어·메모만
+const scoreOnlyHole=h=>typeof h.putts!=="number";
 const scoreCls=d=>d<0?"u":d===0?"p":d===1?"k":d===2?"d":"t";
 function renderPlay(){
   const h=cur.holes[hole], c=holeCalc(h), N=cur.holes.length;
@@ -52,6 +54,7 @@ function renderPlay(){
   if(bf) cols.push(`<div><small>이 홀 평균</small><b>${sg1(bf.avg)}</b></div>`);
   $("hStats").innerHTML=cols.join(""); $("hStats").style.gridTemplateColumns=`repeat(${cols.length},minmax(0,1fr))`;
   renderBrief(); renderMissionLine(); if(!$("scrPlay").hidden) playHead();
+  $("scrPlay").classList.toggle("lite",scoreOnlyHole(h));
   // 티샷
   $("fwField").hidden=h.par<4;
   $("fwBtns").innerHTML=FW.map(([k,n])=>`<button class="${h.fw===k?"on":""}" data-fw="${k}">${n}</button>`).join("");
@@ -95,7 +98,7 @@ function touch(){cur.holes[hole].done=true;queueSave();renderPlay()}
 /* 치는 순서대로 입력: 티샷(페어웨이·구질) → 벌타 → 퍼팅 → 스코어 → 다음 홀.
    한 항목을 누르면 다음 항목을 강조하고 화면을 그쪽으로 옮긴다. 홀을 바꾸면 처음 항목부터. */
 let step=null, stepHole=-1;
-const stepOrder=h=>[...(h.par>=4?["fw"]:[]),"shape","pen","putt","score","done"];
+const stepOrder=h=>scoreOnlyHole(h)?["score","done"]:[...(h.par>=4?["fw"]:[]),"shape","pen","putt","score","done"];
 function markStep(scroll){
   const h=cur.holes[hole], order=stepOrder(h), editing=cur.status==="done";
   if(stepHole!==hole||!order.includes(step)){step=order[0];stepHole=hole}

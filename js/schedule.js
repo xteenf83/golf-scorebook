@@ -7,7 +7,7 @@
 let scol=null, scheds=[], schedEdit=null, schedMates=[], schedStart=null, schedKind="round";
 // 필드 레슨 일정: 같은 일정 목록에 kind:"lesson"만 붙여 저장 (없으면 라운드 일정). 당일 '레슨 시작' → 필드 레슨 메모 화면
 const isLessonSched=x=>x.kind==="lesson";
-const SCHED_MODE={score:"홀별 타수",total:"총 타수"};   // 일정에 골라 둔 입력 방식 (없으면 홀별 입력)
+const SCHED_MODE={score:"타수만",total:"총 타수"};   // 일정에 골라 둔 입력 방식 (없으면 상세 기록)
 const schedWhat=x=>isLessonSched(x)?"필드 레슨":"티오프";
 const upcoming=()=>scheds.filter(x=>x.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 const dDays=date=>Math.round((new Date(date+"T00:00")-new Date(today()+"T00:00"))/864e5);
@@ -39,12 +39,17 @@ setInterval(()=>{ if(!$("scrHome").hidden&&scheds.length) renderSched() },60000)
 let timeAuto=null;
 const hmNow=()=>{ const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0") };
 $("sTime").addEventListener("input",()=>{ timeAuto=null });
-// 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식도 미리 골라 둔다 — 점수 칸은 당일에, 버튼 '일정 저장')
+// 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식도 미리 골라 둔다, 버튼 '일정 저장')
 function updSchedMode(){
   const fut=$("sDate").value>today(), les=schedKind==="lesson";
   if(timeAuto) $("sTime").value=$("sDate").value<today()?"":timeAuto;
   $("scrSetup").classList.toggle("fut",fut);
-  $("startBtn").textContent=fut?(les?"필드 레슨 ":"")+(schedEdit?"일정 수정 저장":"일정 저장"):setupMode==="hole"?"1번 홀부터 시작":"라운드 저장";
+  $("scoreBox").hidden=!(setupMode==="score"&&!liveScore());   // 타수 칸은 지난 날짜만
+  // 입력 방식 버튼 아래 한 줄: 무엇을 기록하는지
+  $("modeNote").textContent=setupMode==="hole"?"홀마다 티샷·벌타·퍼팅까지 — 분석·배지·고스트에 모두 쓰여요."
+    :setupMode==="total"?"합계 타수만 남겨요."
+    :liveScore()?"홀마다 타수와 메모만 — 분석에는 스코어만 들어가요.":"지난 라운드의 홀별 타수를 한꺼번에 넣어요.";
+  $("startBtn").textContent=fut?(les?"필드 레슨 ":"")+(schedEdit?"일정 수정 저장":"일정 저장"):setupMode==="hole"||liveScore()?"1번 홀부터 시작":"라운드 저장";
   // 아래 작은 글자 버튼: 오늘이면 레슨 바로 시작, 미래면 반대 종류의 일정으로 저장
   $("kindLink").textContent=!fut?"필드 레슨으로 시작":les?"라운드 일정으로 저장":"필드 레슨 일정으로 저장";
   if(!$("scrSetup").hidden) $("topTitle").textContent=fut?(les?"필드 레슨 일정":"골프 일정"):"새 라운드";
@@ -73,13 +78,13 @@ function editSched(x){
   fillFromSched(x); if($("scrSetup").hidden) return;
   schedEdit=x.id; schedKind=isLessonSched(x)?"lesson":"round"; $("schedActs").hidden=false; $("kDel").textContent="이 일정 삭제"; $("kDel").dataset.ask=""; updSchedMode();
 }
-// 당일: 코스가 정해져 있으면 바로 1번 홀부터 (레슨 일정은 바로 레슨 메모 화면, 홀별 타수·총 타수는 타수 칸 화면)
+// 당일: 코스가 정해져 있으면 바로 1번 홀부터 (레슨 일정은 바로 레슨 메모 화면, 총 타수는 타수 칸 화면)
 async function startFromSched(x){
   const ok=fillFromSched(x); if($("scrSetup").hidden) return;
   $("sDate").value=today(); updSchedMode();
   if(isLessonSched(x)){ if(await saveLesson()) consumeSched(); return }
   if(!ok) $("setupMsg").textContent="일정에 등록된 코스가 없어요. 코스를 고른 뒤 시작해 주세요.";
-  else if(setupMode==="hole") $("startBtn").click();   // 홀별 타수·총 타수 일정은 타수 칸이 열린 채로 멈춘다
+  else if(setupMode!=="total") $("startBtn").click();   // 총 타수 일정은 타수 칸이 열린 채로 멈춘다
 }
 // 일정에서 시작한 라운드를 저장하면 그 일정은 목록에서 뺀다
 function consumeSched(){

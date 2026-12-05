@@ -106,7 +106,7 @@ function roundSum(r,c){
   if(isScoreR(r)){ const bs=roundBadges(r).filter(b=>b.id!=="pb"); if(bs.length) wins.push(win("bd","blue",`배지 ${bs.length}개 획득`,bs.map(b=>esc(b.name)).join(" · "),`+${bs.length}`)) }
   const notes=[];
   if(!tot&&!parKnown(r)) notes.push("홀별 파를 모르는 기록이라 홀마다 파 대비 점수(±)와 총타만 표시합니다.");
-  else if(!tot&&!hasDetail(r)) notes.push("홀별 타수만 있는 기록이라 퍼팅·페어웨이·구질 통계에는 들어가지 않습니다.");
+  else if(!tot&&!hasDetail(r)) notes.push("타수만 기록한 라운드라 퍼팅·페어웨이·구질 통계에는 들어가지 않습니다.");
   if(is9(r)&&!tot) notes.push("9홀 라운드는 기록 목록에만 남고 통계에는 들어가지 않습니다.");
   return out.join("")+`<div class="band"></div><h2 class="sec">이번 라운드 성과</h2>`+
     (wins.length?`<div class="lrows">${wins.join("")}</div>`:`<p class="note pad">이번 라운드에서 새로 받은 배지나 기록은 없어요.</p>`)+

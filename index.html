@@ -120,7 +120,7 @@
     <h3 class="ghead">기록</h3>
     <div class="glist">
       <button class="grow" id="guideBtn"><span class="gi" style="background:#0A84FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5L19 8v11.5H5zM8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg></span><span class="lbl">라운드 기록하는 법</span><span class="chev" aria-hidden="true">›</span></button>
-      <button class="grow" id="pastBtn"><span class="gi" style="background:#12B76A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3h3"/></svg></span><span class="lbl">지난 라운드 기록하기<small>홀별 타수만 빠르게</small></span><span class="chev" aria-hidden="true">›</span></button>
+      <button class="grow" id="pastBtn"><span class="gi" style="background:#12B76A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3h3"/></svg></span><span class="lbl">지난 라운드 기록하기<small>홀마다 타수만 빠르게</small></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="grow" id="importBtn"><span class="gi" style="background:#14B8A6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></span><span class="lbl">기록 가져오기<small>JSON 파일</small></span><span class="chev" aria-hidden="true">›</span></button>
       <button class="grow" id="exportBtn"><span class="gi" style="background:#6366F1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14"/></svg></span><span class="lbl">CSV로 내보내기<small>엑셀·넘버스에서 열기</small></span><span class="chev" aria-hidden="true">›</span></button>
     </div>
@@ -211,9 +211,10 @@
   <section class="screen" id="scrSetup" hidden>
     <section class="panel">
       <div class="setrow" id="modeRow">
-        <div class="seg" id="modeSeg" aria-label="입력 방식"><button data-m="hole" class="on">홀별 입력</button><button data-m="score">홀별 타수</button><button data-m="total">총 타수</button></div>
+        <div class="seg" id="modeSeg" aria-label="입력 방식"><button data-m="hole" class="on">상세 기록</button><button data-m="score">타수만</button><button data-m="total">총 타수</button></div>
         <div class="seg" id="holesSeg"><button data-n="18" class="on">18홀</button><button data-n="9">9홀</button></div>
       </div>
+      <p class="note" id="modeNote" style="margin:-4px 0 12px"></p>
       <p class="note" id="holesNote" style="margin:-4px 0 12px" hidden>9홀 라운드는 기록 목록에만 남고 통계에는 들어가지 않습니다.</p>
       <div class="grid2">
         <label id="sDateWrap">날짜<input type="date" id="sDate"></label>
@@ -293,7 +294,7 @@
     </section>
     <p class="note voicetip" id="voiceLbl">키보드의 🎤(받아쓰기)로 말해서 남길 수 있어요 · 바쁠 땐 대충 남기고 나중에 보며 입력하세요</p>
     <div class="playlinks"><button class="linkbtn" id="playInfo">코스·날짜 수정</button><button class="linkbtn" id="toTotalBtn">총 타수만 기록하고 끝내기</button></div>
-    <p class="note deftip">기본값: 파 · 2퍼트 · 페어웨이 · 직진 — 평범한 홀은 ‘다음 홀’만 누르면 돼요</p>
+    <p class="note deftip">기본값: 파<span class="nolite"> · 2퍼트 · 페어웨이 · 직진</span> — 평범한 홀은 ‘다음 홀’만 누르면 돼요</p>
     <div class="panel" id="toTotalBox" hidden>
       <h2>총 타수로 라운드 저장</h2>
       <p class="note" style="margin-top:0">홀별 점수를 다 챙기지 못했을 때 사용하세요. 이 라운드는 스코어 통계(평균·베스트·추이)에만 들어가고, 지금까지 입력한 홀별 기록은 사용되지 않습니다.</p>
