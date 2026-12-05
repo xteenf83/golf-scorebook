@@ -7,6 +7,7 @@
 let scol=null, scheds=[], schedEdit=null, schedMates=[], schedStart=null, schedKind="round";
 // 필드 레슨 일정: 같은 일정 목록에 kind:"lesson"만 붙여 저장 (없으면 라운드 일정). 당일 '레슨 시작' → 필드 레슨 메모 화면
 const isLessonSched=x=>x.kind==="lesson";
+const SCHED_MODE={score:"홀별 타수",total:"총 타수"};   // 일정에 골라 둔 입력 방식 (없으면 홀별 입력)
 const schedWhat=x=>isLessonSched(x)?"필드 레슨":"티오프";
 const upcoming=()=>scheds.filter(x=>x.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
 const dDays=date=>Math.round((new Date(date+"T00:00")-new Date(today()+"T00:00"))/864e5);
@@ -18,7 +19,7 @@ function renderSched(){
   let when=`${schedDay(x)} · ${x.time} ${schedWhat(x)}`;
   if(now){ const left=Math.round((new Date(`${x.date}T${x.time}`)-Date.now())/6e4);
     when=`${x.time} ${schedWhat(x)}`+(left>0?` · ${left>=60?Math.floor(left/60)+"시간 ":""}${left%60}분 남음`:"") }
-  const sub=[isLessonSched(x)?"필드 레슨":"",courseTxt(x," → "),x.tee?teeKo(x.tee)+" 티":"",x.holes===9?"9홀":""].filter(Boolean).join(" · ");
+  const sub=[isLessonSched(x)?"필드 레슨":"",courseTxt(x," → "),SCHED_MODE[x.mode]||"",x.tee?teeKo(x.tee)+" 티":"",x.holes===9?"9홀":""].filter(Boolean).join(" · ");
   box.innerHTML=`<section class="panel tee${now&&!playing?" today":""}"><button class="edit" data-sedit="${x.id}">수정</button>
       <div class="thd"><span class="dday">${now?"오늘":"D-"+dd}</span><span class="when">${when}</span></div>
       <div class="crow2"><b class="club">${esc(x.club)}</b>${x.mates&&x.mates.length?`<span class="mates">${esc(x.mates.join(" · "))}</span>`:""}</div>${sub?`<span class="sub">${esc(sub)}</span>`:""}
@@ -38,11 +39,10 @@ setInterval(()=>{ if(!$("scrHome").hidden&&scheds.length) renderSched() },60000)
 let timeAuto=null;
 const hmNow=()=>{ const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0") };
 $("sTime").addEventListener("input",()=>{ timeAuto=null });
-// 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식은 홀별 입력 고정, 버튼 '일정 저장')
+// 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식도 미리 골라 둔다 — 점수 칸은 당일에, 버튼 '일정 저장')
 function updSchedMode(){
   const fut=$("sDate").value>today(), les=schedKind==="lesson";
   if(timeAuto) $("sTime").value=$("sDate").value<today()?"":timeAuto;
-  if(fut&&setupMode!=="hole") return $("modeSeg").querySelector('[data-m="hole"]').click();   // → 다시 여기로
   $("scrSetup").classList.toggle("fut",fut);
   $("startBtn").textContent=fut?(les?"필드 레슨 ":"")+(schedEdit?"일정 수정 저장":"일정 저장"):setupMode==="hole"?"1번 홀부터 시작":"라운드 저장";
   // 아래 작은 글자 버튼: 오늘이면 레슨 바로 시작, 미래면 반대 종류의 일정으로 저장
@@ -53,7 +53,7 @@ function updSchedMode(){
 $("sDate").addEventListener("change",updSchedMode); $("sDate").addEventListener("input",updSchedMode);
 // 그 일정의 설정으로 새 라운드 화면 채우기 (수정·당일 시작 공통)
 function fillFromSched(x){
-  openSetup("hole"); if($("scrSetup").hidden) return false;
+  openSetup(SCHED_MODE[x.mode]?x.mode:"hole"); if($("scrSetup").hidden) return false;
   schedStart=x; schedMates=Array.isArray(x.mates)?[...x.mates]:[];
   $("sDate").value=x.date; timeAuto=null; $("sTime").value=x.time||"07:00"; $("sClub").value=x.club; syncClears();
   const nine=x.holes===9; $("holesSeg").querySelector(`[data-n="${nine?9:18}"]`).click();
@@ -73,13 +73,13 @@ function editSched(x){
   fillFromSched(x); if($("scrSetup").hidden) return;
   schedEdit=x.id; schedKind=isLessonSched(x)?"lesson":"round"; $("schedActs").hidden=false; $("kDel").textContent="이 일정 삭제"; $("kDel").dataset.ask=""; updSchedMode();
 }
-// 당일: 코스가 정해져 있으면 바로 1번 홀부터 (레슨 일정은 바로 레슨 메모 화면)
+// 당일: 코스가 정해져 있으면 바로 1번 홀부터 (레슨 일정은 바로 레슨 메모 화면, 홀별 타수·총 타수는 타수 칸 화면)
 async function startFromSched(x){
   const ok=fillFromSched(x); if($("scrSetup").hidden) return;
   $("sDate").value=today(); updSchedMode();
   if(isLessonSched(x)){ if(await saveLesson()) consumeSched(); return }
-  if(ok) $("startBtn").click();
-  else $("setupMsg").textContent="일정에 등록된 코스가 없어요. 코스를 고른 뒤 시작해 주세요.";
+  if(!ok) $("setupMsg").textContent="일정에 등록된 코스가 없어요. 코스를 고른 뒤 시작해 주세요.";
+  else if(setupMode==="hole") $("startBtn").click();   // 홀별 타수·총 타수 일정은 타수 칸이 열린 채로 멈춘다
 }
 // 일정에서 시작한 라운드를 저장하면 그 일정은 목록에서 뺀다
 function consumeSched(){
@@ -95,7 +95,7 @@ async function saveSched(kind=schedKind){
   const old=schedEdit&&scheds.find(y=>y.id===schedEdit);
   const body={date,time,club,holes:nine?9:18,front:co($("sFront").value),back:nine?null:co($("sBack").value),
     // 메모 칸은 없앴지만 예전 일정에 적어 둔 메모는 그대로 둔다
-    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE,ghost:$("sGhost").value,mission:mb.mission||null}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
+    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE,ghost:$("sGhost").value,mission:mb.mission||null,...(setupMode!=="hole"?{mode:setupMode}:{})}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
   $("startBtn").disabled=$("kindLink").disabled=true;
   try{
     if(old){ await scol.doc(old.id).set(body); scheds=scheds.map(y=>y.id===old.id?{id:old.id,...body}:y) }

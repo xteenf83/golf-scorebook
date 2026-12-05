@@ -1199,6 +1199,6 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 .lmemo .micic{margin-top:24px}
 .lmemo textarea{min-height:220px;padding:22px 0 16px}
 .lmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 4px 0}
-/* 미래 날짜 = 일정 저장: 입력 방식은 홀별 입력 고정, 새 코스 만들기 없음 */
-#scrSetup.fut #modeSeg,#scrSetup.fut #newCourseWrap{display:none!important}
+/* 미래 날짜 = 일정 저장: 타수 칸(당일에 입력)·새 코스 만들기 없음 */
+#scrSetup.fut #scoreBox,#scrSetup.fut #totalBox,#scrSetup.fut #newCourseWrap{display:none!important}
 .rmates{font-size:14px;color:var(--t3);margin-top:4px}
