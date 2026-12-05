@@ -1,7 +1,7 @@
 "use strict";
 // 날씨 · 골프장 위치 찾기
 /* ---------- 날씨 (Open-Meteo: 무료·키 없음, 16일 예보 + 과거 자료) ----------
-   위치는 CLUB_LOC 좌표 (없는 골프장은 날씨 없음). 시간대: 티오프부터 5시간 — 라운드는 teeTime(일정에서 시작) →
+   위치는 CLUB_LOC 좌표 (없는 골프장은 날씨 없음). 시간대: 티오프부터 5시간 — 라운드는 teeTime(새 라운드의 티 시각) →
    홀별 입력으로 시작한 시각(createdAt, 같은 날일 때) → 없으면 7시. 라운드에는 weather:{code,t0,t1,t,wind,rain} 한 번 받아 저장 */
 const WX_ICON={sun:'<svg class="wxi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
   cloud:'<svg class="wxi" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg>',

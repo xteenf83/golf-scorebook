@@ -91,7 +91,7 @@ async function resolveCourse(sel, club, newName, fallback){
 $("startBtn").onclick=async()=>{
   addMate();
   if($("sDate").value>today()) return saveSched();
-  const date=$("sDate").value, club=$("sClub").value.trim(), mates=[...schedMates], mt=mates.length?{mates}:{};
+  const date=$("sDate").value, club=$("sClub").value.trim(), mates=[...schedMates], tt=$("sTime").value, mt={...(mates.length?{mates}:{}),...(tt?{teeTime:tt}:{})};
   if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
   const mb=missionBody(); if(mb.error){$("setupMsg").textContent=mb.error;return}
   $("startBtn").disabled=true;
@@ -120,7 +120,7 @@ $("startBtn").onclick=async()=>{
       $("startBtn").disabled=false; rounds.push({id:ref.id,...body}); openRound(ref.id,true); return;
     }
     const holes=pars.map(newHole);
-    const body={date,club,front,back,holes,holesPlayed:setupHoles,tee:$("sTee").value||DEFAULT_TEE,status:"playing",...(mb.mission?{mission:mb.mission}:{}),...mt,...(schedStart&&schedStart.time?{teeTime:schedStart.time}:{}),createdAt:Date.now(),updatedAt:Date.now()};
+    const body={date,club,front,back,holes,holesPlayed:setupHoles,tee:$("sTee").value||DEFAULT_TEE,status:"playing",...(mb.mission?{mission:mb.mission}:{}),...mt,createdAt:Date.now(),updatedAt:Date.now()};
     // 고스트: 9홀 코스(courseId)마다 따로 고른다. 그 코스 기록이 없으면 그 9홀은 고스트 없음
     if(setOn("ghost")&&$("sGhost").value!=="none"){
       const pick=h=>{const x=h&&pickGhost(h.courseId,$("sGhost").value,null); if(x) delete x.tot; return x||null};

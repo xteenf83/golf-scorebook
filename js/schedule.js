@@ -33,9 +33,15 @@ $("schedBox").onclick=e=>{
   else if(b.dataset.sgo&&find(b.dataset.sgo)) startFromSched(find(b.dataset.sgo));
 };
 setInterval(()=>{ if(!$("scrHome").hidden&&scheds.length) renderSched() },60000);   // 당일 '○분 남음'
-// 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식·고스트·미션 숨김, 티 시각·메모 보임, 버튼 '일정 저장')
+/* 티 시각: 늘 보인다. 기본값은 ＋를 누른 시각(timeAuto) — 손으로 고치거나 일정에서 채우면 null.
+   지난 날짜를 고르면 그때 시각을 알 수 없으니 비워 둔다 (비어 있으면 라운드에 teeTime을 남기지 않음) */
+let timeAuto=null;
+const hmNow=()=>{ const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0") };
+$("sTime").addEventListener("input",()=>{ timeAuto=null });
+// 새 라운드 화면: 날짜가 미래면 일정 모드 (입력 방식은 홀별 입력 고정, 버튼 '일정 저장')
 function updSchedMode(){
   const fut=$("sDate").value>today(), les=schedKind==="lesson";
+  if(timeAuto) $("sTime").value=$("sDate").value<today()?"":timeAuto;
   if(fut&&setupMode!=="hole") return $("modeSeg").querySelector('[data-m="hole"]').click();   // → 다시 여기로
   $("scrSetup").classList.toggle("fut",fut);
   $("startBtn").textContent=fut?(les?"필드 레슨 ":"")+(schedEdit?"일정 수정 저장":"일정 저장"):setupMode==="hole"?"1번 홀부터 시작":"라운드 저장";
@@ -49,13 +55,17 @@ $("sDate").addEventListener("change",updSchedMode); $("sDate").addEventListener(
 function fillFromSched(x){
   openSetup("hole"); if($("scrSetup").hidden) return false;
   schedStart=x; schedMates=Array.isArray(x.mates)?[...x.mates]:[];
-  $("sDate").value=x.date; $("sTime").value=x.time||"07:00"; $("sClub").value=x.club; syncClears();
+  $("sDate").value=x.date; timeAuto=null; $("sTime").value=x.time||"07:00"; $("sClub").value=x.club; syncClears();
   const nine=x.holes===9; $("holesSeg").querySelector(`[data-n="${nine?9:18}"]`).click();
   fillCourseSelects();
   const has=h=>!!(h&&h.courseId&&courses.some(c=>c.id===h.courseId));
   if(has(x.front)) $("sFront").value=x.front.courseId;
   if(!nine&&has(x.back)) $("sBack").value=x.back.courseId;
   updSetupInfo(); if(x.tee&&[...$("sTee").options].some(o=>o.value===x.tee)) $("sTee").value=x.tee;
+  // 일정에 골라 둔 고스트·미션 (예전 일정엔 없음 → 새 라운드 기본값 그대로)
+  if(x.ghost) $("sGhost").value=x.ghost;
+  if("mission" in x){ $("sMission").value=x.mission?x.mission.type:""; $("sMTarget").value=x.mission&&x.mission.type==="score"?x.mission.target:"" }
+  fillMission(); updGhostNote();
   renderMates();
   return has(x.front)&&(nine||has(x.back));
 }
@@ -80,11 +90,12 @@ async function saveSched(kind=schedKind){
   const date=$("sDate").value, time=$("sTime").value, club=$("sClub").value.trim();
   if(!time||!club){$("setupMsg").textContent="티 시각과 골프장을 입력해 주세요.";return}
   if(!scol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
+  const mb=kind==="lesson"?{}:missionBody(); if(mb.error){$("setupMsg").textContent=mb.error;return}
   const nine=setupHoles===9, co=id=>{const c=courses.find(y=>y.id===id);return c?{courseId:c.id,course:c.name}:null};
   const old=schedEdit&&scheds.find(y=>y.id===schedEdit);
   const body={date,time,club,holes:nine?9:18,front:co($("sFront").value),back:nine?null:co($("sBack").value),
     // 메모 칸은 없앴지만 예전 일정에 적어 둔 메모는 그대로 둔다
-    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
+    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE,ghost:$("sGhost").value,mission:mb.mission||null}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
   $("startBtn").disabled=$("kindLink").disabled=true;
   try{
     if(old){ await scol.doc(old.id).set(body); scheds=scheds.map(y=>y.id===old.id?{id:old.id,...body}:y) }
