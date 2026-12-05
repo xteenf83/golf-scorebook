@@ -66,7 +66,7 @@ function fillFromSched(x){
   const has=h=>!!(h&&h.courseId&&courses.some(c=>c.id===h.courseId));
   if(has(x.front)) $("sFront").value=x.front.courseId;
   if(!nine&&has(x.back)) $("sBack").value=x.back.courseId;
-  updSetupInfo(); if(x.tee&&[...$("sTee").options].some(o=>o.value===x.tee)) $("sTee").value=x.tee;
+  updSetupInfo(); if(x.tee&&[...$("sTee").options].some(o=>o.value===x.tee)){ $("sTee").value=x.tee; $("sTee").dataset.touched="1" }
   // 일정에 골라 둔 고스트·미션 (예전 일정엔 없음 → 새 라운드 기본값 그대로)
   if(x.ghost) $("sGhost").value=x.ghost;
   if("mission" in x){ $("sMission").value=x.mission?x.mission.type:""; $("sMTarget").value=x.mission&&x.mission.type==="score"?x.mission.target:"" }

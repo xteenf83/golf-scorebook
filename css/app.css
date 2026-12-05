@@ -835,6 +835,7 @@ svg.ibars text{font-size:12px;font-weight:700;fill:var(--t5);text-anchor:middle;
 .handrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px;font-weight:600;color:var(--t1)}
 .handrow small{display:block;font-size:13.5px;font-weight:500;color:var(--t3);margin-top:3px;line-height:1.4}
 .handrow .seg{flex:none}.handrow .seg button{min-height:44px;min-width:60px}
+.handrow.tworow{flex-direction:column;align-items:stretch}.handrow.tworow .seg button{flex:1}   /* 버튼 3개(티)는 아래 줄에 꽉 차게 */
 .tshot text{text-anchor:middle;font-family:var(--font)}
 .tshot .zone text{font-size:40px;font-weight:600;fill:#24443A} .tshot .zone .p{font-size:84px;font-weight:800;fill:#0F2A1E;letter-spacing:-2px} .tshot .zone .p.miss{fill:#D9531A}
 .tshot .tag rect{fill:rgba(255,255,255,.96)} .tshot .tag .v{font-size:50px;font-weight:800;fill:#191F28;letter-spacing:-1px} .tshot .tag .n{font-size:32px;font-weight:600;fill:#4E5968}

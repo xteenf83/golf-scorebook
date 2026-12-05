@@ -245,7 +245,7 @@ function roundDiary(r){
   const res=h=>[SCORE_CHIP(h.d),h.ob?`OB ${h.ob}`:"",h.hz?`해저드 ${h.hz}`:"",det&&h.putts>=3?`${h.putts}퍼트`:""].filter(Boolean).join(" · ");
   const mh=memos.length?`<h2 class="sec">홀 메모 <span>${memos.length}</span></h2><div class="lrows">${memos.map(([i,t])=>`<button class="lrow memorow" data-h="${i}" ${det?"":"disabled"}><span class="ltile sm gray">${halfName(r,i)?`<small>${halfName(r,i)}</small>`:""}${i%9+1}</span>
       <span class="lmain"><span class="mt">${esc(t)}</span><small class="${(hs[i].d||0)>=2?"dbl":(hs[i].d||0)<0?"under":""}">${res(hs[i])}</small></span></button>`).join("")}</div>`:"";
-  const picks=missionPicks(r), nm=nextMission();
+  const picks=missionOn()?missionPicks(r):[], nm=nextMission();
   const mp=picks.length?`<div class="band"></div><h2 class="sec">다음 라운드 미션</h2><p class="note pad" style="margin:-6px 0 0">이번 기록에서 가장 많이 잃은 부분으로 골랐어요. 고르면 다음 새 라운드에 미리 채워져요.</p>
     <div class="mpick pad">${picks.map(p=>`<button data-nm="${p.t}" class="${nm&&nm.type===p.t?"on":""}" aria-pressed="${!!(nm&&nm.type===p.t)}"><i></i><b>${MISSIONS[p.t][0]}</b><small>이번 ${p.val}${p.t==="fw"?"%":"개"}</small></button>`).join("")}</div>`:"";
   return diaryHtml(r)+mh+mp;

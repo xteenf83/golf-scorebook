@@ -144,7 +144,7 @@ function renderHero(){
 function renderMissionNote(){
   const p=playingRound(), nm=nextMission(), el=$("missionNote");
   const m=p&&p.mission&&MISSIONS[p.mission.type]?p.mission:null;
-  el.hidden=!m&&!nm; if(el.hidden) return;
+  el.hidden=!missionOn()||!m&&!nm; if(el.hidden) return;
   el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--notice-icon)" opacity=".25"/><circle cx="12" cy="12" r="5" fill="var(--notice-icon)"/></svg>
     <span>${m?`이번 미션은 ${esc(missionName(m))}예요`:`다음 라운드 미션은 ${esc(missionName(nm))}예요`}</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>`;
   el.onclick=()=>m?openPlay(p.id):startNewRound();
@@ -163,7 +163,7 @@ function startNewRound(){
 // 새 라운드 화면 열기. mode: hole(상세 기록) · score(타수만)
 function openSetup(mode,msgEl=$("homeMsg")){
   if(!rcol){msgEl.textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
-  schedStart=null; schedEdit=null; schedKind="round"; schedMates=[]; timeAuto=hmNow(); $("sTime").value=timeAuto; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").value=""; $("sTee").innerHTML=`<option>${DEFAULT_TEE}</option>`;
+  schedStart=null; schedEdit=null; schedKind="round"; schedMates=[]; timeAuto=hmNow(); $("sTime").value=timeAuto; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").innerHTML=""; delete $("sTee").dataset.touched;
   const last=doneRounds()[0]; if(last && !$("sClub").value) $("sClub").value=last.club;
   syncClears(); $("sGhost").value="best"; $("sMission").value=""; $("sMTarget").value="";
   $("modeSeg").querySelector(`[data-m="${mode}"]`).click();

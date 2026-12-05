@@ -15,7 +15,7 @@ function fillCourseSelects(){
 function updSetupInfo(){
   fillScoreGrid();
   const club=$("sClub").value.trim(); const isNew=$("sFront").value==="__new"||(setupHoles===18&&$("sBack").value==="__new");
-  fillTeeSelect($("sTee"), (setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)), $("sTee").value||DEFAULT_TEE);
+  fillTeeSelect($("sTee"), (setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)), $("sTee").dataset.touched?$("sTee").value:"");   // 직접 고르기 전에는 내 기본 티
   $("newCourseWrap").hidden=!isNew || !club;
   $("setupInfo").textContent = !club ? "골프장을 입력하세요. 등록된 골프장은 목록에서 고를 수 있습니다."
     : isNew ? "새 코스는 기본 배치(파 4·4·3·5·4·4·3·4·5)로 만들어집니다. 실제 파와 다르면 코스 탭에서 이 코스를 열고 수정을 눌러 맞춰 주세요."
@@ -25,6 +25,7 @@ function updSetupInfo(){
   if($("sDate").value>today()){ if(club) $("setupInfo").textContent="" }   // 일정은 설명 없이
   else if(club&&!isNew&&unv.length) $("setupInfo").textContent=`⚠ ${[...new Set(unv.map(c=>c.name))].join(", ")} 코스는 홀별 파가 아직 확인되지 않았어요. 티잉그라운드 안내판과 다르면 코스 탭에서 수정해 주세요. 한 번 완주하면 확인된 코스로 바뀝니다.`;
 }
+$("sTee").addEventListener("change",()=>{ $("sTee").dataset.touched="1" });   // 직접 고른 티는 코스를 바꿔도 유지
 let setupMode="hole", setupHoles=18;
 /* 타수만: 오늘·앞으로 칠 라운드는 홀 입력 화면에서 한 홀씩 (타수·메모만, 바로바로 저장),
    지난 날짜는 이 화면의 칸에 한꺼번에 */

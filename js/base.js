@@ -45,10 +45,16 @@ function teeChoices(cs, keep){
   if(keep&&!ts.includes(keep)) ts.push(keep);
   return ts;
 }
+// 내 기본 티(더보기에서 고름). 코스에 그 티가 없으면 비슷한 이름, 그것도 없으면 길이 순서로 가까운 티
+const myTee=()=>settings.tee||DEFAULT_TEE;
+const TEE_LIKE={Blue:["Back","Champion","Black"],White:["Regular"],Red:["Ladies","Lady"]};
+function prefTee(ts){ const p=myTee(); if(ts.includes(p)) return p;
+  const a=(TEE_LIKE[p]||[]).find(t=>ts.includes(t)); if(a) return a;
+  return p==="Blue"?ts[0]:p==="Red"?ts[ts.length-1]:ts[Math.floor((ts.length-1)/2)] }
 function fillTeeSelect(sel, cs, want, allowNone){
   const ts=teeChoices(cs, want);
   sel.innerHTML=(allowNone?`<option value="">(모름)</option>`:"")+ts.map(t=>`<option value="${esc(t)}">${esc(teeKo(t))}</option>`).join("");
-  sel.value = want&&ts.includes(want) ? want : allowNone&&!want ? "" : ts.includes(DEFAULT_TEE) ? DEFAULT_TEE : ts[0];
+  sel.value = want&&ts.includes(want) ? want : allowNone&&!want ? "" : prefTee(ts);
 }
 const FW = [["L","왼쪽 미스"],["H","페어웨이"],["R","오른쪽 미스"]];
 

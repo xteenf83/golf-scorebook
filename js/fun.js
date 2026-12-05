@@ -7,11 +7,16 @@ const setOn=k=>settings[k]!==false;
 // data-def="off"인 설정은 켠 계정에서만 켜짐 (기본 꺼짐)
 const setOnOff=i=>i.dataset.def==="off"?settings[i.dataset.set]===true:setOn(i.dataset.set);
 const teeDetailOn=()=>settings.teeDetail===true;
-function renderSettings(){ document.querySelectorAll("[data-set]").forEach(i=>i.checked=setOnOff(i));
-  const hd=isRighty()?"R":"L"; document.querySelectorAll("#handSeg [data-hand]").forEach(b=>{const on=b.dataset.hand===hd; b.classList.toggle("on",on); b.setAttribute("aria-checked",on)}) }
-document.querySelectorAll("#handSeg [data-hand]").forEach(b=>b.onclick=()=>{
-  settings.hand=b.dataset.hand; renderSettings();
-  if(curUid) bg(()=>setDoc(doc(fs,"users",curUid,"settings","app"),{hand:b.dataset.hand},{merge:true}));
+const missionOn=()=>setOn("mission");
+function renderSettings(){ document.querySelectorAll("[data-set]").forEach(i=>i.checked=setOnOff(i)); paintPicks() }
+// 골라 두는 설정(치는 방향·기본 티): .seg[data-pick=키] 안의 [data-v] 버튼. 더보기와 첫 안내 화면이 같이 쓴다
+const PICK_DEF={hand:"L",tee:DEFAULT_TEE};
+function paintPicks(){ document.querySelectorAll(".seg[data-pick]").forEach(s=>s.querySelectorAll("[data-v]").forEach(b=>{
+  const on=b.dataset.v===(settings[s.dataset.pick]||PICK_DEF[s.dataset.pick]); b.classList.toggle("on",on); b.setAttribute("aria-checked",on) })) }
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".seg[data-pick] [data-v]"); if(!b) return; const k=b.closest(".seg").dataset.pick;
+  settings[k]=b.dataset.v; paintPicks(); if(k==="hand") homeHead();
+  if(curUid) bg(()=>setDoc(doc(fs,"users",curUid,"settings","app"),{[k]:b.dataset.v},{merge:true}));
 });
 document.querySelectorAll("[data-set]").forEach(i=>i.onchange=()=>{
   settings[i.dataset.set]=i.checked;
@@ -331,12 +336,13 @@ function fillMission(){
   const keep=$("sMission").value, ks=setupMode==="hole"?Object.keys(MISSIONS):["score"];   // 상세 기록이 아니면 목표 타수만
   $("sMission").innerHTML=`<option value="">없음</option>`+ks.map(k=>`<option value="${k}">${MISSIONS[k][0]}</option>`).join("");
   $("sMission").value=ks.includes(keep)?keep:"";
-  $("mTargetWrap").hidden=$("sMission").value!=="score";
+  $("missionWrap").hidden=!missionOn();
+  $("mTargetWrap").hidden=!missionOn()||$("sMission").value!=="score";
 }
 $("sMission").onchange=fillMission;
 $("sGhost").onchange=updGhostNote;
 function missionBody(){
-  const t=$("sMission").value; if(!t) return {};
+  const t=missionOn()&&$("sMission").value; if(!t) return {};
   if(t!=="score") return {mission:{type:t,target:MISSIONS[t][1]}};
   const v=+$("sMTarget").value; if(!(v>=20&&v<=200)) return {error:"미션 목표 타수를 입력해 주세요."};
   return {mission:{type:"score",target:v}};
@@ -360,7 +366,7 @@ function missionState(r){
   return null;
 }
 function renderMissionLine(){
-  const st=missionState(cur); $("mline").hidden=!st||cur.status!=="playing"; if($("mline").hidden) return;
+  const st=missionState(cur); $("mline").hidden=!st||cur.status!=="playing"||!missionOn(); if($("mline").hidden) return;
   $("mline").className="mline"+(st.fail?" fail":"");
   const v=st.n!=null?`${st.n} / ${cur.mission.target}`:st.txt.replace(/^현재 /,"");
   $("mline").innerHTML=`<span class="mic2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span>미션 · ${esc(missionName(cur.mission))}</span><b>${st.fail?"실패 확정 · ":""}${v}</b>`;

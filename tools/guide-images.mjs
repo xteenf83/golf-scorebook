@@ -14,6 +14,8 @@ for(const sc of ["light","dark"]){
   let p=await openApp(b,{scenario:"done",scheme:sc,seed:seed()}); await fab(p); await wait(500); await unpin(p); await wait(200);
   await region(p,`g1-setup-${sc}`,"#modeRow","#sBackWrap",14);
   await p.click('#modeSeg [data-m="score"]'); await wait(300);
+  // 타수 칸은 지난 날짜에서만 (오늘은 홀 화면에서 한 홀씩)
+  await p.evaluate(()=>{ const d=new Date(Date.now()-864e5).toISOString().slice(0,10); const s=document.getElementById("sDate"); s.value=d; s.dispatchEvent(new Event("change")) }); await wait(300);
   await region(p,`g6-score-${sc}`,"#scoreBox","#scoreBox",10).catch(async()=>{});
   await p.context().close();
   p=await openApp(b,{scenario:"done",scheme:sc,seed:seed()}); await fab(p); await wait(400); await p.click("#startBtn"); await wait(800);
