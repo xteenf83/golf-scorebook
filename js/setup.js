@@ -19,7 +19,7 @@ function updSetupInfo(){
   $("newCourseWrap").hidden=!isNew || !club;
   $("setupInfo").textContent = !club ? "골프장을 입력하세요. 등록된 골프장은 목록에서 고를 수 있습니다."
     : isNew ? "새 코스는 기본 배치(파 4·4·3·5·4·4·3·4·5)로 만들어집니다. 실제 파와 다르면 코스 탭에서 이 코스를 열고 수정을 눌러 맞춰 주세요."
-    : "등록된 코스의 홀별 파가 자동으로 적용됩니다.";
+    : "";
   updGhostNote();
   const unv=(setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)).filter(c=>c&&c.unverified);
   if($("sDate").value>today()){ if(club) $("setupInfo").textContent="" }   // 일정은 설명 없이

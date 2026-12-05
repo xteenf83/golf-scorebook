@@ -7,7 +7,7 @@ const setOn=k=>settings[k]!==false;
 // data-def="off"인 설정은 켠 계정에서만 켜짐 (기본 꺼짐)
 const setOnOff=i=>i.dataset.def==="off"?settings[i.dataset.set]===true:setOn(i.dataset.set);
 const teeDetailOn=()=>settings.teeDetail===true;
-const missionOn=()=>setOn("mission");
+const missionOn=()=>settings.mission===true;   // 기본 꺼짐 (더보기에서 켬)
 function renderSettings(){ document.querySelectorAll("[data-set]").forEach(i=>i.checked=setOnOff(i)); paintPicks() }
 // 골라 두는 설정(치는 방향·기본 티): .seg[data-pick=키] 안의 [data-v] 버튼. 더보기와 첫 안내 화면이 같이 쓴다
 const PICK_DEF={hand:"L",tee:DEFAULT_TEE};

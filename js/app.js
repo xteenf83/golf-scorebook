@@ -432,7 +432,7 @@ function guideOv(first){
         <div class="seg" data-pick="tee" role="radiogroup" aria-label="기본 티"><button data-v="Blue" role="radio">블루</button><button data-v="White" role="radio">화이트</button><button data-v="Red" role="radio">레드</button></div></div>`:""}
       <section><h3><i>1</i>새 라운드 시작</h3>
         <p>홈 아래 초록 <b>＋</b> 버튼을 누르면 '새 라운드' 화면이 열려요.</p></section>
-      <section><h3><i>2</i>기록 방식 고르기</h3>${GIMG("g1-setup",710)}
+      <section><h3><i>2</i>기록 방식 고르기</h3>${GIMG("g1-setup",654)}
         <ul><li><b>상세 기록</b> <em>추천</em> — 라운드하면서 홀마다 티샷·벌타·퍼팅까지. 분석·배지·고스트 대결에 모두 쓰여요.</li>
           <li><b>타수만</b> — 홀마다 타수와 메모만. 라운드 중에도, 지난 라운드를 넣을 때도 써요. 분석에는 스코어만 들어가요.</li>
           <li><b>총 타수</b> — 합계 타수만.</li>

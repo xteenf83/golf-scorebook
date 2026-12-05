@@ -45,10 +45,6 @@ function updSchedMode(){
   if(timeAuto) $("sTime").value=$("sDate").value<today()?"":timeAuto;
   $("scrSetup").classList.toggle("fut",fut);
   $("scoreBox").hidden=!(setupMode==="score"&&!liveScore());   // 타수 칸은 지난 날짜만
-  // 입력 방식 버튼 아래 한 줄: 무엇을 기록하는지
-  $("modeNote").textContent=setupMode==="hole"?"홀마다 티샷·벌타·퍼팅까지 — 분석·배지·고스트에 모두 쓰여요."
-    :setupMode==="total"?"합계 타수만 남겨요."
-    :liveScore()?"홀마다 타수와 메모만 — 분석에는 스코어만 들어가요.":"지난 라운드의 홀별 타수를 한꺼번에 넣어요.";
   $("startBtn").textContent=fut?(les?"필드 레슨 ":"")+(schedEdit?"일정 수정 저장":"일정 저장"):setupMode==="hole"||liveScore()?"1번 홀부터 시작":"라운드 저장";
   // 아래 작은 글자 버튼: 오늘이면 레슨 바로 시작, 미래면 반대 종류의 일정으로 저장
   $("kindLink").textContent=!fut?"필드 레슨으로 시작":les?"라운드 일정으로 저장":"필드 레슨 일정으로 저장";
