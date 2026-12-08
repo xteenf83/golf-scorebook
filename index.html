@@ -220,7 +220,7 @@
       </div>
       <p class="note" id="holesNote" style="margin:-4px 0 12px" hidden>9홀 라운드는 기록 목록에만 남고 통계에는 들어가지 않습니다.</p>
       <div class="grid2">
-        <label id="sDateWrap">날짜<input type="date" id="sDate"></label>
+        <label id="sDateWrap">날짜<input type="hidden" id="sDate" data-datepick></label>
         <label id="sTimeWrap">티 시각<input type="time" id="sTime"></label>
         <label id="sClubWrap">골프장<span class="clr"><input id="sClub" list="clubList" placeholder="예: 서원힐스CC" autocomplete="off"><button type="button" class="x" aria-label="골프장 이름 지우기">×</button></span><datalist id="clubList"></datalist></label>
         <label><span id="sFrontLbl">전반 코스</span><select id="sFront"></select></label>
@@ -359,7 +359,7 @@
   <section class="screen" id="scrInfo" hidden>
     <section class="panel">
       <div class="grid2">
-        <label>날짜<input type="date" id="iDate"></label>
+        <label>날짜<input type="hidden" id="iDate" data-datepick></label>
         <label>골프장<span class="clr"><input id="iClub" list="clubList" autocomplete="off"><button type="button" class="x" aria-label="골프장 이름 지우기">×</button></span></label>
         <label><span id="iFrontLbl">전반 코스</span><select id="iFront"></select></label>
         <label id="iBackWrap">후반 코스<select id="iBack"></select></label>
@@ -422,6 +422,7 @@
 <script type="module" src="js/firebase.js?v=139"></script>
 <script defer src="js/seed-data.js?v=139"></script>
 <script defer src="js/base.js?v=139"></script>
+<script defer src="js/datepick.js?v=139"></script>
 <script defer src="js/home.js?v=139"></script>
 <script defer src="js/stats.js?v=139"></script>
 <script defer src="js/setup.js?v=139"></script>

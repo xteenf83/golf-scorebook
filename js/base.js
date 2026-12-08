@@ -62,10 +62,6 @@ let rcol=null, ccol=null, rounds=[], courses=[], cur=null, hole=0, range=5;
 let saving=false, dirty=false, saveTimer=null, pendingDel=null;
 
 function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
-/* 날짜 칸이 바뀌면 fn 실행. 아이폰 날짜 창은 연·월만 돌려도 값이 바뀌어 input이 오는데,
-   그때 화면을 고치면 창이 닫혀 일을 못 고른다 → 창이 열려 있는 동안(포커스)은 미뤘다가 닫힐 때(blur) 한 번 */
-function onDatePick(el,fn){ const go=()=>{ if(document.activeElement!==el) fn() };
-  el.addEventListener("input",go); el.addEventListener("change",go); el.addEventListener("blur",fn) }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 /* 저장 상태: 모든 화면 오른쪽 위 구름 아이콘 (✓ 저장됨 · ↑ 저장 중 · 빗금 오프라인 · ! 오류).
    오프라인·오류일 때는 옆에 짧은 글을 함께 보이고, 아이콘을 누르면 상태 글을 잠깐 보여 준다. */

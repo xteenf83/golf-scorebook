@@ -259,8 +259,8 @@ button.primary.big{border-radius:16px;padding:16px;font-size:17px}
 .crow .rt.warn{color:var(--warn);font-weight:600}
 .crow .chev{font-size:20px}
 .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;box-sizing:border-box;min-height:46px;text-align:left}
-input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;box-sizing:border-box;min-height:46px;text-align:left}
+input[type=time]::-webkit-date-and-time-value{text-align:left}
 #resumeBox:empty,.msg:empty{display:none}
 /* 스코어카드: 9홀씩 한 표(18홀은 전반·후반 두 표), 홀 칸은 화면 폭을 똑같이 나눔 */
 /* 모든 행 높이를 같게: 타수 행(표시 박스·합계의 +/-)도 이 높이 안에 들어가게 맞춘다 */
@@ -1206,3 +1206,25 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 /* 미래 날짜 = 일정 저장: 총 타수 칸(당일에 입력)·새 코스 만들기 없음 */
 #scrSetup.fut #totalBox,#scrSetup.fut #newCourseWrap{display:none!important}
 .rmates{font-size:14px;color:var(--t3);margin-top:4px}
+/* ---------- 날짜 고르기 (js/datepick.js) ---------- */
+.datebtn{display:block;width:100%;min-width:0;min-height:48px;padding:12px 14px;border-radius:14px;background:var(--fill);color:var(--t1);font-size:16px;font-weight:500;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpick{max-width:380px;gap:10px}
+.dphead{display:flex;align-items:center;justify-content:space-between}
+.dpym{display:flex;align-items:center;gap:4px;background:none;font-size:18px;font-weight:700;color:var(--t1);padding:8px 10px}
+.dpym svg,.dphead svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dpym svg{width:18px;height:18px;color:var(--under)}
+.dpym svg.up{transform:rotate(180deg)}
+.dpwk,.dpdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.dpwk span{font-size:12px;font-weight:600;color:var(--t4);padding:4px 0}
+.dpwk span:first-child{color:var(--triple)}
+.dpdays button{min-height:44px;padding:0;background:none;border-radius:22px;font-size:16px;font-weight:500;color:var(--t1)}
+.dpdays button.td{color:var(--under);font-weight:700}
+.dpdays button.on{background:var(--under-fill);color:#fff;font-weight:700}
+.dpfoot{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+.dpfoot button{flex:1}
+.dpwheel{position:relative;display:flex;justify-content:center;gap:8px;height:220px}
+.dpband{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:12px;background:var(--fill)}
+.dpcol{position:relative;width:110px;overflow-y:scroll;scroll-snap-type:y mandatory;padding:88px 0;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
+.dpcol::-webkit-scrollbar{display:none}
+.dpcol div{height:44px;line-height:44px;text-align:center;font-size:20px;font-weight:600;color:var(--t1);scroll-snap-align:center}

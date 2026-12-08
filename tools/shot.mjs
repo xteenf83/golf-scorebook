@@ -24,6 +24,8 @@ const SHOTS = [
   ["play", "full", async p => { await p.evaluate(() => document.querySelector("[data-tab=new],#fabTab,.fabbtn").click()); await wait(500) }],
   ["play-edit", "done", async p => { await click(p, "#roundList [data-id]"); await p.evaluate(() => document.querySelector("#roundEdit").click()); await wait(500) }],
   ["setup", "done", async p => { await p.evaluate(() => document.querySelector("[data-tab=new],#fabTab,.fabbtn").click()); await wait(400) }],
+  ["datepick", "done", async p => { await p.evaluate(() => document.querySelector("[data-tab=new],#fabTab,.fabbtn").click()); await wait(400); await click(p, "#sDateWrap .datebtn") }],
+  ["datepick-wheel", "done", async p => { await p.evaluate(() => document.querySelector("[data-tab=new],#fabTab,.fabbtn").click()); await wait(400); await click(p, "#sDateWrap .datebtn"); await click(p, "#dpYm") }],
   ["round", "done", async p => { await click(p, "#roundList [data-id]") }],
   ["round-score", "done", async p => { await click(p, "#roundList [data-id]"); await clickTab(p, "스코어") }],
   ["round-shot", "done", async p => { await click(p, "#roundList [data-id]"); await clickTab(p, "샷") }],
