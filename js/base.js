@@ -95,7 +95,7 @@ function show(name){
   const tabs=TAB_SCREENS.includes(name);
   $("tabBar").hidden=!tabs; document.body.classList.toggle("tabs",tabs); if(tabs) updFab();
   document.querySelectorAll(".tab[data-tab]").forEach(t=>t.classList.toggle("on",t.dataset.tab===name));
-  $("menuBtn").hidden = name!=="Home";
+  $("menuBtn").hidden = name!=="Home"; $("lessonMore").hidden = name!=="Lesson";
   const sub=["Setup","Rounds","Info","More","Lesson"].includes(name);
   $("topBar").classList.toggle("nav",name==="Play"); $("topBar").classList.toggle("sub",sub); $("topBack").hidden = name!=="Play"&&!sub;
   $("topBack").setAttribute("aria-label", name==="Play"?"홈으로 (자동 저장됨)":name==="Info"?"돌아가기":"홈으로");

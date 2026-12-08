@@ -35,6 +35,8 @@ const SHOTS = [
   ["course-detail", "done", async p => { await click(p, "[data-tab=Courses]"); await click(p, "#courseList [data-club]") }],
   ["badge-detail", "done", async p => { await click(p, "[data-tab=Badges]"); await click(p, ".bm"); await wait(1600) }],
   ["lesson-memo", "done", async p => { await click(p, "#allToggle"); await click(p, '#rlList [data-lesson="l1"]') }],
+  ["lesson-menu", "done", async p => { await click(p, "#allToggle"); await click(p, '#rlList [data-lesson="l1"]'); await click(p, "#lessonMore") }],
+  ["lesson-info", "done", async p => { await click(p, "#allToggle"); await click(p, '#rlList [data-lesson="l1"]'); await click(p, "#lessonMore"); await click(p, "#mInfo") }],
   ["lesson-list", "done", async p => { await click(p, "#allToggle") }],
   ["setup-sched", "done", async p => { await p.evaluate(() => document.querySelector("[data-tab=new],#fabTab,.fabbtn").click()); await wait(400); await p.evaluate(() => { const d = new Date(Date.now() + 7 * 864e5); const i = document.getElementById("sDate"); i.value = d.toISOString().slice(0, 10); i.dispatchEvent(new Event("change")) }); await wait(300) }],
   ["setup-score", "done", async p => { await click(p, "#menuBtn"); await click(p, "#pastBtn") }],

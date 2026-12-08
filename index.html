@@ -72,6 +72,7 @@
     </div>
     <div class="tright" id="topRight">
       <button class="cloud busy" id="cloud" aria-label="연결 중…"><span class="ctx" id="cloudTxt">연결 중…</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.2a4.3 4.3 0 0 0 .4-8.6A6.2 6.2 0 0 0 5.8 9.4 4.6 4.6 0 0 0 7 18.5z"/><path class="mk" id="cloudMk" d="M12 16.2v-4.6M9.8 13.6 12 11.4l2.2 2.2"/></svg></button>
+      <button class="iconbtn" id="lessonMore" hidden aria-label="더보기 (코스·날짜 수정, 삭제)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="5" cy="12" r="1.9"/><circle class="f" cx="12" cy="12" r="1.9"/><circle class="f" cx="19" cy="12" r="1.9"/></svg></button>
       <button class="iconbtn" id="menuBtn" hidden aria-label="메뉴 (더보기)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
     </div>
   </header>
@@ -328,7 +329,6 @@
 
   <!-- FIELD LESSON: 메모만 -->
   <section class="screen" id="scrLesson" hidden>
-    <label class="ldate">레슨 날짜<input type="date" id="lDate"></label>
     <section class="panel memocard lmemo">
       <div class="voice">
         <button type="button" class="mic" id="lMic" hidden aria-label="말하기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
@@ -338,7 +338,7 @@
       <div class="heard" id="lHeard" role="status"></div>
     </section>
     <p class="note voicetip" id="lVoiceLbl">키보드의 🎤(받아쓰기)로 말해서 남길 수 있어요</p>
-    <div class="lmeta"><span class="note" id="lSaved" role="status"></span><span class="row"><button class="linkbtn" id="lDel">이 레슨 삭제</button><button class="outline" id="lEnd">레슨 마치기</button></span></div>
+    <div class="lmeta"><span class="note" id="lSaved" role="status"></span><button class="outline" id="lEnd">레슨 마치기</button></div>
   </section>
 
   <!-- BADGES -->
@@ -363,7 +363,7 @@
         <label>골프장<span class="clr"><input id="iClub" list="clubList" autocomplete="off"><button type="button" class="x" aria-label="골프장 이름 지우기">×</button></span></label>
         <label><span id="iFrontLbl">전반 코스</span><select id="iFront"></select></label>
         <label id="iBackWrap">후반 코스<select id="iBack"></select></label>
-        <label>티<select id="iTee"></select></label>
+        <label id="iTeeWrap">티<select id="iTee"></select></label>
       </div>
       <p class="note" id="infoNote" style="margin:10px 0 0">코스를 바꾸면 해당 9홀의 파가 새 코스 기준으로 바뀝니다. 이미 입력한 결과(보기·퍼팅·구질 등)는 그대로 유지돼요.</p>
       <p class="msg err" id="infoMsg" role="status"></p>

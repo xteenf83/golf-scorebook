@@ -54,17 +54,17 @@ function renderRound(r,fresh){
     renderRound(r) });
   if(tot&&roundTab==="sum") bindTotEdit(r);
 }
-// ⋯ 메뉴: 코스·날짜 수정 · 타수만 남기기 · 삭제(한 번 더 확인)
-function roundMenu(r){
-  const det=!isTotal(r)&&hasDetail(r);
+// ⋯ 메뉴: 코스·날짜 수정 · 타수만 남기기 · 삭제(한 번 더 확인). 필드 레슨도 같은 메뉴(les=true, 타수만 남기기 없음)
+function roundMenu(r,les=false){
+  const det=!les&&!isTotal(r)&&hasDetail(r);
   showOv(`<div class="ovcard sheet"><h3>${esc(r.club)} · ${dotDate(r.date)}</h3>
     <button class="sitem" id="mInfo">코스·날짜 수정</button>
     ${det?`<button class="sitem" id="mScoreOnly">타수만 남기기<small>퍼팅·페어웨이·구질·벌타를 지우고 타수만 남겨요</small></button>`:""}
-    <button class="sitem danger" id="mDel">라운드 삭제</button>
+    <button class="sitem danger" id="mDel">${les?"레슨":"라운드"} 삭제</button>
     <button class="ghost big" id="ovClose">닫기</button></div>`);
-  $("mInfo").onclick=()=>{closeOv();cur=clone(r);openInfo("round")};
+  $("mInfo").onclick=()=>{closeOv();cur=clone(r);openInfo(les?"lesson":"round")};
   $("mDel").onclick=()=>{ const b=$("mDel"); if(!b.dataset.ok){ b.dataset.ok="1"; b.innerHTML="정말 삭제할까요? 되돌릴 수 없어요<small>한 번 더 누르면 삭제</small>"; return }
-    closeOv(); (async()=>{ try{await rcol.doc(r.id).delete();}catch(e){}; cur=null; rounds=rounds.filter(x=>x.id!==r.id); leaveRound() })() };
+    closeOv(); if(les) return delLesson(r.id); (async()=>{ try{await rcol.doc(r.id).delete();}catch(e){}; cur=null; rounds=rounds.filter(x=>x.id!==r.id); leaveRound() })() };
   // 타수만 넣고 나머지가 기본값(2퍼트·적중 등)으로 저장된 기록을 바로잡는다: 퍼팅·FW·구질·벌타를 지우고 타수만 남김
   if(det) $("mScoreOnly").onclick=async()=>{ const b=$("mScoreOnly");
     if(!b.dataset.ok){ b.dataset.ok="1"; b.innerHTML="퍼팅·FW·구질 지우기<small>한 번 더 누르면 실행</small>"; return; }

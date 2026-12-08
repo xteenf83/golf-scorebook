@@ -182,7 +182,8 @@ $("topBack").onclick=()=>{
   if(cur.status==="done") return $("doneEditBtn").click();
   flush();cur=null;show("Home");renderHome() };
 
-/* ---------- round info edit (date / club / courses) ---------- */
+/* ---------- round info edit (date / club / courses) ----------
+   필드 레슨도 같은 화면을 쓴다(infoFrom="lesson"): 티·파 안내는 숨기고, 저장은 레슨 쪽에 */
 let infoFrom="play";
 function infoFill(){
   const club=$("iClub").value.trim(); const cs=courses.filter(c=>c.club===club).sort((a,b)=>a.name.localeCompare(b.name));
@@ -204,11 +205,14 @@ $("iFront").addEventListener("change",infoTee); $("iBack").addEventListener("cha
 function openInfo(from){
   infoFrom=from; fillClubList();
   $("iDate").value=cur.date; $("iClub").value=cur.club; delete $("iTee").dataset.touched; syncClears(); infoFill(); $("infoMsg").textContent=""; show("Info");
+  const les=from==="lesson"; $("iTeeWrap").hidden=$("infoNote").hidden=les; $("iFront").parentElement.hidden=!cur.front;
+  if(les) $("topTitle").textContent="레슨 정보 수정";
 }
 $("iClub").addEventListener("input",infoFill);
 $("iTee").onchange=()=>{$("iTee").dataset.touched="1"};
 $("playInfo").onclick=()=>{flush();openInfo("play")};
 function infoReturn(){
+  if(infoFrom==="lesson"){ const id=cur.id; cur=null; return openLesson(id,lessonFrom) }
   if(infoFrom==="play"){renderPlay();show("Play")} else openRound(cur.id);
 }
 
@@ -217,6 +221,15 @@ $("infoSave").onclick=async()=>{
   if(!date||!club){$("infoMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
   $("infoSave").disabled=true;
   try{
+    if(infoFrom==="lesson"){   // 레슨: 날짜·골프장·코스만 ({courseId,course} 모양 그대로)
+      const x=lessons.find(y=>y.id===cur.id), up={date,club,updatedAt:Date.now()};
+      for(const [sid,half,fb] of [["iFront","front","전반"],["iBack","back","후반"]]){
+        if(!cur[half]||$(sid).value==="__keep") continue;
+        const info=await resolveCourse($(sid).value,club,"",fb); up[half]={courseId:info.courseId,course:info.course};
+      }
+      if(x) Object.assign(x,up); if(lcol) await lcol.doc(cur.id).update(up);
+      $("infoSave").disabled=false; return infoReturn();
+    }
     cur.date=date; cur.club=club;
     if($("iTee").value) cur.tee=$("iTee").value; else delete cur.tee;
     for(const [sid,half,off,fb] of [["iFront","front",0,"전반"],["iBack","back",9,"후반"]]){
