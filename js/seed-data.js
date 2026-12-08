@@ -4,7 +4,7 @@
    같은 골프장+코스명이 있으면 pars(와 dist)만 덮어쓰고, 없으면 새로 만든다. 목록을 바꾸면 버전을 올릴 것.
    dist: 티별 홀 거리(m). 모르는 홀은 null. */
 const COURSES_SEED_VERSION = 21;
-const APP_VERSION = "v138";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
+const APP_VERSION = "v139";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
 const DEFAULT_COURSES = [
  {"club":"서원힐스CC","name":"웨스트","pars":[5,4,4,3,4,4,3,5,4],"dist":{
    "Black":[515,425,378,165,367,316,170,565,343],"Blue":[495,398,347,147,343,293,154,536,322],
