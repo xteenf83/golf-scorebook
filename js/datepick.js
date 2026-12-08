@@ -22,8 +22,8 @@ function dpOpen(el){
   // 연·월 바퀴: 스크롤이 한 칸씩 멈추고(scroll-snap), 가운데 줄이 고른 값
   const wheel=()=>{
     const y0=2000, y1=new Date().getFullYear()+5, ys=[]; for(let i=y0;i<=y1;i++) ys.push(i);
-    const col=(id,a,f)=>`<div class="dpcol" id="${id}">${a.map(x=>`<div>${f(x)}</div>`).join("")}</div>`;
-    $("dpBody").innerHTML=`<div class="dpwheel"><i class="dpband" aria-hidden="true"></i>${col("dpY",ys,x=>x+"년")}${col("dpM",[1,2,3,4,5,6,7,8,9,10,11,12],x=>x+"월")}</div>
+    const col=(a,u)=>a.map(x=>`<div>${x}${u}</div>`).join("");
+    $("dpBody").innerHTML=`<div class="dpwheel"><i class="dpband" aria-hidden="true"></i><div class="dpcol" id="dpY">${col(ys,"년")}</div><div class="dpcol" id="dpM">${col([1,2,3,4,5,6,7,8,9,10,11,12],"월")}</div></div>
       <button type="button" class="primary big" id="dpOk">확인</button>`;
     $("dpYm").innerHTML=`${y}년 ${m}월<svg viewBox="0 0 24 24" aria-hidden="true" class="up"><path d="M7 10l5 5 5-5"/></svg>`;
     $("dpFoot").hidden=true; $("dpPrev").style.visibility=$("dpNext").style.visibility="hidden";   // 바퀴에선 ‹ › 숨김
