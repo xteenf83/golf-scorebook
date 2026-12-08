@@ -1199,6 +1199,8 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 .lmemo .mic,.lmemo .micic{margin-top:12px}
 .lmemo .micic{margin-top:24px}
 .lmemo textarea{min-height:220px;padding:22px 0 16px}
+.ldate{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 12px}
+.ldate input[type=date]{width:auto;flex:0 0 170px;background:var(--card)}
 .lmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 4px 0}
 /* 타수만 라운드의 홀 입력: 스코어·메모만 */
 #scrPlay.lite #teeCard,#scrPlay.lite .pencard,#scrPlay.lite .field[data-step="putt"],#scrPlay.lite .nolite{display:none}

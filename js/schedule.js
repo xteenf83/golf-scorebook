@@ -51,7 +51,7 @@ function updSchedMode(){
   if(!$("scrSetup").hidden) $("topTitle").textContent=fut?(les?"필드 레슨 일정":"골프 일정"):"새 라운드";
   updSetupInfo();
 }
-$("sDate").addEventListener("change",updSchedMode); $("sDate").addEventListener("input",updSchedMode);
+onDatePick($("sDate"),updSchedMode);
 // 그 일정의 설정으로 새 라운드 화면 채우기 (수정·당일 시작 공통)
 function fillFromSched(x){
   openSetup(SCHED_MODE[x.mode]?x.mode:"hole"); if($("scrSetup").hidden) return false;

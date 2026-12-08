@@ -40,14 +40,20 @@ function openLesson(id,from="Home"){
   const x=lessons.find(y=>y.id===id); if(!x) return;
   lessonId=id; lessonFrom=from; show("Lesson");
   $("topBack").setAttribute("aria-label",from==="Rounds"?"전체 라운드로":from==="Courses"?"코스로":"홈으로");
-  const [y,m,d]=x.date.split("-");
-  $("topEyebrow").textContent=`필드 레슨 · ${y}.${m}.${d}`; $("topTitle").textContent=x.club;
+  lessonHead(x); $("lDate").value=x.date;
   $("lMemo").value=lessonText(x); $("lSaved").textContent=""; $("lHeard").textContent="";
   try{ localStorage.setItem(LOPEN,JSON.stringify({id,from,at:Date.now()})) }catch(e){}
   if($("lMemo").value.replace(/\s+$/,"")!==(x.memo||"")) flushLesson();   // 지난번에 못 올라간 메모가 있으면 지금 올림
   $("lDel").textContent="이 레슨 삭제"; $("lDel").dataset.ask=""; $("lEnd").hidden=x!==liveLesson();
   growLessonMemo();
 }
+function lessonHead(x){ const [y,m,d]=x.date.split("-");
+  $("topEyebrow").textContent=`필드 레슨 · ${y}.${m}.${d}`; $("topTitle").textContent=x.club }
+// 레슨 날짜 고치기: 날짜 창을 닫으면 바로 저장 (비우면 원래 날짜로 되돌림)
+onDatePick($("lDate"),()=>{ const x=lessons.find(y=>y.id===lessonId), v=$("lDate").value; if(!x) return;
+  if(!v){ $("lDate").value=x.date; return } if(v===x.date) return;
+  x.date=v; x.updatedAt=Date.now(); if(lcol) lcol.doc(x.id).update({date:v,updatedAt:x.updatedAt});
+  lessonHead(x); $("lEnd").hidden=x!==liveLesson(); $("lSaved").textContent="날짜 저장됨" });
 function growLessonMemo(){const t=$("lMemo"); t.style.height="auto"; t.style.height=t.scrollHeight+"px"}
 function flushLesson(){
   clearTimeout(lessonTimer); lessonTimer=null;
