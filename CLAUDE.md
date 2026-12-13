@@ -17,7 +17,7 @@
 - 좌타 기준(구질·방향). 9홀 라운드는 통계에서 제외.
 - 애니메이션은 transform/opacity만, `prefers-reduced-motion`이면 생략. 라이트/다크 모두, 폭 360–430px(갤럭시 360px 포함), 터치 44px 이상.
 - 화면을 바꾸는 요청은 **시안(스크린샷)을 먼저** 보여 주고 확인받은 뒤 반영.
-- 기본 코스(골프장) 추가는 `docs/course-add.md` 절차와 `docs/course-todo.md` 진행표를 따른다(한 번에 한 묶음씩, `CLUB_LOC` 좌표 함께, `node tools/course-check.mjs`). `COURSES_SEED_VERSION`은 이미 있는 코스의 파·거리를 고칠 때만 1 올림. ChatGPT 등 다른 AI용 안내는 `AGENTS.md`.
+- 새 골프장(국내·해외) 기본 코스 추가는 `docs/course-add.md`의 형식과 절차를 따른다(`CLUB_LOC` 좌표 함께, `node tools/course-check.mjs`). `COURSES_SEED_VERSION`은 이미 있는 코스의 파·거리를 고칠 때만 1 올림. ChatGPT 등 다른 AI용 안내는 `AGENTS.md`.
 
 ## 코드가 늘어지지 않게
 - **바꾸면 옛것은 지운다**: 기능·디자인을 바꾸면 옛 코드(함수·CSS·HTML·localStorage 키)를 같은 커밋에서 지운다. 시안에서 탈락한 안도 남기지 않는다.
