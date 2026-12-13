@@ -161,6 +161,10 @@
 | 경기 | 필로스CC(East·West·South) | East·West는 GolfCore·GolfPass 일치로 확정. South는 GolfPass가 East와 같은 파를 줘 중복이어서 GolfCore의 조합 레이아웃 값으로만 넣어 unverified |
 | 경기 | 곤지암GC(OUT·IN) | GolfCore·GolfPass 일치로 확정 |
 | 경기 | 강남300CC(OUT·IN) | GolfCore·GolfPass 일치로 확정(앞선 '자료 없음'과 달리 이번에 확인) |
+| 충북 | 썬밸리CC(썬·밸리) | 썬은 GolfPass 스코어카드와 블로그의 홀별 파가 일치해 확정. 밸리는 GolfPass 한 곳만이라 unverified |
+| 경기 | 신안CC(사과·오렌지) | 사과는 GolfCore·GolfPass 일치로 확정. 오렌지는 GolfPass 한 곳만. 토마토 코스는 파 자료가 없어 뺐다 |
+| 경기 | 안성CC(OUT·IN) | OUT은 GolfCore·GolfPass 일치로 확정, IN은 GolfPass 한 곳만이라 unverified |
+| 경기 | 베스트밸리CC(OUT) | GolfCore·GolfPass 일치로 확정(9홀) |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
