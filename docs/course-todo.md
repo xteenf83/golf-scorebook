@@ -150,6 +150,9 @@
 | 경북 | 그레이스CC(밸리) | GolfPass 한 곳만 확인해 unverified. 청도 소재(앞선 표의 '안동' 표기와 다름) |
 | 전북 | 무주덕유산CC(OUT·IN) | AiGOLF LAB 한 곳만 확인해 unverified |
 | 전북 | 전주샹그릴라CC(드림·레이크) | 드림은 GolfCore·GolfPass 일치로 확정. 레이크는 GolfPass 한 곳만. 엔젤은 드림과 파가 같아 뺐다 |
+| 경기 | 더시에나 서울CC(동·서) | AiGOLF LAB 한 곳만 확인해 unverified |
+| 경기 | 해슬리나인브릿지CC(해슬리·PGA) | AiGOLF LAB 한 곳만 확인해 unverified |
+| 제주 | 라헨느CC(레이크·오션) | AiGOLF LAB 한 곳만 확인해 unverified |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
