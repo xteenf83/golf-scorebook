@@ -165,6 +165,10 @@
 | 경기 | 신안CC(사과·오렌지) | 사과는 GolfCore·GolfPass 일치로 확정. 오렌지는 GolfPass 한 곳만. 토마토 코스는 파 자료가 없어 뺐다 |
 | 경기 | 안성CC(OUT·IN) | OUT은 GolfCore·GolfPass 일치로 확정, IN은 GolfPass 한 곳만이라 unverified |
 | 경기 | 베스트밸리CC(OUT) | GolfCore·GolfPass 일치로 확정(9홀) |
+| 경기 | 글렌로스GC(OUT·IN) | GolfPass 코스 스코어카드 한 곳만 확인해 unverified(18홀) |
+| 제주 | 엘리시안 제주CC(레이크·캄포) | GolfPass 코스별 카드 한 곳만 확인해 unverified. GolfCore가 가진 9홀 값은 두 코스 어느 쪽과도 달라 쓰지 않았다 |
+| 제주 | 에버리스GC(레이크·새별) | GolfPass 코스별 카드 한 곳만 확인해 unverified |
+| 제주 | 타미우스GC(마운틴·우즈) | GolfPass 코스별 카드 한 곳만 확인해 unverified |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
