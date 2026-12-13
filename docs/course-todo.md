@@ -153,6 +153,10 @@
 | 경기 | 더시에나 서울CC(동·서) | AiGOLF LAB 한 곳만 확인해 unverified |
 | 경기 | 해슬리나인브릿지CC(해슬리·PGA) | AiGOLF LAB 한 곳만 확인해 unverified |
 | 제주 | 라헨느CC(레이크·오션) | AiGOLF LAB 한 곳만 확인해 unverified |
+| 제주 | 아난티클럽 제주(김녕 OUT·IN, 한라 OUT) | AiGOLF LAB 한 곳만 확인해 unverified. 한라 IN은 김녕 IN과 파가 같아(중복) 뺐다 |
+| 제주 | 더시에나 제주CC(서·동) | AiGOLF LAB 한 곳만 확인해 unverified. 앞선 표의 '시에나 제주'가 이 골프장(리브랜딩)이다 |
+| 경북 | 강동 디아너스CC(레이크·밸리) | GolfCore(블루원 디아너스로 잡혀 있던 값)·AiGOLF LAB 일치로 확정. 힐스는 두 값이 어긋나 뺐다 |
+| 경남 | 골프존카운티 이든(이든·밸리) | AiGOLF LAB 한 곳만 확인해 unverified. 소재지는 양산(김해 아님) |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
