@@ -145,6 +145,11 @@
 | 경기 | 가평베네스트GC(메이플·버치·파인) | 메이플은 GolfCore·AiGOLF LAB 일치로 확정. 버치·파인은 GolfCore가 3개 코스를 서로 다른 값으로 주고 AiGOLF LAB의 버치가 어긋나 unverified |
 | 경기 | 써닝포인트CC(포인트) | GolfCore·AiGOLF LAB 일치로 확정. 나머지 '썬' 코스는 9번 홀이 파6이라 형식에 맞지 않아 넣지 않았다 |
 | 경기 | 포레스트힐CC(락·힐) | AiGOLF LAB 한 곳만 확인해 unverified |
+| 경북 | 서라벌GC(레이크·힐·밸리) | 레이크는 GolfCore·GolfPass 일치로 확정. 힐·밸리는 GolfPass 한 곳만 확인해 unverified. GolfPass가 힐·마운틴에 같은 파를 줘 마운틴은 뺐다 |
+| 경북 | 마스터피스CC(OUT·IN) | GolfCore 한 곳만 확인해 unverified |
+| 경북 | 그레이스CC(밸리) | GolfPass 한 곳만 확인해 unverified. 청도 소재(앞선 표의 '안동' 표기와 다름) |
+| 전북 | 무주덕유산CC(OUT·IN) | AiGOLF LAB 한 곳만 확인해 unverified |
+| 전북 | 전주샹그릴라CC(드림·레이크) | 드림은 GolfCore·GolfPass 일치로 확정. 레이크는 GolfPass 한 곳만. 엔젤은 드림과 파가 같아 뺐다 |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
