@@ -5,7 +5,7 @@
    골프장을 새로 넣기만 하면 버전은 그대로, 있던 코스의 파·거리를 고치면 버전을 1 올릴 것. 추가 절차: docs/course-add.md
    dist: 티별 홀 거리(m). 모르는 홀은 null. unverified:true = 홀별 파를 한 곳에서만 확인 (앱이 "확인 필요"로 알리고, 한 번 완주하면 풀림). */
 const COURSES_SEED_VERSION = 24;
-const APP_VERSION = "v141";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
+const APP_VERSION = "v142";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
 const DEFAULT_COURSES = [
  {"club":"서원힐스CC","name":"웨스트","pars":[5,4,4,3,4,4,3,5,4],"dist":{
    "Black":[515,425,378,165,367,316,170,565,343],"Blue":[495,398,347,147,343,293,154,536,322],
