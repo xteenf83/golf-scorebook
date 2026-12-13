@@ -5,17 +5,27 @@
 누가 하든(Claude, ChatGPT) 이 문서와 [`course-todo.md`](course-todo.md)만 보고 이어서 할 수 있게 쓴다.
 저장소 전체 규칙은 `CLAUDE.md`(한국어로, 쉬운 말로, 저장 형식 바꾸지 않기 등)를 따른다.
 
-## 새벽 정기 작업 규칙 (사용자와 정한 것, 2026-12-13)
-- **매일 두 번, 한 묶음씩**: Claude가 새벽 3시(한국 시간), ChatGPT가 새벽 5시. Claude가 먼저, GPT가 그 결과를 이어받는다.
-- **공용 브랜치 `courses`**: 둘 다 이 브랜치에서 시작하고 이 브랜치에 올린다. 매일의 작업은 `main`(앱)에 올리지 않는다.
-  - Claude: 시작할 때 `git fetch origin courses main` → `courses`를 받아 `origin/main`을 합친 뒤(앱 코드 변경 따라가기) 작업하고 `courses`에 푸시.
-    GPT가 `courses`를 기준으로 연 Pull Request가 있으면, 먼저 그 내용을 `courses`에 합치고 `node tools/course-check.mjs`가 통과하는지 본다
+## 새벽 정기 작업 규칙 (사용자와 정한 것, 2026-12-13 · 3자 분업으로 조정, 2026-12-15부터)
+- **매일 세 번, 한 묶음씩**: **Pickle 새벽 1:00 → Claude 새벽 2:47 → ChatGPT(Codex) 새벽 5:00** (모두 한국 시간). Pickle이 먼저 하고, Claude가 그 결과를 이어받고, ChatGPT가 마지막으로 잇는다.
+- **공용 브랜치 `courses`**: 셋 다 이 브랜치에서 시작하고 이 브랜치에 올린다. 매일의 작업은 `main`(앱)에 올리지 않는다.
+  - 시작할 때 `git fetch origin courses main` → `courses`를 받아 `origin/main`을 합친 뒤(앱 코드 변경 따라가기) 작업하고 `courses`에 푸시.
+    다른 AI가 `courses`를 기준으로 연 Pull Request가 있으면, 먼저 그 내용을 `courses`에 합치고 `node tools/course-check.mjs`가 통과하는지 본다
     (통과 못 하면 합치지 않고 진행표 메모에 이유를 적는다).
-  - GPT(Codex): `courses` 브랜치에서 시작한다. 직접 푸시할 수 있으면 `courses`에, 아니면 base를 `courses`로 한 Pull Request를 만든다.
-- **배포는 경기도가 모두 끝났을 때 한 번**: 진행표의 경기도 줄이 모두 `완료`가 되면, 그다음 Claude 차례가 전체 점검(위 5번 + `node tools/calc-check.mjs`) 뒤
+  - ChatGPT(Codex): `courses` 브랜치에서 시작한다. 직접 푸시할 수 있으면 `courses`에, 아니면 base를 `courses`로 한 Pull Request를 만든다.
+- **배포는 경기도가 모두 끝났을 때 한 번**: 진행표의 경기도 줄이 모두 `완료`가 되면, 그다음 차례가 전체 점검(위 5번 + `node tools/calc-check.mjs`) 뒤
   `/deploy` 절차로 `courses`를 `main`에 반영한다. 배포 후 진행표에 `경기도 배포 (날짜, vNN)`을 적고,
   사용자가 진행표에 다음 지역을 적어 줄 때까지 새 지역은 시작하지 않는다(그 사이 정기 작업은 "할 일 없음"으로 끝낸다).
 - 실패하거나 끝내지 못한 묶음은 진행표 메모에 적고 다음 차례가 이어서 한다. 한 차례에 두 묶음 이상 하지 않는다.
+
+## 사용량 소진·중단 대비 규칙 (2026-12-13 보완, 사용자와 정한 것)
+- **진행표 데드락 방지**: `작업 중` 상태만 커밋·푸시해 놓고 멈추지 않는다. 진행표 상태 변경은 실제 `seed-data.js` 변경과 같은 커밋에서만 한다.
+  앞 차례가 `작업 중`으로 남긴 채 끝내지 못했고 그 차례 시각 이후 1시간 이상 새 커밋이 없으면, 다음 차례가 `git log`와 `js/seed-data.js`의 실제 등록 목록을 대조해 중복을 피해 이어받는다.
+- **작은 단위로 즉시 커밋·푸시 (유실 방지)**: 5~8곳을 다 조사한 뒤 몰아 쓰지 않는다. 한 묶음 크기를 **3~5곳**으로 작게 잡고,
+  2~3곳 검증이 끝날 때마다 `seed-data.js`·`course-todo.md` 반영 → `node tools/course-check.mjs` 통과 → 바로 커밋·푸시한다.
+- **깨진 브랜치 방치 금지**: `node tools/course-check.mjs`를 통과하지 못하면 절대 `courses`에 푸시하지 않는다.
+  차례를 시작할 때 이 점검이 실패하면 새 코스 추가보다 직전 커밋 오류 복구(또는 revert)부터 처리한다.
+- **중복 등록 방지**: 시작할 때 `course-todo.md`만 보지 말고 `js/seed-data.js`의 `DEFAULT_COURSES`와 `CLUB_LOC`을 실제로 확인해
+  이미 들어간 골프장은 건너뛴다.
 
 ## 기본 코스가 앱에서 쓰이는 방식
 - 목록은 `js/seed-data.js`의 `DEFAULT_COURSES`(코스)와 `CLUB_LOC`(골프장 위치)에만 있다. 서버·Firebase에는 없다.
