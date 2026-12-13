@@ -129,6 +129,10 @@
 | 전남 | 화순CC(가을·봄·여름) | 가을은 GolfCore·GolfPass 일치로 확정. 봄·여름은 GolfPass 한 곳만 확인해 unverified |
 | 제주 | 사이프러스GC(북·서·동) | 북은 GolfCore·AiGOLF LAB 일치로 확정. 서·동은 AiGOLF LAB 한 곳만. AiGOLF LAB의 남은 북과 파가 같아 중복으로 보고 넣지 않았다 |
 | 제주 | 롯데스카이힐CC 제주(포레스트·스카이·오션·힐) | 포레스트는 GolfCore·GolfPass 일치로 확정. 스카이·오션·힐은 AiGOLF LAB 한 곳만 확인해 unverified |
+| 서울 | 인서울27GC(East·West·South) | GolfPass가 18홀 카드 3장(East+West·West+South·South+East)을 주고 세 카드의 파가 서로 맞아떨어졌다. 두 번째 출처가 없어 모두 unverified |
+| 경북 | 경주CC(SUN) | AiGOLF LAB·GolfPass 일치로 확정. SEA·MOON은 AiGOLF LAB과 GolfPass(AI와 다른 값, 두 코스가 같은 값)가 어긋나 넣지 않았다 |
+| 경북 | 대구CC(동·중·서) | 동은 GolfCore·AiGOLF LAB 일치로 확정. 중·서는 AiGOLF LAB 한 곳만 확인해 unverified |
+| 전북 | 군산CC(전주·익산·남원) | 전주는 GolfCore·GolfPass·AiGOLF LAB 일치로 확정. 익산·남원은 AiGOLF LAB 한 곳만이라 unverified. 부안은 GolfPass와 AiGOLF LAB 값이 달라 뺐고, 순창은 전주와 파가 같아(중복) 뺐다. 토너먼트 라운드 배치(OUT·IN)는 코스가 아니라 뺐다 |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
