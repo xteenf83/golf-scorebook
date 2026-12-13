@@ -133,6 +133,13 @@
 | 경북 | 경주CC(SUN) | AiGOLF LAB·GolfPass 일치로 확정. SEA·MOON은 AiGOLF LAB과 GolfPass(AI와 다른 값, 두 코스가 같은 값)가 어긋나 넣지 않았다 |
 | 경북 | 대구CC(동·중·서) | 동은 GolfCore·AiGOLF LAB 일치로 확정. 중·서는 AiGOLF LAB 한 곳만 확인해 unverified |
 | 전북 | 군산CC(전주·익산·남원) | 전주는 GolfCore·GolfPass·AiGOLF LAB 일치로 확정. 익산·남원은 AiGOLF LAB 한 곳만이라 unverified. 부안은 GolfPass와 AiGOLF LAB 값이 달라 뺐고, 순창은 전주와 파가 같아(중복) 뺐다. 토너먼트 라운드 배치(OUT·IN)는 코스가 아니라 뺐다 |
+| 부산 | 베이사이드GC(파크·레이크·캐니언) | AiGOLF LAB 한 곳만 확인해 모두 unverified(27홀) |
+| 부산 | 해라CC(OUT) | GolfCore·GolfPass·AiGOLF LAB 세 곳이 같아 확정(9홀) |
+| 부산 | 하이스트CC(OUT) | GolfCore·AiGOLF LAB 일치로 확정(9홀) |
+| 경남 | 김해상록GC(여의) | AiGOLF LAB 한 곳만 확인해 unverified(9홀) |
+| 울산 | 골드그린GC(OUT) | GolfCore 한 곳만 확인해 unverified(9홀) |
+| 대구 | 냉천CC(OUT) | GolfCore 한 곳만 확인해 unverified(9홀) |
+| 광주 | 빛고을CC(OUT) | GolfCore 한 곳만 확인해 unverified(9홀) |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
