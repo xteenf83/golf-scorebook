@@ -157,6 +157,10 @@
 | 제주 | 더시에나 제주CC(서·동) | AiGOLF LAB 한 곳만 확인해 unverified. 앞선 표의 '시에나 제주'가 이 골프장(리브랜딩)이다 |
 | 경북 | 강동 디아너스CC(레이크·밸리) | GolfCore(블루원 디아너스로 잡혀 있던 값)·AiGOLF LAB 일치로 확정. 힐스는 두 값이 어긋나 뺐다 |
 | 경남 | 골프존카운티 이든(이든·밸리) | AiGOLF LAB 한 곳만 확인해 unverified. 소재지는 양산(김해 아님) |
+| 경기 | 코브스윙GC(OUT·IN) | GolfCore·GolfPass 일치로 확정 |
+| 경기 | 필로스CC(East·West·South) | East·West는 GolfCore·GolfPass 일치로 확정. South는 GolfPass가 East와 같은 파를 줘 중복이어서 GolfCore의 조합 레이아웃 값으로만 넣어 unverified |
+| 경기 | 곤지암GC(OUT·IN) | GolfCore·GolfPass 일치로 확정 |
+| 경기 | 강남300CC(OUT·IN) | GolfCore·GolfPass 일치로 확정(앞선 '자료 없음'과 달리 이번에 확인) |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
