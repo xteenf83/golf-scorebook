@@ -3,6 +3,7 @@
 // - 벌타·스코어·퍼팅 연동 (지금 동작 그대로인지)
 // - 18홀/9홀 마지막 홀 완료 → 라운드 기록 화면, 저장 형식 그대로
 import { chromium, openApp, wait } from "./harness.mjs";
+import { makeSeed } from "./seed.mjs";
 
 let fail = 0;
 const ok = (c, msg) => { console.log((c ? "  ✓ " : "  ✗ ") + msg); if (!c) fail++ };
@@ -93,6 +94,24 @@ const browser = await chromium.launch();
   ok(await p.evaluate(() => document.querySelector("#memoBtn").classList.contains("has") && document.querySelector('#strip [data-h="3"]').classList.contains("memo")), "메모 남기면 버튼·홀 번호에 표시");
   await p.click("#topBack"); await wait(400);
   ok(!(await p.isHidden("#scrHome")), "← 버튼 → 홈");
+  ok(!p.errs.length, "오류 없음 " + p.errs.join(" | "));
+  await p.context().close();
+}
+{
+  console.log("새 계정: 기본 코스는 고를 때만 내 코스로 복사");
+  const sd = makeSeed("empty"); sd.courses = [];
+  const p = await openApp(browser, { seed: sd });
+  const myCourses = () => p.evaluate(() => [...window.__MOCK.data].filter(([k]) => /\/courses\//.test(k)).map(([, v]) => v));
+  ok((await myCourses()).length === 0, "처음엔 내 코스 없음");
+  await p.evaluate(() => closeOv()); await wait(200);   // 새 계정 첫 안내 창 닫기
+  await p.click("#fabTab"); await wait(300);
+  ok(await p.evaluate(() => [...document.querySelectorAll("#clubList option")].some(o => o.value === "서원힐스CC")), "골프장 목록에 기본 골프장이 보임");
+  await p.fill("#sClub", "서원힐스CC"); await wait(200);
+  ok(await p.evaluate(() => $("sFront").value.startsWith("seed:") && $("sBack").value.startsWith("seed:") && $("sFront").value !== $("sBack").value), "기본 코스 두 개가 전반·후반으로 골라짐");
+  await p.click("#startBtn"); await wait(700);
+  const cs = await myCourses(), id = await playingId(p), r = id && await saved(p, id);
+  ok(cs.length === 2 && cs.every(c => c.club === "서원힐스CC" && c.pars.length === 9), "고른 두 코스만 내 코스로 복사");
+  ok(r && cs.some(c => c.name === r.front.course) && !String(r.front.courseId).startsWith("seed:"), "라운드는 복사된 내 코스를 가리킴");
   ok(!p.errs.length, "오류 없음 " + p.errs.join(" | "));
   await p.context().close();
 }

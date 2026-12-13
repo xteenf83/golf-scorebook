@@ -186,7 +186,7 @@ $("topBack").onclick=()=>{
    필드 레슨도 같은 화면을 쓴다(infoFrom="lesson"): 티·파 안내는 숨기고, 저장은 레슨 쪽에 */
 let infoFrom="play";
 function infoFill(){
-  const club=$("iClub").value.trim(); const cs=courses.filter(c=>c.club===club).sort((a,b)=>a.name.localeCompare(b.name));
+  const club=$("iClub").value.trim(); const cs=clubCourses(club);
   $("iBackWrap").hidden=!cur.back; $("iFrontLbl").textContent=cur.back?"전반 코스":"코스";
   [["iFront","front"],["iBack","back"]].forEach(([sid,half])=>{
     const curC=cur[half]; if(!curC) return; const inList=cs.some(c=>c.id===curC.courseId);
@@ -198,7 +198,7 @@ function infoFill(){
   infoTee();
 }
 function infoTee(){   // 고른 코스의 티 목록. 직접 고른 티가 있으면 유지
-  const sel=[["iFront","front"],["iBack","back"]].filter(([,h])=>cur[h]).map(([k,h])=>$(k).value==="__keep"?courseOf(cur,cur[h]):courses.find(c=>c.id===$(k).value));
+  const sel=[["iFront","front"],["iBack","back"]].filter(([,h])=>cur[h]).map(([k,h])=>$(k).value==="__keep"?courseOf(cur,cur[h]):pickCourse($(k).value));
   fillTeeSelect($("iTee"), sel, $("iTee").dataset.touched?$("iTee").value:cur.tee, true);
 }
 $("iFront").addEventListener("change",infoTee); $("iBack").addEventListener("change",infoTee);

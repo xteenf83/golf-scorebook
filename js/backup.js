@@ -31,7 +31,7 @@ $("reseedBtn").onclick=async()=>{
   if(!curUid||!ccol){msg("로그인한 뒤에 할 수 있습니다.");return}
   $("reseedBtn").disabled=true; msg("맞추는 중…");
   try{ const r=await seedCourses(curUid,true);
-    msg(`완료: 새로 등록 ${r.added}개 · 파·거리 수정 ${r.fixed}개 · 변경 없음 ${r.same}개`); }
+    msg(`완료: 파·거리 수정 ${r.fixed}개 · 변경 없음 ${r.same}개`); }
   catch(e){ msg(e&&e.code==="unavailable"?"인터넷에 연결된 상태에서 다시 눌러 주세요.":"맞추지 못했습니다 ("+(e.code||e.message||"오류")+")."); }
   $("reseedBtn").disabled=false;
 };

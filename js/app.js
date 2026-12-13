@@ -44,8 +44,8 @@ function syncFrom(snap){
 window.addEventListener("online",()=>setSync("","다시 연결됨 · 동기화 중…"));
 window.addEventListener("offline",()=>setSync("","오프라인 · 폰에 저장됨 (연결되면 업로드)"));
 
-// 기본 코스 맞추기. force=false면 저장된 버전이 최신일 때 아무것도 하지 않음.
-// 서버 목록을 확인할 수 없으면(오프라인) 중복 생성을 막기 위해 건너뛰고 다음에 다시 시도한다.
+// 기본 코스 맞추기: 내 코스 중 기본 코스와 골프장+코스명이 같은 것의 파·거리를 기본값으로 맞춘다.
+// 없는 코스는 만들지 않는다 (기본 코스는 라운드 등에서 고를 때 복사 — ownCourse). force=false면 저장된 버전이 최신일 때 아무것도 하지 않음.
 const distKey=d=>JSON.stringify(teesOf(d).map(t=>[t,d[t]]));   // Firestore가 키 순서를 바꿔도 같게 비교
 async function seedCourses(uid,force=false){
   const uref=doc(fs,"users",uid);
@@ -54,11 +54,9 @@ async function seedCourses(uid,force=false){
     try{ const us=await getDoc(uref); if(us.exists()&&(us.data().coursesSeedVersion||0)>=COURSES_SEED_VERSION) return null; newAcct=!us.exists(); }catch(e){ return null; }
   }
   const existing=(await getDocsFromServer(ccol.ref)).docs.map(d=>({ref:d.ref,...d.data()}));
-  const batch=writeBatch(fs); let added=0, fixed=0, same=0;
+  const batch=writeBatch(fs); let fixed=0, same=0;
   DEFAULT_COURSES.forEach(c=>{
-    const ex=existing.filter(x=>x.club===c.club&&x.name===c.name);
-    if(!ex.length){ batch.set(doc(ccol.ref),{club:c.club,name:c.name,pars:[...c.pars],...(c.dist?{dist:clone(c.dist)}:{}),createdAt:Date.now()}); added++; return; }
-    ex.forEach(x=>{
+    existing.filter(x=>x.club===c.club&&x.name===c.name).forEach(x=>{
       const up={};
       if(!(Array.isArray(x.pars)&&x.pars.join()===c.pars.join())) up.pars=[...c.pars];
       if(c.dist&&distKey(x.dist)!==distKey(c.dist)) up.dist=clone(c.dist);
@@ -70,7 +68,7 @@ async function seedCourses(uid,force=false){
   // 계정 문서가 지워진 기존 계정(코스가 이미 있음)은 새 계정으로 보지 않는다 → 좌타 설정이 바뀌지 않게
   if(newAcct&&!existing.length&&!settings.hand) batch.set(doc(fs,"users",uid,"settings","app"),{hand:"R"},{merge:true});
   await batch.commit();
-  return {added,fixed,same};
+  return {fixed,same};
 }
 
 function start(user){

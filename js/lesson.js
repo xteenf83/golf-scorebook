@@ -17,7 +17,7 @@ async function saveLesson(){
   $("kindLink").disabled=true;
   try{
     // 코스: 등록된 코스면 그대로, '새 코스'는 이름을 적었을 때만 만든다 (라운드와 같은 {courseId,course} 모양)
-    const co=async(sel,fb)=>{ if(sel!=="__new"){const c=courses.find(y=>y.id===sel);return c?{courseId:c.id,course:c.name}:null}
+    const co=async(sel,fb)=>{ if(sel!=="__new"){const c=await ownCourse(sel);return c?{courseId:c.id,course:c.name}:null}
       if(!nn||!ccol) return null; const r=await resolveCourse(sel,club,fb,fb); return {courseId:r.courseId,course:r.course} };
     const front=await co($("sFront").value,nn), back=nine?null:await co($("sBack").value,$("sFront").value==="__new"?nn+" (후반)":nn);
     const body={date,club,holes:nine?9:18,front,back,memo:"",createdAt:Date.now(),updatedAt:Date.now()};

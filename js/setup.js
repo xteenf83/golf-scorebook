@@ -2,9 +2,26 @@
 // 새 라운드 준비 화면
 /* ---------- SETUP ---------- */
 function clubs(){return [...new Set(courses.map(c=>c.club))].sort()}
-function fillClubList(){$("clubList").innerHTML=clubs().map(c=>`<option value="${esc(c)}">`).join("")}
+/* ---------- 기본 코스 목록 (고를 때만 내 코스로) ---------- */
+// 기본 코스(DEFAULT_COURSES)는 앱 파일에만 있고, 라운드·레슨·일정에 처음 고를 때 내 코스(계정)로 복사한다.
+// 아직 복사 안 된 기본 코스는 id가 "seed:번호"인 임시 코스로 목록에 함께 보인다.
+const SEED_ID="seed:";
+const seedOf=id=>{ const d=typeof id==="string"&&id.startsWith(SEED_ID)&&DEFAULT_COURSES[+id.slice(SEED_ID.length)]; return d?{...d,id}:null };
+const pickCourse=id=>courses.find(c=>c.id===id)||seedOf(id);   // 내 코스 또는 아직 복사 안 된 기본 코스
+function clubCourses(club){   // 이 골프장의 내 코스 + 내 코스에 없는 기본 코스, 이름순
+  const mine=courses.filter(c=>c.club===club);
+  const extra=DEFAULT_COURSES.map((d,i)=>({...d,id:SEED_ID+i})).filter(d=>d.club===club&&!mine.some(c=>c.name===d.name));
+  return [...mine,...extra].sort((a,b)=>a.name.localeCompare(b.name));
+}
+async function ownCourse(id){   // 고른 코스를 내 코스로 (기본 코스면 이때 복사). 없으면 null
+  const c=pickCourse(id); if(!c||!c.id.startsWith(SEED_ID)) return c||null;
+  const ex=courses.find(x=>x.club===c.club&&x.name===c.name); if(ex) return ex;
+  const body={club:c.club,name:c.name,pars:[...c.pars],...(c.dist?{dist:clone(c.dist)}:{}),...(c.unverified?{unverified:true}:{}),createdAt:Date.now()};
+  const ref=await ccol.add(body); const nc={id:ref.id,...body,pars:[...c.pars]}; courses.push(nc); return nc;
+}
+function fillClubList(){$("clubList").innerHTML=[...new Set([...clubs(),...DEFAULT_COURSES.map(d=>d.club)])].sort().map(c=>`<option value="${esc(c)}">`).join("")}
 function fillCourseSelects(){
-  const club=$("sClub").value.trim(); const cs=courses.filter(c=>c.club===club).sort((a,b)=>a.name.localeCompare(b.name));
+  const club=$("sClub").value.trim(); const cs=clubCourses(club);
   const opts=cs.map(c=>`<option value="${c.id}">${esc(c.name)} (파${c.pars.reduce((a,b)=>a+b,0)})</option>`).join("")+`<option value="__new">＋ 새 코스</option>`;
   const pf=$("sFront").value, pb=$("sBack").value;
   $("sFront").innerHTML=opts; $("sBack").innerHTML=opts;
@@ -15,13 +32,13 @@ function fillCourseSelects(){
 function updSetupInfo(){
   fillScoreGrid();
   const club=$("sClub").value.trim(); const isNew=$("sFront").value==="__new"||(setupHoles===18&&$("sBack").value==="__new");
-  fillTeeSelect($("sTee"), (setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)), $("sTee").dataset.touched?$("sTee").value:"");   // 직접 고르기 전에는 내 기본 티
+  fillTeeSelect($("sTee"), (setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(pickCourse), $("sTee").dataset.touched?$("sTee").value:"");   // 직접 고르기 전에는 내 기본 티
   $("newCourseWrap").hidden=!isNew || !club;
   $("setupInfo").textContent = !club ? "골프장을 입력하세요. 등록된 골프장은 목록에서 고를 수 있습니다."
     : isNew ? "새 코스는 기본 배치(파 4·4·3·5·4·4·3·4·5)로 만들어집니다. 실제 파와 다르면 코스 탭에서 이 코스를 열고 수정을 눌러 맞춰 주세요."
     : "";
   updGhostNote();
-  const unv=(setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(id=>courses.find(c=>c.id===id)).filter(c=>c&&c.unverified);
+  const unv=(setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(pickCourse).filter(c=>c&&c.unverified);
   if($("sDate").value>today()){ if(club) $("setupInfo").textContent="" }   // 일정은 설명 없이
   else if(club&&!isNew&&unv.length) $("setupInfo").textContent=`⚠ ${[...new Set(unv.map(c=>c.name))].join(", ")} 코스는 홀별 파가 아직 확인되지 않았어요. 티잉그라운드 안내판과 다르면 코스 탭에서 수정해 주세요. 한 번 완주하면 확인된 코스로 바뀝니다.`;
 }
@@ -45,7 +62,7 @@ $("modeSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;setupMo
 let gridPars=[], gridVals=[], gridAt=0;
 function fillScoreGrid(){
   if(setupMode!=="score") return;
-  const parsOf=id=>{const c=courses.find(x=>x.id===id);return c?[...c.pars]:[...DEFAULT_PARS]};
+  const parsOf=id=>{const c=pickCourse(id);return c?[...c.pars]:[...DEFAULT_PARS]};
   const want=setupHoles===9?parsOf($("sFront").value):[...parsOf($("sFront").value),...parsOf($("sBack").value)];
   const key=[$("sFront").value,$("sBack").value,setupHoles].join("|");
   if($("scoreGrid").dataset.key!==key){ gridVals=want.map((_,i)=>gridVals[i]??null); gridAt=Math.min(gridAt,want.length-1); }
@@ -84,7 +101,7 @@ document.querySelectorAll(".clr").forEach(w=>{
 const syncClears=()=>document.querySelectorAll(".clr").forEach(w=>w.syncClear&&w.syncClear());
 $("sFront").onchange=updSetupInfo; $("sBack").onchange=updSetupInfo;
 async function resolveCourse(sel, club, newName, fallback){
-  if(sel!=="__new"){const c=courses.find(x=>x.id===sel);return {courseId:c.id,course:c.name,pars:[...c.pars]}}
+  if(sel!=="__new"){const c=await ownCourse(sel);return {courseId:c.id,course:c.name,pars:[...c.pars]}}
   const name=newName||fallback;
   const ex=courses.find(c=>c.club===club&&c.name===name);
   if(ex) return {courseId:ex.id,course:ex.name,pars:[...ex.pars]};

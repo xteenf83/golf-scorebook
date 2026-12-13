@@ -92,13 +92,13 @@ async function saveSched(kind=schedKind){
   if(!time||!club){$("setupMsg").textContent="티 시각과 골프장을 입력해 주세요.";return}
   if(!scol){$("setupMsg").textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
   const mb=kind==="lesson"?{}:missionBody(); if(mb.error){$("setupMsg").textContent=mb.error;return}
-  const nine=setupHoles===9, co=id=>{const c=courses.find(y=>y.id===id);return c?{courseId:c.id,course:c.name}:null};
+  const nine=setupHoles===9, co=async id=>{const c=await ownCourse(id);return c?{courseId:c.id,course:c.name}:null};
   const old=schedEdit&&scheds.find(y=>y.id===schedEdit);
-  const body={date,time,club,holes:nine?9:18,front:co($("sFront").value),back:nine?null:co($("sBack").value),
-    // 메모 칸은 없앴지만 예전 일정에 적어 둔 메모는 그대로 둔다
-    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE,ghost:$("sGhost").value,mission:mb.mission||null,...(setupMode!=="hole"?{mode:setupMode}:{})}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
   $("startBtn").disabled=$("kindLink").disabled=true;
   try{
+    const body={date,time,club,holes:nine?9:18,front:await co($("sFront").value),back:nine?null:await co($("sBack").value),
+    // 메모 칸은 없앴지만 예전 일정에 적어 둔 메모는 그대로 둔다
+    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE,ghost:$("sGhost").value,mission:mb.mission||null,...(setupMode!=="hole"?{mode:setupMode}:{})}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
     if(old){ await scol.doc(old.id).set(body); scheds=scheds.map(y=>y.id===old.id?{id:old.id,...body}:y) }
     else { const ref=await scol.add(body); scheds=[...scheds.filter(y=>y.id!==ref.id),{id:ref.id,...body}] }
     schedEdit=null; schedStart=null; show("Home"); renderHome();

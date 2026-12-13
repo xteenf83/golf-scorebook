@@ -17,7 +17,7 @@
 - 좌타 기준(구질·방향). 9홀 라운드는 통계에서 제외.
 - 애니메이션은 transform/opacity만, `prefers-reduced-motion`이면 생략. 라이트/다크 모두, 폭 360–430px(갤럭시 360px 포함), 터치 44px 이상.
 - 화면을 바꾸는 요청은 **시안(스크린샷)을 먼저** 보여 주고 확인받은 뒤 반영.
-- 기본 코스에 골프장을 추가하면 `CLUB_LOC` 좌표도 함께 넣고 `COURSES_SEED_VERSION`을 1 올림.
+- 기본 코스(골프장) 추가는 `docs/course-add.md` 절차와 `docs/course-todo.md` 진행표를 따른다(한 번에 한 묶음씩, `CLUB_LOC` 좌표 함께, `node tools/course-check.mjs`). `COURSES_SEED_VERSION`은 이미 있는 코스의 파·거리를 고칠 때만 1 올림. ChatGPT 등 다른 AI용 안내는 `AGENTS.md`.
 
 ## 코드가 늘어지지 않게
 - **바꾸면 옛것은 지운다**: 기능·디자인을 바꾸면 옛 코드(함수·CSS·HTML·localStorage 키)를 같은 커밋에서 지운다. 시안에서 탈락한 안도 남기지 않는다.
@@ -29,6 +29,7 @@
 ```sh
 node tools/flow-test.mjs        # 홀 입력 흐름 회귀 테스트
 node tools/calc-check.mjs       # 분석 숫자 손계산 대조
+node tools/course-check.mjs     # 기본 코스 자료 형식·좌표 점검
 node tools/shot.mjs shots --only=home,stats   # 화면 스크린샷 (라이트/다크)
 node tools/dead-code.mjs        # 안 쓰는 함수·CSS·id 찾기
 node tools/shot-diff.mjs [기준=origin/main]   # 기준 커밋과 모든 화면 픽셀 비교 (정리 뒤 화면이 그대로인지)

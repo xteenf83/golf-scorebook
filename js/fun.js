@@ -79,7 +79,7 @@ function updGhostNote(){
   $("ghostWrap").hidden=!show; $("ghostNote").hidden=!show; if(!show) return;
   const mode=$("sGhost").value; if(mode==="none"){$("ghostNote").textContent="고스트 없이 칩니다.";return}
   const ids=setupHoles===9?[$("sFront").value]:[$("sFront").value,$("sBack").value];
-  const txt=ids.map((id,i)=>{ const c=courses.find(x=>x.id===id), lab=setupHoles===9?"":(i?"후반 ":"전반 ");
+  const txt=ids.map((id,i)=>{ const c=pickCourse(id), lab=setupHoles===9?"":(i?"후반 ":"전반 ");
     if(!c) return `${lab}새 코스 — 고스트 없음`;
     const g=pickGhost(id,mode,null);
     return g?`${lab}${c.name}: ${g.label} ${g.tot}타`:`${lab}${c.name}: 이 코스 첫 라운드 — 고스트 없음`; });
