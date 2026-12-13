@@ -126,6 +126,9 @@
 | 충북 | 센테리움CC(잉글랜드·스코틀랜드·웨일즈) | 잉글랜드는 GolfCore·GolfPass 일치, 스코틀랜드는 9manual·kaypen 일치, 웨일즈는 kaypen·GolfPass 일치 |
 | 충북 | 레인보우힐스CC(동·남·서) | 동·남은 AiGOLF LAB·9manual 일치로 확정. 서는 AiGOLF LAB 한 곳만 확인해 unverified |
 | 경남 | 리더스CC(힐·레이크·파인) | 힐·레이크는 AiGOLF LAB·GolfPass 일치, 파인은 GolfCore·AiGOLF LAB 일치 |
+| 전남 | 화순CC(가을·봄·여름) | 가을은 GolfCore·GolfPass 일치로 확정. 봄·여름은 GolfPass 한 곳만 확인해 unverified |
+| 제주 | 사이프러스GC(북·서·동) | 북은 GolfCore·AiGOLF LAB 일치로 확정. 서·동은 AiGOLF LAB 한 곳만. AiGOLF LAB의 남은 북과 파가 같아 중복으로 보고 넣지 않았다 |
+| 제주 | 롯데스카이힐CC 제주(포레스트·스카이·오션·힐) | 포레스트는 GolfCore·GolfPass 일치로 확정. 스카이·오션·힐은 AiGOLF LAB 한 곳만 확인해 unverified |
 
 ## 다음 지역 (한 지역이 끝나면)
 사용자가 정한 순서(2026-12-14): **강원 → 인천 → 충북 → 충남 → 경북 → 경남 → 전북 → 전남 → 제주**.
