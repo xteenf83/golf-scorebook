@@ -379,11 +379,12 @@
   },
   "진주CC|IN": {
    "par": {
-    "status": "verified",
+    "status": "single",
     "sources": [
      "s-codex-card"
     ],
-    "checked": "2026-12-16"
+    "checked": "2026-12-16",
+    "note": "공식 카드와 파가 일치하지만 출처 URL을 확보하지 못해 'single'"
    },
    "dist": {
     "status": "single",
@@ -396,11 +397,12 @@
   },
   "포세븐 금강CC|East": {
    "par": {
-    "status": "verified",
+    "status": "single",
     "sources": [
      "s-codex-card"
     ],
-    "checked": "2026-12-16"
+    "checked": "2026-12-16",
+    "note": "공식 카드와 파가 일치하지만 출처 URL을 확보하지 못해 'single'"
    },
    "dist": {
     "status": "single",
@@ -465,11 +467,12 @@
   },
   "해운대CC|OUT": {
    "par": {
-    "status": "verified",
+    "status": "single",
     "sources": [
      "s-codex-card"
     ],
-    "checked": "2026-12-16"
+    "checked": "2026-12-16",
+    "note": "공식 카드와 파가 일치하지만 출처 URL을 확보하지 못해 'single'"
    },
    "dist": {
     "status": "single",
