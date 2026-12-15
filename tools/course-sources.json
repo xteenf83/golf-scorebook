@@ -386,12 +386,12 @@
     "checked": "2026-12-16"
    },
    "dist": {
-    "status": "verified",
+    "status": "single",
     "sources": [
      "s-codex-card"
     ],
     "checked": "2026-12-16",
-    "note": "공식 카드: Gold 9번 485→484, Blue 6번 212→295·8번 336→335, White 5번 346→345, Red 1번 303. Yellow 5번은 공식 대응 미확정이라 비움"
+    "note": "공식 카드: Gold 9번 485→484, Blue 6번 212→295·8번 336→335, White 5번 346→345, Red 1번 303. Yellow 5번은 공식 대응 미확정이라 비움 / 공식 카드 값이지만 출처 URL을 확보하지 못해 'single'로 둠"
    }
   },
   "포세븐 금강CC|East": {
@@ -403,12 +403,12 @@
     "checked": "2026-12-16"
    },
    "dist": {
-    "status": "verified",
+    "status": "single",
     "sources": [
      "s-codex-card"
     ],
     "checked": "2026-12-16",
-    "note": "공식 카드 5개 티로 교체(1번 +15m·4번 -9m·6번 +29m가 모든 티에 공통 — 코스 개정 가능성). 공식 대응이 없는 Tournament 행은 제거"
+    "note": "공식 카드 5개 티로 교체(1번 +15m·4번 -9m·6번 +29m가 모든 티에 공통 — 코스 개정 가능성). 공식 대응이 없는 Tournament 행은 제거 / 공식 카드 값이지만 출처 URL을 확보하지 못해 'single'로 둠"
    }
   },
   "내장산골프앤리조트|OUT": {
@@ -472,12 +472,12 @@
     "checked": "2026-12-16"
    },
    "dist": {
-    "status": "verified",
+    "status": "single",
     "sources": [
      "s-codex-card"
     ],
     "checked": "2026-12-16",
-    "note": "공식 로얄: Champion 행 전체 교체(6번 487→533). 시드의 Pro 행이 공식 Champion과 9홀 완전 일치해 중복 이름이라 제거, 공식 Lady 추가"
+    "note": "공식 로얄: Champion 행 전체 교체(6번 487→533). 시드의 Pro 행이 공식 Champion과 9홀 완전 일치해 중복 이름이라 제거, 공식 Lady 추가 / 공식 카드 값이지만 출처 URL을 확보하지 못해 'single'로 둠"
    }
   },
   "유성CC|IN": {

@@ -18,6 +18,7 @@ const FLIP = 20;        // 긴 티가 짧은 티보다 이만큼(m) 짧으면 �
 // 거리 줄을 비교할 때: 빈 홀(null)이 2개까지인 줄은 null까지 그대로 비교한다.
 // (빈 홀 하나 때문에 복사된 줄이 검사를 빠져나가지 않게)
 const rowKey = a => a.every(v => v == null) ? null : (a.filter(v => v != null).length >= 7 ? JSON.stringify(a) : null);
+const MIN_M = 30;   // 이보다 짧은 거리 값은 파싱이 잘못된 것(티 이름이 거리 자리에 들어간 경우 등)
 
 export function check(courses, loc) {
   const errs = [], warns = [], notes = [];
@@ -35,8 +36,13 @@ export function check(courses, loc) {
     if (c.dist !== undefined) {
       if (!c.dist || typeof c.dist !== "object" || !Object.keys(c.dist).length) errs.push(`${at}: dist가 비어 있음 (모르면 dist를 빼기)`);
       else for (const [t, a] of Object.entries(c.dist)) {
+        if (t === "pars") { errs.push(`${at}: dist 안에 티가 아닌 "pars"가 들어감`); continue }
         if (!Array.isArray(a) || a.length !== 9 || !a.every(v => v === null || (Number.isInteger(v) && v > 0))) { errs.push(`${at}: ${t} 티 거리는 정수(m) 또는 null 9개`); continue }
-        a.forEach((v, h) => { if (v === null) return; const [lo, hi] = RANGE[c.pars[h]]; if (v < lo || v > hi) warns.push(`${at}: ${t} 티 ${h + 1}번 홀(파${c.pars[h]}) ${v}m`) });
+        a.forEach((v, h) => {
+          if (v === null) return;
+          if (v < MIN_M) errs.push(`${at}: ${t} 티 ${h + 1}번 홀 ${v}m — 거리로 보기엔 너무 짧음`);
+          const [lo, hi] = RANGE[c.pars[h]]; if (v < lo || v > hi) warns.push(`${at}: ${t} 티 ${h + 1}번 홀(파${c.pars[h]}) ${v}m`);
+        });
       }
     }
   });
@@ -55,17 +61,20 @@ export function check(courses, loc) {
       if (tees[x][1].every(v => v == null) || JSON.stringify(tees[x][1]) !== JSON.stringify(tees[y][1])) continue;
       sameCount++; warns.push(`${at}: ${tees[x][0]}·${tees[y][0]} 티 거리가 완전히 같음 (같은 티박스면 정상)`);
     }
-    // 2) 긴 티가 짧은 티보다 20m 넘게 짧은 홀 (앱과 같은 순서: 평균 거리)
-    const sorted = [...tees].sort((a, b) => teeLen(b[1]) - teeLen(a[1]));
-    for (let x = 0; x < sorted.length; x++) for (let y = x + 1; y < sorted.length; y++) {
-      for (let h = 0; h < 9; h++) {
-        const lo = sorted[x][1][h], hi = sorted[y][1][h];
-        if (lo && hi && hi - lo > FLIP) { flipCount++; warns.push(`${at}: ${h + 1}번 홀 ${sorted[x][0]} ${lo}m < ${sorted[y][0]} ${hi}m (티 순서 확인)`); }
+    // 2) 긴 티가 짧은 티보다 20m 넘게 짧은 홀 — 두 티가 함께 값을 가진 홀만으로 어느 쪽이 긴지 정한다
+    //    (홀 하나를 비우면 평균이 흔들려 순서가 뒤바뀌는 오탐을 막기 위해)
+    for (let x = 0; x < tees.length; x++) for (let y = x + 1; y < tees.length; y++) {
+      const common = [...Array(9).keys()].filter(h => tees[x][1][h] && tees[y][1][h]);
+      if (!common.length) continue;
+      const sum = t => common.reduce((s, h) => s + t[h], 0);
+      const [long, short] = sum(tees[x][1]) >= sum(tees[y][1]) ? [tees[x], tees[y]] : [tees[y], tees[x]];
+      for (const h of common) {
+        if (short[1][h] - long[1][h] > FLIP) { flipCount++; warns.push(`${at}: ${h + 1}번 홀 ${long[0]} ${long[1][h]}m < ${short[0]} ${short[1][h]}m (티 순서 확인)`); }
       }
     }
     // 3) 가장 긴 티 9홀 합계가 너무 짧음 — 티가 2개 이상일 때만(짧은 티 하나만 실린 코스는 오탐)
-    if (sorted.length >= 2) {
-      const [t, a] = sorted[0], tot = a.reduce((s, v) => s + (v || 0), 0);
+    if (tees.length >= 2) {
+      const [t, a] = [...tees].sort((p, q) => teeLen(q[1]) - teeLen(p[1]))[0], tot = a.reduce((s, v) => s + (v || 0), 0);
       if (tot < SHORT_9) { shortCount++; warns.push(`${at}: 가장 긴 티(${t}) 9홀 합계 ${tot}m — 전장 확인`); }
     }
     // 4) 다른 코스와 티 거리 줄이 겹침 (복사·생성 자료 의심)
@@ -128,6 +137,9 @@ function selfTest() {
     ["짧은 티 하나만 있으면 짧은 전장 확인은 안 함", [c("A", "OUT", P36, { Red: [200, 210, 100, 220, 230, 240, 250, 90, 260] })], 0, /전장 확인/],
     ["긴 티가 2,300m 미만이면 확인", [c("A", "OUT", P36, { Black: [240, 240, 100, 240, 240, 240, 240, 100, 240], Red: [200, 200, 90, 200, 200, 200, 200, 90, 200] })], 1, /전장 확인/],
     ["파 합계가 38을 넘으면 확인", [c("A", "OUT", [5, 5, 5, 3, 4, 4, 3, 5, 5])], 1, /파 합계/],
+    ["dist 안에 pars라는 티가 들어가면 오류", [c("A", "OUT", P36, { pars: P36 })], 1, /"pars"가 들어감/],
+    ["거리로 보기엔 너무 짧은 값(30m 미만)은 오류", [c("A", "OUT", P36, { Blue: [300, 310, 320, 4, 340, 350, 360, 370, 380] })], 1, /너무 짧음/],
+    ["빈 홀이 있는 티가 평균 때문에 순서가 뒤바뀌어도 오탐 없음", [c("A", "OUT", P36, { Gold: [400, null, 380, 160, 390, 400, 170, 395, 500], Red: [330, 320, 310, 140, 320, 330, 150, 325, 410] })], 0, /티 순서 확인/],
   ];
   let bad = 0;
   cases.forEach(([name, courses, n, re]) => {
