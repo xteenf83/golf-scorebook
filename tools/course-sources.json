@@ -1,0 +1,608 @@
+{
+ "schema": 1,
+ "updated": "2026-12-16",
+ "note": "항목이 없으면 미확인이다. 파·거리 검증 상태를 따로 적는다. verified=공식·복수 출처로 확인, single=한 출처, disputed=출처끼리 다름, suspect=틀린 값이 섞인 것이 확인됨, none=거리 없음",
+ "sources": {
+  "s-gc1": {
+   "type": "official-web",
+   "supplier": "골프존카운티 감포",
+   "url": "https://www.golfzoncounty.com/golfclub/courseDtl?golfclubSeq=1&courseSeq=1",
+   "seen": "2026-12-16",
+   "note": "공식 홈페이지 코스 소개 — 홀별 파, 블루·화이트·레드 3개 티 거리(m)"
+  },
+  "s-gc2": {
+   "type": "official-web",
+   "supplier": "골프존카운티 안성W",
+   "url": "https://www.golfzoncounty.com/golfclub/courseDtl?golfclubSeq=2&courseSeq=1",
+   "seen": "2026-12-16",
+   "note": "공식 홈페이지 코스 소개 — 홀별 파, 블루·화이트·레드 3개 티 거리(m)"
+  },
+  "s-gc3": {
+   "type": "official-web",
+   "supplier": "골프존카운티 선운",
+   "url": "https://www.golfzoncounty.com/golfclub/courseDtl?golfclubSeq=5&courseSeq=1",
+   "seen": "2026-12-16",
+   "note": "공식 홈페이지 코스 소개 — 홀별 파, 블루·화이트·레드 3개 티 거리(m)"
+  },
+  "s-gc4": {
+   "type": "official-web",
+   "supplier": "골프존카운티 선산",
+   "url": "https://www.golfzoncounty.com/golfclub/courseDtl?golfclubSeq=28&courseSeq=1",
+   "seen": "2026-12-16",
+   "note": "공식 홈페이지 코스 소개 — 홀별 파, 블루·화이트·레드 3개 티 거리(m)"
+  },
+  "s-gc5": {
+   "type": "official-web",
+   "supplier": "골프존카운티 사천",
+   "url": "https://www.golfzoncounty.com/golfclub/courseDtl?golfclubSeq=56&courseSeq=1",
+   "seen": "2026-12-16",
+   "note": "공식 홈페이지 코스 소개 — 홀별 파, 블루·화이트·레드 3개 티 거리(m)"
+  },
+  "s-gc6": {
+   "type": "official-web",
+   "supplier": "골프존카운티 청통",
+   "url": "https://www.golfzoncounty.com/golfclub/courseDtl?golfclubSeq=58&courseSeq=1",
+   "seen": "2026-12-16",
+   "note": "공식 홈페이지 코스 소개 — 홀별 파, 블루·화이트·레드 3개 티 거리(m)"
+  },
+  "s-codex-card": {
+   "type": "official-card-report",
+   "supplier": "ChatGPT(Codex) 읽기 전용 확인",
+   "url": "",
+   "seen": "2026-12-16",
+   "note": "진주CC 촉석 6번 Blue 295m, 해운대CC 로얄 6번 Champion 533m — 출처 URL 미확인, Claude 4-eyes 대기"
+  },
+  "s-blog-korea-public": {
+   "type": "secondary-2",
+   "supplier": "네이버 블로그 2건(공식 홈페이지 코스 안내 인용)",
+   "url": "",
+   "seen": "2026-12-16",
+   "note": "코리아퍼블릭GC 1~9홀 미터 값 전재, 합계 2,270m"
+  }
+ },
+ "courses": {
+  "골프존카운티 감포|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc1"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc1"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 감포|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc1"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc1"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 안성W|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc2"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc2"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 안성W|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc2"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc2"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 선운|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc3"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc3"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 선운|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc3"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc3"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 선산|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc4"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc4"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 선산|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc4"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc4"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 사천|비룡": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc5"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc5"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 사천|다솔": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc5"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc5"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 사천|비토": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc5"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc5"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 청통|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc6"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc6"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "골프존카운티 청통|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-gc6"
+    ],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-gc6"
+    ],
+    "checked": "2026-12-16"
+   }
+  },
+  "발리오스CC|남": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "3번 홀 Back·Lady·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "제이드팰리스GC|East": {
+   "par": {
+    "status": "verified",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "8번 홀 Blue·Green·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "성문안CC|OUT": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "5번 홀 Neighbors·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "성문안CC|IN": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "5번 홀 Mid2025·Neighbors·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "오로라골프앤리조트|마운틴": {
+   "par": {
+    "status": "verified",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "1번 홀 Blue·Tournament(2024)·White 값 제거(티 순서 뒤집힘); 7번 홀 Blue·Tournament(2024) 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "힐드로사이CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "2번 홀 White·Yellow 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "세븐밸리CC|IN": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "5번 홀 Blue·Champion 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "경남스카이뷰CC|IN": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "2번 홀 Champion·Ct·White 값 제거(티 순서 뒤집힘); 5번 홀 Champion·Ct·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "진주CC|IN": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [
+     "s-codex-card"
+    ],
+    "checked": "2026-12-16",
+    "note": "5번 홀 Blue·Yellow 값 제거(티 순서 뒤집힘); Blue 6 = 295m (공식 카드 확인)"
+   }
+  },
+  "포세븐 금강CC|East": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "6번 홀 Blue·Tournament 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "내장산골프앤리조트|OUT": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "5번 홀 Blue·Tournament 값 제거(티 순서 뒤집힘); 2번 홀 Tournament·White 값 제거(티 순서 뒤집힘); 8번 홀 Tournament·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "골드레이크CC|OUT": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "3번 홀 MidAma·White 값 제거(티 순서 뒤집힘); 4번 홀 MidAma·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "골드레이크CC|IN": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "8번 홀 MidAma·White 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "볼카노골프앤리조트|Aquamarine": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "8번 홀 Blue·Red 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "해운대CC|OUT": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [
+     "s-codex-card"
+    ],
+    "checked": "2026-12-16",
+    "note": "Champion 6 = 533m (공식 카드 확인)"
+   }
+  },
+  "유성CC|IN": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "5번 홀 Black·Tournament 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "보라CC|OUT": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "8번 홀 Gold·Tournament 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "보라CC|IN": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "suspect",
+    "sources": [],
+    "checked": "2026-12-16",
+    "note": "2번 홀 Gold·Tournament 값 제거(티 순서 뒤집힘)"
+   }
+  },
+  "코리아퍼블릭GC|OUT": {
+   "par": {
+    "status": "single",
+    "sources": [],
+    "checked": "2026-12-16"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "s-blog-korea-public"
+    ],
+    "checked": "2026-12-16",
+    "note": "공식 미터 값을 야드로 보고 다시 환산한 값(×0.9144)이 들어 있어 되돌림. 합계 2,270m"
+   }
+  },
+  "태기산CC|OUT": {
+   "par": {
+    "status": "disputed",
+    "checked": "2026-12-16",
+    "note": "실제 '태기산 나인' 9홀 파35 주장 — 공식 카드 미확보"
+   },
+   "dist": {
+    "status": "none"
+   }
+  },
+  "태기산CC|IN": {
+   "par": {
+    "status": "disputed",
+    "checked": "2026-12-16",
+    "note": "동일"
+   },
+   "dist": {
+    "status": "none"
+   }
+  },
+  "화성상록GC|남": {
+   "par": {
+    "status": "single",
+    "checked": "2026-12-16",
+    "note": "남·서 파 배열 동일 — 동코스 파 미확보, 복사 의심"
+   },
+   "dist": {
+    "status": "single"
+   }
+  },
+  "화성상록GC|서": {
+   "par": {
+    "status": "single",
+    "checked": "2026-12-16",
+    "note": "동일"
+   },
+   "dist": {
+    "status": "single"
+   }
+  },
+  "글렌로스GC|OUT": {
+   "par": {
+    "status": "single",
+    "checked": "2026-12-16",
+    "note": "9홀 반복 여부 미확인"
+   },
+   "dist": {
+    "status": "none"
+   }
+  },
+  "글렌로스GC|IN": {
+   "par": {
+    "status": "single",
+    "checked": "2026-12-16",
+    "note": "동일"
+   },
+   "dist": {
+    "status": "none"
+   }
+  },
+  "동강시스타CC|OUT": {
+   "par": {
+    "status": "disputed",
+    "checked": "2026-12-16",
+    "note": "공식 페이지 본문과 홀 그림의 파가 다름"
+   },
+   "dist": {
+    "status": "single",
+    "note": "짧은 티(Pink) 하나뿐"
+   }
+  },
+  "동강시스타CC|IN": {
+   "par": {
+    "status": "disputed",
+    "checked": "2026-12-16",
+    "note": "동일"
+   },
+   "dist": {
+    "status": "single",
+    "note": "짧은 티(Pink) 하나뿐"
+   }
+  }
+ }
+}
