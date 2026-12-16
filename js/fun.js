@@ -398,7 +398,7 @@ function renderLoss(full){
   const avgD=p=>{const a=L.hs.filter(h=>h.par===p);return a.length?a.reduce((s,h)=>s+h.d,0)/a.length:null};
   $("lossBox").innerHTML=`<div class="bars">${L.items.map(x=>row(x,L.top===x?"top":"")).join("")}${L.etc>0.05?row({label:"기타 (숏게임 등)",v:L.etc},"etc"):""}</div>
     ${L.top?`<div class="rx"><b>1위 ${L.top.label} · 라운드당 ${L.top.v.toFixed(1)}타</b><br>${LOSS_RX[L.top.k]}</div>`:""}
-    <div class="kv" style="margin-top:14px">${[3,4,5].map(p=>`<div><b>${sg1(avgD(p))}</b><span>파${p} 평균 (파 대비)</span></div>`).join("")}</div>
+    <div class="kv" style="margin-top:14px">${[...new Set(L.hs.map(h=>h.par))].filter(p=>p>=3).sort((a,b)=>a-b).map(p=>`<div><b>${sg1(avgD(p))}</b><span>파${p} 평균 (파 대비)</span></div>`).join("")}</div>
     `;
 }
 // 구질 추이: 구질을 기록한 최근 10라운드의 슬라이스·훅·스트레이트+드로우 비율 (스윙 교정 효과 확인용)

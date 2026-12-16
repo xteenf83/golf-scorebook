@@ -56,36 +56,41 @@ async function seedCourses(uid,force=false){
     try{ const us=await getDoc(uref); if(us.exists()&&(us.data().coursesSeedVersion||0)>=COURSES_SEED_VERSION) return null; newAcct=!us.exists(); }catch(e){ return null; }
   }
   const existing=(await getDocsFromServer(ccol.ref)).docs.map(d=>({ref:d.ref,...d.data()}));
-  const batch=writeBatch(fs); let fixed=0, same=0, moved=0, removed=0;
+  // 할 일을 모아 두었다가 400개씩 나눠 커밋한다(Firestore writeBatch 한도 500). 시드 버전 저장이 맨 뒤라 앞 묶음이 실패하면 버전이 안 올라가고 다시 맞출 수 있다.
+  const ops=[]; let fixed=0, same=0, moved=0, removed=0;
+  const upd=(r,u)=>ops.push(b=>b.update(r,u)), del=r=>ops.push(b=>b.delete(r));
   // 1) 이름이 바뀐 기본 코스: 옛 이름으로 복사된 내 코스를 새 이름으로 옮긴다 (새 이름이 이미 있으면 옛 복사본만 지운다)
   SEED_RENAMED.forEach(([oclub,oname,nclub,nname])=>{
     existing.filter(x=>x.club===oclub&&x.name===oname).forEach(x=>{
       x._gone=true;
       const dup=existing.some(y=>y!==x&&!y._gone&&y.club===nclub&&y.name===nname);
-      if(dup){ batch.delete(x.ref); removed++; }
-      else { batch.update(x.ref,{club:nclub,name:nname}); x.club=nclub; x.name=nname; x._gone=false; moved++; }
+      if(dup){ del(x.ref); removed++; }
+      else { upd(x.ref,{club:nclub,name:nname}); x.club=nclub; x.name=nname; x._gone=false; moved++; }
     });
   });
   // 2) 없어진 기본 코스(실재하지 않는 코스 등): 내 코스에서 지운다. 라운드 기록은 그대로 남는다.
   SEED_REMOVED.forEach(([club,name])=>{
-    existing.filter(x=>x.club===club&&x.name===name).forEach(x=>{ x._gone=true; batch.delete(x.ref); removed++; });
+    existing.filter(x=>x.club===club&&x.name===name).forEach(x=>{ x._gone=true; del(x.ref); removed++; });
   });
   // 3) 남은 코스의 파·거리·확인 필요 표시를 기본값에 맞춘다
   DEFAULT_COURSES.forEach(c=>{
     existing.filter(x=>!x._gone&&x.club===c.club&&x.name===c.name).forEach(x=>{
       const up={};
       if(!(Array.isArray(x.pars)&&x.pars.join()===c.pars.join())) up.pars=[...c.pars];
-      if(c.dist){ if(distKey(x.dist)!==distKey(c.dist)) up.dist=clone(c.dist); }
-      else if(x.dist!==undefined) up.dist=deleteField();   // 기본 코스에 거리가 없어졌으면 내 코스의 거리도 지운다
+      if(c.dist&&distKey(x.dist)!==distKey(c.dist)) up.dist=clone(c.dist);
       if(!!x.unverified!==!!c.unverified) up.unverified=!!c.unverified;   // 공식 확인으로 풀린 '확인 필요'도 내 코스에 반영
-      if(Object.keys(up).length){ batch.update(x.ref,up); fixed++; } else same++;
+      if(Object.keys(up).length){ upd(x.ref,up); fixed++; } else same++;
     });
   });
-  batch.set(uref,{coursesSeedVersion:COURSES_SEED_VERSION},{merge:true});
+  ops.push(b=>b.set(uref,{coursesSeedVersion:COURSES_SEED_VERSION},{merge:true}));
   // 새 계정은 우타로 시작 (기존 계정은 hand 값이 없어 좌타 그대로). 더보기에서 바꿀 수 있음
   // 계정 문서가 지워진 기존 계정(코스가 이미 있음)은 새 계정으로 보지 않는다 → 좌타 설정이 바뀌지 않게
-  if(newAcct&&!existing.length&&!settings.hand) batch.set(doc(fs,"users",uid,"settings","app"),{hand:"R"},{merge:true});
-  await batch.commit();
+  if(newAcct&&!existing.length&&!settings.hand) ops.push(b=>b.set(doc(fs,"users",uid,"settings","app"),{hand:"R"},{merge:true}));
+  for(let i=0;i<ops.length;i+=400){
+    const batch=writeBatch(fs);
+    ops.slice(i,i+400).forEach(f=>f(batch));
+    await batch.commit();
+  }
   return {fixed,same,moved,removed};
 }
 

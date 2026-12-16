@@ -95,7 +95,7 @@ function roundSum(r,c){
     if(hasDetail(r)) out.push(`<div class="mline3"><span>퍼팅</span><b>${c.putts}</b><span>페어웨이</span><b>${c.fwN?Math.round(c.fwH/c.fwN*100)+"%":"—"}</b><span class="r">그린 적중</span><b>${Math.round(c.gir/N*100)}%</b></div>`);
     out.push(flowChart(r));
     const sumD=f=>hs.filter(f).reduce((a,h)=>a+(+h.d||0),0), chip=(k,v)=>`<div><span>${k}</span><b class="${relCls(v)}">${relTxt(v)}</b></div>`;
-    const chips=[...(N===18?[chip("전반",sumD((h,i)=>i<9)),chip("후반",sumD((h,i)=>i>=9))]:[]),...(pk?[3,4,5].filter(p=>hs.some(h=>h.par===p)).map(p=>chip("파"+p,sumD(h=>h.par===p))):[])];
+    const chips=[...(N===18?[chip("전반",sumD((h,i)=>i<9)),chip("후반",sumD((h,i)=>i>=9))]:[]),...(pk?[...new Set(hs.map(h=>h.par))].filter(p=>p>=3).sort((a,b)=>a-b).map(p=>chip("파"+p,sumD(h=>h.par===p))):[])];
     if(chips.length) out.push(`<div class="chips5" style="grid-template-columns:repeat(${chips.length},minmax(0,1fr))">${chips.join("")}</div>`);
   }
   // 이번 라운드 성과: 개인 최고 · 미션 · 받은 배지
