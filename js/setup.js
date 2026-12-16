@@ -16,7 +16,7 @@ function clubCourses(club){   // 이 골프장의 내 코스 + 내 코스에 없
 async function ownCourse(id){   // 고른 코스를 내 코스로 (기본 코스면 이때 복사). 없으면 null
   const c=pickCourse(id); if(!c||!c.id.startsWith(SEED_ID)) return c||null;
   const ex=courses.find(x=>x.club===c.club&&x.name===c.name); if(ex) return ex;
-  const body={club:c.club,name:c.name,pars:[...c.pars],...(c.dist?{dist:clone(c.dist)}:{}),...(c.unverified?{unverified:true}:{}),createdAt:Date.now()};
+  const body={club:c.club,name:c.name,pars:[...c.pars],...(c.dist?{dist:clone(c.dist)}:{}),...(c.unverified?{unverified:true}:{}),src:"seed",createdAt:Date.now()};
   const ref=await ccol.add(body); const nc={id:ref.id,...body,pars:[...c.pars]}; courses.push(nc); return nc;
 }
 function fillClubList(){$("clubList").innerHTML=[...new Set([...clubs(),...DEFAULT_COURSES.map(d=>d.club)])].sort().map(c=>`<option value="${esc(c)}">`).join("")}

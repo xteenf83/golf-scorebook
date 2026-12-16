@@ -197,6 +197,6 @@ $("cAdd").onclick=async()=>{
   const club=$("cClub").value.trim(), name=$("cName").value.trim();
   if(!club||!name){$("courseMsg").textContent="골프장과 코스 이름을 입력하세요.";return}
   if(courses.some(c=>c.club===club&&c.name===name)){$("courseMsg").textContent="이미 있는 코스입니다.";return}
-  await ccol.add({club,name,pars:[...DEFAULT_PARS],createdAt:Date.now()});
+  await ccol.add({club,name,pars:[...DEFAULT_PARS],src:"user",createdAt:Date.now()});
   $("cName").value=""; $("courseMsg").textContent=`${club} ${name} 코스를 추가했습니다. 홀을 탭해 파를 맞춰 주세요.`;
 };

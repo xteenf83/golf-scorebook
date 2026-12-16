@@ -39,6 +39,7 @@
    node tools/course-check.mjs              # "형식 이상 없음"이어야 함. "확인:" 줄은 실제로 맞는지 다시 본다
    node tools/course-check.mjs --self-test  # "자체 시험 모두 통과" (점검 규칙이 실제로 도는지)
    node tools/flow-test.mjs                 # "모두 통과"
+   node tools/seed-sync-test.mjs            # "seedCourses 점검 모두 통과" (시드 동기화·파6·7)
    ```
    명령을 돌릴 수 없는 환경이면 사용자에게 그렇다고 말하고, 형식을 위 예시와 한 글자씩 대조한다.
 4. **올리기**

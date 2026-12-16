@@ -59,9 +59,11 @@ async function seedCourses(uid,force=false){
   // 할 일을 모아 두었다가 400개씩 나눠 커밋한다(Firestore writeBatch 한도 500). 시드 버전 저장이 맨 뒤라 앞 묶음이 실패하면 버전이 안 올라가고 다시 맞출 수 있다.
   const ops=[]; let fixed=0, same=0, moved=0, removed=0;
   const upd=(r,u)=>ops.push(b=>b.update(r,u)), del=r=>ops.push(b=>b.delete(r));
+  // 옛 기본 코스 그대로인지(사용자가 홀별 파를 바꾸지 않았는지). 파가 다르면 사용자 코스로 보고 건드리지 않는다.
+  const oldSeedCopy=(x,oldPars)=>!oldPars||(Array.isArray(x.pars)&&x.pars.join()===oldPars.join());
   // 1) 이름이 바뀐 기본 코스: 옛 이름으로 복사된 내 코스를 새 이름으로 옮긴다 (새 이름이 이미 있으면 옛 복사본만 지운다)
-  SEED_RENAMED.forEach(([oclub,oname,nclub,nname])=>{
-    existing.filter(x=>x.club===oclub&&x.name===oname).forEach(x=>{
+  SEED_RENAMED.forEach(([oclub,oname,nclub,nname,oldPars])=>{
+    existing.filter(x=>x.club===oclub&&x.name===oname&&x.src!=="user"&&oldSeedCopy(x,oldPars)).forEach(x=>{
       x._gone=true;
       const dup=existing.some(y=>y!==x&&!y._gone&&y.club===nclub&&y.name===nname);
       if(dup){ del(x.ref); removed++; }
@@ -69,12 +71,12 @@ async function seedCourses(uid,force=false){
     });
   });
   // 2) 없어진 기본 코스(실재하지 않는 코스 등): 내 코스에서 지운다. 라운드 기록은 그대로 남는다.
-  SEED_REMOVED.forEach(([club,name])=>{
-    existing.filter(x=>x.club===club&&x.name===name).forEach(x=>{ x._gone=true; del(x.ref); removed++; });
+  SEED_REMOVED.forEach(([club,name,oldPars])=>{
+    existing.filter(x=>x.club===club&&x.name===name&&x.src!=="user"&&oldSeedCopy(x,oldPars)).forEach(x=>{ x._gone=true; del(x.ref); removed++; });
   });
   // 3) 남은 코스의 파·거리·확인 필요 표시를 기본값에 맞춘다
   DEFAULT_COURSES.forEach(c=>{
-    existing.filter(x=>!x._gone&&x.club===c.club&&x.name===c.name).forEach(x=>{
+    existing.filter(x=>!x._gone&&x.club===c.club&&x.name===c.name&&x.src!=="user").forEach(x=>{
       const up={};
       if(!(Array.isArray(x.pars)&&x.pars.join()===c.pars.join())) up.pars=[...c.pars];
       if(c.dist&&distKey(x.dist)!==distKey(c.dist)) up.dist=clone(c.dist);
