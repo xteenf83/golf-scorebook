@@ -43,8 +43,9 @@ const snapDoc = r => ({ id: r.id, ref: r, exists: () => S.data.has(r.path), data
 const kids = c => [...S.data.keys()].filter(k => k.startsWith(c.path + "/") && !k.slice(c.path.length + 1).includes("/")).map(k => snapDoc({ type: "doc", path: k, id: k.split("/").pop() }))
   .filter(d => !(c.where || []).some(w => d.data()[w.f] !== w.v));
 export async function setDoc(r, b, o){ S.data.set(r.path, o && o.merge ? { ...(S.data.get(r.path) || {}), ...b } : JSON.parse(JSON.stringify(b))); S.fire() }
-export async function updateDoc(r, b){ S.data.set(r.path, { ...(S.data.get(r.path) || {}), ...JSON.parse(JSON.stringify(b)) }); S.fire() }
+export async function updateDoc(r, b){ const cur = { ...(S.data.get(r.path) || {}) }; for (const [k, v] of Object.entries(b)) { if (v && v.__deleteField) delete cur[k]; else cur[k] = JSON.parse(JSON.stringify(v)) } S.data.set(r.path, cur); S.fire() }
 export async function deleteDoc(r){ S.data.delete(r.path); S.fire() }
+export function deleteField(){ return { __deleteField: true } }
 export async function getDoc(r){ return snapDoc(r) }
 export async function getDocs(c){ return { docs: kids(c) } }
 export const getDocsFromServer = getDocs;

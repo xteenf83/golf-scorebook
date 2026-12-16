@@ -44,8 +44,10 @@ function syncFrom(snap){
 window.addEventListener("online",()=>setSync("","다시 연결됨 · 동기화 중…"));
 window.addEventListener("offline",()=>setSync("","오프라인 · 폰에 저장됨 (연결되면 업로드)"));
 
-// 기본 코스 맞추기: 내 코스 중 기본 코스와 골프장+코스명이 같은 것의 파·거리를 기본값으로 맞춘다.
+// 기본 코스 맞추기: 내 코스 중 기본 코스와 골프장+코스명이 같은 것의 파·거리·확인 표시를 기본값으로 맞춘다.
 // 없는 코스는 만들지 않는다 (기본 코스는 라운드 등에서 고를 때 복사 — ownCourse). force=false면 저장된 버전이 최신일 때 아무것도 하지 않음.
+// 기본 코스가 실명화·교체되거나 없어지면(SEED_RENAMED·SEED_REMOVED) 이미 복사된 내 코스도 새 이름으로 옮기거나 지운다.
+// 라운드 기록은 건드리지 않는다 — 라운드에는 그때 쓴 코스 이름과 파(half.course·half.pars)가 함께 저장돼 있다.
 const distKey=d=>JSON.stringify(teesOf(d).map(t=>[t,d[t]]));   // Firestore가 키 순서를 바꿔도 같게 비교
 async function seedCourses(uid,force=false){
   const uref=doc(fs,"users",uid);
@@ -54,12 +56,28 @@ async function seedCourses(uid,force=false){
     try{ const us=await getDoc(uref); if(us.exists()&&(us.data().coursesSeedVersion||0)>=COURSES_SEED_VERSION) return null; newAcct=!us.exists(); }catch(e){ return null; }
   }
   const existing=(await getDocsFromServer(ccol.ref)).docs.map(d=>({ref:d.ref,...d.data()}));
-  const batch=writeBatch(fs); let fixed=0, same=0;
+  const batch=writeBatch(fs); let fixed=0, same=0, moved=0, removed=0;
+  // 1) 이름이 바뀐 기본 코스: 옛 이름으로 복사된 내 코스를 새 이름으로 옮긴다 (새 이름이 이미 있으면 옛 복사본만 지운다)
+  SEED_RENAMED.forEach(([oclub,oname,nclub,nname])=>{
+    existing.filter(x=>x.club===oclub&&x.name===oname).forEach(x=>{
+      x._gone=true;
+      const dup=existing.some(y=>y!==x&&!y._gone&&y.club===nclub&&y.name===nname);
+      if(dup){ batch.delete(x.ref); removed++; }
+      else { batch.update(x.ref,{club:nclub,name:nname}); x.club=nclub; x.name=nname; x._gone=false; moved++; }
+    });
+  });
+  // 2) 없어진 기본 코스(실재하지 않는 코스 등): 내 코스에서 지운다. 라운드 기록은 그대로 남는다.
+  SEED_REMOVED.forEach(([club,name])=>{
+    existing.filter(x=>x.club===club&&x.name===name).forEach(x=>{ x._gone=true; batch.delete(x.ref); removed++; });
+  });
+  // 3) 남은 코스의 파·거리·확인 필요 표시를 기본값에 맞춘다
   DEFAULT_COURSES.forEach(c=>{
-    existing.filter(x=>x.club===c.club&&x.name===c.name).forEach(x=>{
+    existing.filter(x=>!x._gone&&x.club===c.club&&x.name===c.name).forEach(x=>{
       const up={};
       if(!(Array.isArray(x.pars)&&x.pars.join()===c.pars.join())) up.pars=[...c.pars];
-      if(c.dist&&distKey(x.dist)!==distKey(c.dist)) up.dist=clone(c.dist);
+      if(c.dist){ if(distKey(x.dist)!==distKey(c.dist)) up.dist=clone(c.dist); }
+      else if(x.dist!==undefined) up.dist=deleteField();   // 기본 코스에 거리가 없어졌으면 내 코스의 거리도 지운다
+      if(!!x.unverified!==!!c.unverified) up.unverified=!!c.unverified;   // 공식 확인으로 풀린 '확인 필요'도 내 코스에 반영
       if(Object.keys(up).length){ batch.update(x.ref,up); fixed++; } else same++;
     });
   });
@@ -68,7 +86,7 @@ async function seedCourses(uid,force=false){
   // 계정 문서가 지워진 기존 계정(코스가 이미 있음)은 새 계정으로 보지 않는다 → 좌타 설정이 바뀌지 않게
   if(newAcct&&!existing.length&&!settings.hand) batch.set(doc(fs,"users",uid,"settings","app"),{hand:"R"},{merge:true});
   await batch.commit();
-  return {fixed,same};
+  return {fixed,same,moved,removed};
 }
 
 function start(user){

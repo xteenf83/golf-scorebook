@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 
 const SIDO = ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"];
 // 파별로 그럴듯한 거리(m): 레이디 티 ~ 백 티
-const RANGE = { 3: [50, 260], 4: [140, 520], 5: [250, 650] };
+const RANGE = { 3: [50, 260], 4: [140, 520], 5: [250, 650], 6: [350, 800], 7: [400, 1100] };   // 2026-12-17: 공식 코스에 있는 파6(플라밍고 LINKS·군산 김제·용인 IN·써닝포인트 SUN)·파7(군산 정읍) 허용
 // 앱(js/base.js teeLen)과 같은 방식: 빈 홀은 빼고 평균 → 긴 티부터
 const teeLen = a => { const v = a.filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : 0 };
 const SHORT_9 = 2300;   // 9홀 가장 긴 티 합계가 이보다 짧으면 확인
@@ -30,7 +30,7 @@ export function check(courses, loc) {
     const k = c.club + "|" + c.name; if (seen.has(k)) errs.push(`${at}: 같은 골프장+코스가 두 번`); seen.add(k);
     const keys = Object.keys(c).filter(x => !["club", "name", "pars", "dist", "unverified"].includes(x));
     if (keys.length) errs.push(`${at}: 모르는 항목 ${keys.join(",")}`);
-    if (!Array.isArray(c.pars) || c.pars.length !== 9 || !c.pars.every(p => p === 3 || p === 4 || p === 5)) { errs.push(`${at}: pars는 3·4·5 숫자 9개여야 함`); return }
+    if (!Array.isArray(c.pars) || c.pars.length !== 9 || !c.pars.every(p => Number.isInteger(p) && p >= 3 && p <= 7)) { errs.push(`${at}: pars는 3~7 숫자 9개여야 함`); return }
     const sum = c.pars.reduce((a, b) => a + b, 0);
     if (sum < 33 || sum > 38) warns.push(`${at}: 파 합계 ${sum}`);
     if (c.dist !== undefined) {
