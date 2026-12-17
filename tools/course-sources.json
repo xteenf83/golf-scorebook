@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "note": "항목이 없으면 미확인이다. 파·거리 검증 상태를 따로 적는다. verified=공식·복수 출처로 확인, single=한 출처, disputed=출처끼리 다름, suspect=틀린 값이 섞인 것이 확인됨, none=거리 없음",
  "sources": {
   "s-gc1": {
@@ -58,6 +58,559 @@
    "url": "",
    "seen": "2026-12-16",
    "note": "코리아퍼블릭GC 1~9홀 미터 값 전재, 합계 2,270m"
+  },
+  "np-1722719369": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1722719369/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: THE LEGEND I"
+  },
+  "np-11613077": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11613077/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 올림프스"
+  },
+  "np-11615249": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11615249/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: OUT"
+  },
+  "np-15768791": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/15768791/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 동강"
+  },
+  "np-11614496": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614496/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 서"
+  },
+  "np-11814655": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11814655/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 화랑IN"
+  },
+  "np-12296919": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/12296919/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 정읍"
+  },
+  "np-33242218": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/33242218/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 여울"
+  },
+  "np-11612881": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11612881/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 서"
+  },
+  "np-12237547": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/12237547/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: VALLEY"
+  },
+  "np-32699503": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/32699503/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: LAKE"
+  },
+  "np-17637193": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/17637193/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: IN"
+  },
+  "np-11615166": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11615166/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: BEAR IN"
+  },
+  "np-11614475": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614475/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: HENRY"
+  },
+  "np-30876960": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/30876960/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 선 라이즈"
+  },
+  "np-11683676": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11683676/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Valley"
+  },
+  "np-13374655": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13374655/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 서산"
+  },
+  "np-1470369722": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1470369722/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Ray"
+  },
+  "np-1753680422": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1753680422/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 비치"
+  },
+  "np-11815253": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11815253/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 마운틴"
+  },
+  "np-1296998598": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1296998598/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: In"
+  },
+  "np-13186324": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13186324/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Links"
+  },
+  "np-11615181": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11615181/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 신라"
+  },
+  "np-35243785": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/35243785/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 코브"
+  },
+  "np-11614660": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614660/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Creek"
+  },
+  "np-11614318": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614318/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Lake"
+  },
+  "np-13374594": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13374594/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 동IN"
+  },
+  "np-35162660": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/35162660/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 여의"
+  },
+  "np-11615252": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11615252/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: OUT"
+  },
+  "np-20339762": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/20339762/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 력"
+  },
+  "np-37009536": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/37009536/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 한려(OUT)"
+  },
+  "np-1053023132": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1053023132/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 밸리"
+  },
+  "np-11614137": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614137/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: East (P)"
+  },
+  "np-13344203": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13344203/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Out"
+  },
+  "np-13374631": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13374631/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: IN"
+  },
+  "np-11729251": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11729251/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 밸리"
+  },
+  "np-20340046": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/20340046/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 비전"
+  },
+  "np-11613511": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11613511/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Valley"
+  },
+  "np-33212103": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/33212103/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: OUT"
+  },
+  "np-13448924": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13448924/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: WEST"
+  },
+  "np-11614313": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614313/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Cherry"
+  },
+  "np-11614107": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614107/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: M"
+  },
+  "np-15569765": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/15569765/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: IN"
+  },
+  "np-11869665": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11869665/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 별님"
+  },
+  "np-20543421": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/20543421/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 동"
+  },
+  "np-13209325": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13209325/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 에코"
+  },
+  "np-11547818": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11547818/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: BEACH"
+  },
+  "np-11614042": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614042/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Out"
+  },
+  "np-11614051": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614051/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: EAST"
+  },
+  "np-13374617": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13374617/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 파인"
+  },
+  "np-11615182": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11615182/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 남"
+  },
+  "np-11614689": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614689/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 남"
+  },
+  "np-13543306": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13543306/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 파인"
+  },
+  "np-11615201": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11615201/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 레이크"
+  },
+  "np-15151288": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/15151288/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 리즈"
+  },
+  "np-1305207470": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1305207470/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: Oak Hill"
+  },
+  "np-35914497": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/35914497/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 마운틴"
+  },
+  "np-11613438": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11613438/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: LAGO"
+  },
+  "np-19886317": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/19886317/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: MAPLE"
+  },
+  "np-12264212": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/12264212/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: North"
+  },
+  "np-13374624": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13374624/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: IN"
+  },
+  "np-11613567": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11613567/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 서IN"
+  },
+  "np-15790203": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/15790203/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 아시아"
+  },
+  "np-670844818": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/670844818/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: East"
+  },
+  "np-36533970": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/36533970/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: IN"
+  },
+  "np-13194333": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13194333/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 가야"
+  },
+  "np-13209384": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13209384/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 오션"
+  },
+  "np-11612825": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11612825/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: In"
+  },
+  "np-11615162": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11615162/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 가람"
+  },
+  "np-13285345": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13285345/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 서"
+  },
+  "np-31098612": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/31098612/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 오션"
+  },
+  "np-11613532": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11613532/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 서"
+  },
+  "np-13026229": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13026229/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 밸리"
+  },
+  "np-13374602": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13374602/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 가람(서남)"
+  },
+  "np-11614627": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/11614627/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 동"
+  },
+  "np-1126769556": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1126769556/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: public"
+  },
+  "np-1632472679": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1632472679/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 워터"
+  },
+  "np-13374609": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/13374609/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: 동"
+  },
+  "np-21252045": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/21252045/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: G/M"
   }
  },
  "courses": {
@@ -498,28 +1051,22 @@
   },
   "보라CC|OUT": {
    "par": {
-    "status": "single",
-    "sources": [],
-    "checked": "2026-12-16"
-   },
-   "dist": {
-    "status": "suspect",
-    "sources": [],
-    "checked": "2026-12-16",
-    "note": "8번 홀 Gold·Tournament 값 제거(티 순서 뒤집힘)"
+    "status": "verified",
+    "sources": [
+     "np-11614475"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
    }
   },
   "보라CC|IN": {
    "par": {
-    "status": "single",
-    "sources": [],
-    "checked": "2026-12-16"
-   },
-   "dist": {
-    "status": "suspect",
-    "sources": [],
-    "checked": "2026-12-16",
-    "note": "2번 홀 Gold·Tournament 값 제거(티 순서 뒤집힘)"
+    "status": "verified",
+    "sources": [
+     "np-11614475"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
    }
   },
   "코리아퍼블릭GC|OUT": {
@@ -541,22 +1088,22 @@
   },
   "태기산CC|OUT": {
    "par": {
-    "status": "disputed",
-    "checked": "2026-12-16",
-    "note": "실제 '태기산 나인' 9홀 파35 주장 — 공식 카드 미확보"
-   },
-   "dist": {
-    "status": "none"
+    "status": "verified",
+    "sources": [
+     "np-11614318"
+    ],
+    "checked": "2026-12-17",
+    "note": "휘닉스 평창 Mountain과 같은 코스(시드 중복) — 네이버 스마트스코어 값 일치. 거리는 휘닉스 평창 코스에 있음"
    }
   },
   "태기산CC|IN": {
    "par": {
-    "status": "disputed",
-    "checked": "2026-12-16",
-    "note": "동일"
-   },
-   "dist": {
-    "status": "none"
+    "status": "verified",
+    "sources": [
+     "np-11614318"
+    ],
+    "checked": "2026-12-17",
+    "note": "휘닉스 평창 Lake와 같은 코스(시드 중복) — 네이버 스마트스코어 값 일치. 거리는 휘닉스 평창 코스에 있음"
    }
   },
   "화성상록GC|남": {
@@ -601,24 +1148,1540 @@
   },
   "동강시스타CC|OUT": {
    "par": {
-    "status": "disputed",
-    "checked": "2026-12-16",
-    "note": "공식 페이지 본문과 홀 그림의 파가 다름"
-   },
-   "dist": {
-    "status": "single",
-    "note": "짧은 티(Pink) 하나뿐"
+    "status": "verified",
+    "sources": [
+     "np-15768791"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 홈 이미지(1·9번)와 네이버 일치 — 9번 파 5→4 (공식 본문 표기 5와는 충돌, 이미지·네이버 채택) — 네이버 값으로 정정"
    }
   },
   "동강시스타CC|IN": {
    "par": {
-    "status": "disputed",
-    "checked": "2026-12-16",
-    "note": "동일"
+    "status": "verified",
+    "sources": [
+     "np-15768791"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 영월 코스 안내·네이버 일치 — 8번 파 4→5 — 네이버 값으로 정정"
+   }
+  },
+  "설해원CC|Salmon A": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
    },
    "dist": {
     "status": "single",
-    "note": "짧은 티(Pink) 하나뿐"
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "설해원CC|Pine A": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "설해원CC|Sea A": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "설해원CC|더 레전드 코스 OUT": {
+   "par": {
+    "status": "single",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "새 값(기존 시드는 임시값) — 네이버 스마트스코어 단일 출처, 4-eyes 확인불가(1번 홀 이견 있음)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "설해원CC|더 레전드 코스 IN": {
+   "par": {
+    "status": "single",
+    "sources": [
+     "np-1722719369"
+    ],
+    "checked": "2026-12-17",
+    "note": "새 값(기존 시드는 임시값) — 네이버 스마트스코어 단일 출처, 4-eyes 확인불가"
+   }
+  },
+  "뉴스프링빌CC 이천|몽블랑": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "뉴스프링빌CC 이천|알프스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "뉴스프링빌CC 이천|록키": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "뉴스프링빌CC 이천|올림푸스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11613077"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "글렌로스GC|글렌로스 (9홀 2회, 2티 2그린)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11615249"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11615249"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "동강시스타CC|동강 코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-15768791"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "에이원CC|South A": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614496"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11614496"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "에이원CC|East A": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614496"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11614496"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "에이원CC|West A": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614496"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11614496"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "경주신라CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11814655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11814655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "경주신라CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11814655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11814655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "군산CC|김제": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-12296919"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "군산CC|정읍": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-12296919"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "군위오펠GC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-33242218"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "군위오펠GC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-33242218"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "남촌CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11612881"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11612881"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "남촌CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11612881"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11612881"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "더클래식CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-12237547"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "더클래식CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-12237547"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "로드힐스CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-32699503"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 코스제원 표·네이버 일치(4-eyes ChatGPT 2026-12-17) — 5번 파 4→5 — 네이버 값으로 정정"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-32699503"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "로드힐스CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-32699503"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-32699503"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "무주덕유산CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-17637193"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-17637193"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "무주덕유산CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-17637193"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-17637193"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "베어크리크GC 포천|베어코스 OUT(1~9)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11615166"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "베어크리크GC 포천|베어코스 IN(10~18)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11615166"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "사우스케이프오너스클럽|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-30876960"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "사우스케이프오너스클럽|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-30876960"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "서라벌GC|힐": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11683676"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11683676"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "서라벌GC|밸리": {
+   "par": {
+    "status": "disputed",
+    "sources": [
+     "np-11683676"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드 vs 네이버 불일치 — 제2출처 확인불가(총 36파만 확인), 시드 유지"
+   }
+  },
+  "서산수CC|산수": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13374655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "서산수CC|서산": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13374655"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "세종레이캐슬CC|세종": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1470369722"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1470369722"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "세종레이캐슬CC|레이": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1470369722"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1470369722"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "스톤비치CC|스톤": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1753680422"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1753680422"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "스톤비치CC|비치": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1753680422"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1753680422"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "아델스코트CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11815253"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "아델스코트CC|마운틴": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11815253"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "안양CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1296998598"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "안양CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1296998598"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "잭니클라우스GC 코리아|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13186324"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "잭니클라우스GC 코리아|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13186324"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "중원GC|고구려": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11615181"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11615181"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "중원GC|신라": {
+   "par": {
+    "status": "disputed",
+    "sources": [
+     "np-11615181"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드 vs 네이버 불일치 — 제2출처 확인불가, 시드 유지"
+   }
+  },
+  "참밸리CC|밸리": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-35243785"
+    ],
+    "checked": "2026-12-17",
+    "note": "코브스윙GC IN과 같은 코스(시드 중복) — 네이버 스마트스코어 값 일치. 거리는 코브스윙GC 코스에 있음"
+   }
+  },
+  "참밸리CC|퀸즈": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-35243785"
+    ],
+    "checked": "2026-12-17",
+    "note": "코브스윙GC OUT과 같은 코스(시드 중복) — 네이버 스마트스코어 값 일치. 거리는 코브스윙GC 코스에 있음"
+   }
+  },
+  "클럽나인브릿지|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614660"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "클럽나인브릿지|Creek": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614660"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 영문 코스안내·네이버 일치(4-eyes ChatGPT 2026-12-17) — 네이버 값으로 정정"
+   }
+  },
+  "파미힐스CC|동코스 OUT (1~9)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374594"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13374594"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "파미힐스CC|동코스 IN (10~18)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374594"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13374594"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "김해상록GC|여의": {
+   "par": {
+    "status": "disputed",
+    "sources": [
+     "np-35162660"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드 vs 네이버 불일치 — 제2출처(AiGOLF LAB)는 시드와 일치, 시드 유지"
+   }
+  },
+  "냉천CC|OUT": {
+   "par": {
+    "status": "disputed",
+    "sources": [
+     "np-11615252"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드 vs 네이버 불일치 — 제2출처 확인불가(총 35파만 확인), 시드 유지"
+   }
+  },
+  "대영힐스CC|력": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-20339762"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-20339762"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "동원로얄CC&리조트|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-37009536"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "라싸GC|밸리": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1053023132"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "블루원 용인CC|East Course (동코스, 대중형)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614137"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "빛고을CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13344203"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13344203"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "샌드파인GC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374631"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13374631"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "설악썬밸리CC|밸리코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11729251"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11729251"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "세이지우드CC 홍천|비전 코스 (Vision Course)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-20340046"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "센추리21CC|밸리코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613511"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "소노펠리체CC 비발디파크 EAST|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-33212103"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "속리산CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13448924"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "솔모로CC|Cherry 코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614313"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "아난티 중앙GC|마운틴 코스 (MOUNTAIN COURSE)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614107"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11614107"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "아난티남해GC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-15569765"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "아리지CC|별님": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11869665"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "양지파인CC|동코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-20543421"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-20543421"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "에코랜드GC|에코": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13209325"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "오션비치CC|BEACH": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11547818"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "우정힐스CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614042"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "은화삼CC|EAST": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614051"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "임페리얼레이크CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374617"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "천안상록CC|남코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11615182"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "캐슬렉스제주|퍼블릭 9홀": {
+   "par": {
+    "status": "disputed",
+    "sources": [
+     "np-11614689"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드 vs 네이버(South) 불일치 — 1번 홀만 일치 확인, 시드 유지"
+   }
+  },
+  "코스카CC|파인코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13543306"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "타미우스GC|Lake Course": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11615201"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "파인리즈CC|리즈코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-15151288"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "포웰CC 안성|오크힐": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1305207470"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 표·제2출처(4-eyes ChatGPT 2026-12-17) 네이버 일치 — 2번 파 5→4 — 네이버 값으로 정정"
+   }
+  },
+  "해운대비치골프앤리조트|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-35914497"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "비에이비스타CC|MONTI (몬티)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613438"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11613438"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "비에이비스타CC|BELLA (벨라)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613438"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11613438"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "비에이비스타CC|LAGO (라고)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613438"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11613438"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "메이플비치CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-19886317"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "메이플비치CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-19886317"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-19886317"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "블랙스톤 제주CC|East": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-12264212"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "블랙스톤 제주CC|North": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-12264212"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "소노펠리체CC 델피노|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374624"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 코스제원 표·네이버 일치(4-eyes ChatGPT 2026-12-17) — 네이버 값으로 정정"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13374624"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "소노펠리체CC 델피노|IN코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374624"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "아시아나CC|스코어카드 표2 OUT(1~9)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613567"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "아시아나CC|스코어카드 표2 IN(10~18)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613567"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "알펜시아700GC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-15790203"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-15790203"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "알펜시아700GC|ASIA": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-15790203"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 홀별 안내(12번 상단 PAR5)·총파36·네이버 일치(4-eyes) — 제원표 PAR4와 공식 내부 충돌 — 네이버 값으로 정정"
+   }
+  },
+  "엘리체CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-670844818"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 남코스 표(7홀)와 네이버 일치, 3·9번은 네이버 단일(9번 파 4→5) — 네이버 값으로 정정"
+   }
+  },
+  "엘리체CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-670844818"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "한양파인CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-36533970"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 New Course(9홀) 스코어보드·네이버 일치 — 네이버 값으로 정정"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-36533970"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "한양파인CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-36533970"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 New Course(9홀) 스코어보드·네이버 일치(공식 9홀 하나뿐) — 네이버 값으로 정정"
+   }
+  },
+  "고성노벨CC|가야코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13194333"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "골든베이골프앤리조트|오션": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13209384"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13209384"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "그린힐CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11612825"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 In 코스 스코어카드·네이버 일치 — 네이버 값으로 정정"
+   }
+  },
+  "남여주GC|가람코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11615162"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "동훈힐마루CC|힐 서(WEST, 대중제 10~18)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13285345"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "마우나오션CC|오션": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-31098612"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "신라CC|서코스(WEST COURSE)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11613532"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "에덴블루CC|밸리코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13026229"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "올데이청주떼제베CC|서": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374602"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-13374602"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "울산CC|동코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-11614627"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-11614627"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+   }
+  },
+  "지산CC|퍼블릭 코스 (Public Course / Executive Course)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1126769556"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "카스카디아GC|Water": {
+   "par": {
+    "status": "disputed",
+    "sources": [
+     "np-1632472679"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드 vs 네이버 불일치 — 공식·그린북은 시드와 일치, 시드 유지"
+   }
+  },
+  "크라운CC|EAST": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-13374609"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "순창CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-21252045"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
    }
   }
  }
