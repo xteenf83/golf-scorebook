@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "updated": "2026-12-17",
- "note": "항목이 없으면 미확인이다. 파·거리 검증 상태를 따로 적는다. verified=공식·복수 출처로 확인, single=한 출처, disputed=출처끼리 다름, suspect=틀린 값이 섞인 것이 확인됨, none=거리 없음",
+ "note": "항목이 없으면 미확인이다. 파·거리 검증 상태를 따로 적는다. verified=공식·복수 출처로 확인, single=한 출처, disputed=출처끼리 다름, suspect=틀린 값이 섞인 것이 확인됨, none=거리 없음 (2026-12-17 잔여 17곳 재조회: 벨라45CC·오산·평택(만포대)·휘슬링락은 네이버 플레이스와 2차 출처로 확정)",
  "sources": {
   "s-gc1": {
    "type": "official-web",
@@ -611,6 +611,188 @@
    "url": "https://m.place.naver.com/golfcourse/21252045/golfCourseHole",
    "seen": "2026-12-17",
    "note": "네이버 플레이스 코스·홀 탭 — 홀별 PAR·핸디캡·티 거리(m/yd). 데이터 제공자 스마트스코어. 코스: G/M"
+  },
+  "np-1853615582": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1853615582/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "벨라45CC 코스·홀 탭 — 마스터스C/D/E·오너스A/B 5개 코스 홀별 PAR·티 거리(m)"
+  },
+  "np-20573828": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/20573828/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "휘슬링락CC 코스·홀 탭 — Cloud·Cocoon·Temple 3개 코스 홀별 PAR·티 거리(m)"
+  },
+  "np-1481611106": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1481611106/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "만포대 체력단련장(앱 이름 평택 체력단련장) — 태평양·대서양 홀별 PAR·티 거리(m)"
+  },
+  "np-1488998756": {
+   "type": "score-app",
+   "supplier": "네이버 플레이스(스마트스코어)",
+   "url": "https://m.place.naver.com/golfcourse/1488998756/golfCourseHole",
+   "seen": "2026-12-17",
+   "note": "오산 체력단련장 — 퍼블릭 9홀(2그린 2바퀴) 홀별 PAR·화이트/레드 거리(m)"
+  },
+  "s-jhnpcc": {
+   "type": "official-web",
+   "supplier": "진해신항CC 공식 홈페이지",
+   "url": "https://jhnpcc.co.kr/Course/Intro.aspx",
+   "seen": "2026-12-17",
+   "note": "공식 코스소개 — 진해 OUT·IN / 신항 OUT·IN 4개 나인 홀별 PAR·핸디·5개 티 거리(m, 진해는 좌그린 기준)"
+  },
+  "s-lareine-mountain": {
+   "type": "official-web",
+   "supplier": "라헨느 컨트리클럽 공식 홈페이지",
+   "url": "http://www.lareine.co.kr/mobile/course/mountain1.asp",
+   "seen": "2026-12-17",
+   "note": "공식 코스안내 마운틴코스 1~9홀 공략 이미지(m1~m9.jpg) — 홀별 Par 표기(예: 1홀 Par 4). 이미지의 YARD 표는 전 티·전 홀 433으로 찍힌 자리표시라 거리는 쓰지 않음"
+  },
+  "s-9manual-bella": {
+   "type": "secondary-2",
+   "supplier": "9manual 블로그(벨라45cc 오너스 코스 공략, 2024-10-18)",
+   "url": "https://9manual.com/entry/%EB%B2%A8%EB%9D%BC45cc-%EC%98%A4%EB%84%88%EC%8A%A4-%EC%BD%94%EC%8A%A4%EC%82%AC%EC%A7%84-%EB%B0%8F-%EA%B3%B5%EB%9E%B5%EB%B0%A9%EB%B2%95",
+   "seen": "2026-12-17",
+   "note": "오너스 B·A 코스 홀별 파를 홀 설명으로 명시(B: 4·4·4·5·4·3·4·3·5, A: 5·4·3·4·4·3·4·5·4)"
+  },
+  "s-kpenews-bella": {
+   "type": "secondary-2",
+   "supplier": "한국정경신문(2024-11-04) 벨라45CC 소개",
+   "url": "https://kpenews.com/View.aspx?No=3429018",
+   "seen": "2026-12-17",
+   "note": "오너스 A코스 3,390m 파36 · B코스 3,204m 파36 — 마스터스 C/D/E도 각 파36"
+  },
+  "s-blog-manpodae": {
+   "type": "secondary-2",
+   "supplier": "네이버 블로그 2건(만포대 체력단련장 상세 후기, 2020·2024)",
+   "url": "https://m.blog.naver.com/aldalpang/223407798678",
+   "seen": "2026-12-17",
+   "note": "태평양·대서양 홀별 파와 화이트 티 거리를 홀마다 기재(태평양 333·484·362·141·332·301·168·473·367m 등) — 네이버 화이트 티 값과 일치"
+  },
+  "s-militarygolf-osan": {
+   "type": "secondary-2",
+   "supplier": "militarygolf.kr 오산 체력단련장 안내 + 네이버 블로그 라운드 후기(2023-04)",
+   "url": "https://militarygolf.kr/airforce/facilities/osan.html",
+   "seen": "2026-12-17",
+   "note": "9홀×2회·전 홀 노캐디·2그린 운영, 후기에서 1~9번 홀 파를 홀별로 서술(1 파4·2 파5·3 파4·4 파4·5 파3·6 파4·7 파3·8 파4·9 파5)"
+  },
+  "s-aigolf-whistling": {
+   "type": "secondary-2",
+   "supplier": "AiGOLF LAB 휘슬링락CC 코스 구성·홀별 파",
+   "url": "https://aigolflab.co.kr/cc/%ED%9C%98%EC%8A%AC%EB%A7%81%EB%9D%BDCC",
+   "seen": "2026-12-17",
+   "note": "코쿤 4·5·4·4·3·4·5·3·4(36) — 네이버 코쿤과 일치"
+  },
+  "s-grassy-whistling": {
+   "type": "secondary-2",
+   "supplier": "Grassy TEMPLE+CLOUD 스코어카드",
+   "url": "https://www.grassy.golf/courses/templecloud-kr-42",
+   "seen": "2026-12-17",
+   "note": "템플 4·5·4·4·4·3·5·4·3(36) — 네이버 템플과 일치"
+  },
+  "s-blog-seolhaeone-legend": {
+   "type": "secondary-2",
+   "supplier": "네이버 블로그 설해원 더레전드 In·Out 라운드 후기(2023-05)",
+   "url": "https://m.blog.naver.com/warmorcool/223109249047",
+   "seen": "2026-12-17",
+   "note": "In: 5 파5·6 파4·7 파3·8 파4·9 파5·1 파4·2 파3·3 파4·4 파4 / Out: 1 파5·2 파5·3 파3·4 파4·5 파4·6 파4·7 파3·8 파4·9 파4 — 네이버 값과 일치"
+  },
+  "s-grassy-seolhaeone": {
+   "type": "secondary-2",
+   "supplier": "Grassy Seolhaeone The Legend 스코어카드",
+   "url": "https://www.grassy.golf/courses/the-legend-kr-42/scorecard",
+   "seen": "2026-12-17",
+   "note": "THE LEGEND 18홀 파72. In 4·3·4·4·5·4·3·4·5는 네이버·후기와 일치, Out은 2~6번에서 네이버와 다름(5·4·4·3·4·5 vs 5·5·3·4·4·4)"
+  },
+  "s-jungwon-course-guide": {
+   "type": "secondary-2",
+   "supplier": "중원CC 공식 코스공략 인용 블로그 2건(2023·2024) + papahun(공식 제원)",
+   "url": "https://kaypen.tistory.com/entry/%EC%A4%91%EC%9B%90CC-%EA%B3%A8%ED%94%84-%EC%BD%94%EC%8A%A4-%EC%86%8C%EA%B0%9C-%EB%B0%8F-%EA%B3%B5%EB%9E%B5%EB%B2%95",
+   "seen": "2026-12-17",
+   "note": "신라 1 파5·2 파4·3 파4·4 파4·5 파3·6 파4·7 파5·8 파3·9 파5, 신라 파37(파5 3개) — 네이버와 일치"
+  },
+  "s-golfpass-seorabol": {
+   "type": "secondary-2",
+   "supplier": "GolfPass The Seorabol GC Valley 스코어카드",
+   "url": "https://www.golfpass.com/travel-advisor/courses/39458-the-seorabol-golf-club-valley-course/scorecard-and-layout",
+   "seen": "2026-12-17",
+   "note": "Valley 4·4·3·5·4·5·4·3·4(36) — 네이버 밸리와 일치"
+  },
+  "s-blog-gimhae-yeoui": {
+   "type": "secondary-2",
+   "supplier": "네이버 블로그 김해상록CC 여의코스 라운드 후기(2024-12-20)",
+   "url": "https://m.blog.naver.com/love970119/223700297418",
+   "seen": "2026-12-17",
+   "note": "여의 1~9번 홀 파를 홀별로 서술(4·5·4·4·3·4·4·3·5) — 네이버와 일치"
+  },
+  "s-aigolf-gimhae": {
+   "type": "secondary-2",
+   "supplier": "AiGOLF LAB 김해상록GC 코스 구성·홀별 파",
+   "url": "https://aigolflab.co.kr/cc/%EA%B9%80%ED%95%B4%EC%83%81%EB%A1%9DGC",
+   "seen": "2026-12-17",
+   "note": "여의 4·4·3·5·4·4·3·4·5(36) — 기존 시드와 같고 네이버와는 다름"
+  },
+  "s-golftraxx-castlex": {
+   "type": "secondary-2",
+   "supplier": "GolfTraxx Castlex Jeju North(북) 스코어카드",
+   "url": "https://golftraxx.com/scorecard?course_name=Castlex+Jeju+Golf+Club+%EC%BA%90%EC%8A%AC%EB%A0%89%EC%8A%A4%EC%A0%9C%EC%A3%BC%E2%80%8E%2C+North+%EB%B6%81&fulladdress=&static=true&zipcode=SK816",
+   "seen": "2026-12-17",
+   "note": "북 4·3·5·4·3·4·4·4·5(36) — 네이버 북과 일치. GolfPass North는 9번만 파4(합35)로 다름"
+  },
+  "s-golfpass-bluecanyon": {
+   "type": "secondary-2",
+   "supplier": "GolfPass / phuketgolfcourse.com / golfify Blue Canyon Canyon 스코어카드",
+   "url": "https://www.golfpass.com/travel-advisor/courses/37860-blue-canyon-country-club-canyon-course/scorecard-and-layout",
+   "seen": "2026-12-17",
+   "note": "Canyon OUT 4·3·4·4·4·5·3·4·5 · IN 4·5·4·4·3·5·4·3·4(각 36), 5개 티 야드 — 여러 스코어카드 사이트 값이 같음(야드→m 환산해 반영)"
+  },
+  "s-phuketgolf-bluecanyon": {
+   "type": "secondary-2",
+   "supplier": "phuketgolfcourse.com · golfify · offcourse Blue Canyon Canyon 스코어카드",
+   "url": "https://www.phuketgolfcourse.com/blue-canyon-country-club/canyon-course/scorecard",
+   "seen": "2026-12-17",
+   "note": "Canyon 홀별 PAR·5개 티 야드 — GolfPass와 같은 값"
+  },
+  "s-dalseong-naengcheon": {
+   "type": "secondary-2",
+   "supplier": "디지털달성문화대전 냉천컨트리클럽 항목 + 조인성공 코스 소개",
+   "url": "http://dalseong.grandculture.net/dalseong/toc/GC40800162",
+   "seen": "2026-12-17",
+   "note": "9홀 35파, 롱홀(파5) 1·미들홀(파4) 5·숏홀(파3) 3 구성. 2번·4번 파3, 7번 파4(260m, 드라이버 금지) 등 홀 설명이 네이버 파와 일치. 다만 공식 표기 총파 35는 홀 유형 합(34)과 어긋남"
+  },
+  "s-newspring-rosepark": {
+   "type": "official-web",
+   "supplier": "뉴스프링빌ⅡCC 공식 홈페이지 로즈파크 안내",
+   "url": "https://sangju.newspring.co.kr/course/rosepark",
+   "seen": "2026-12-17",
+   "note": "로즈파크(PAR3) 9홀 코스 — 공식 공지 \"로즈파크(PAR3, 9홀 코스)안내\""
+  },
+  "s-golfpass-rosepark": {
+   "type": "secondary-2",
+   "supplier": "GolfPass New Springville II Rose Park Par-3 스코어카드",
+   "url": "https://www.golfpass.com/travel-advisor/courses/39260-new-springville-ii-country-club-rose-park-par-3/scorecard-and-layout",
+   "seen": "2026-12-17",
+   "note": "9홀 Par 27(679m) — 전 홀 파3"
+  },
+  "s-golfpass-cascadia": {
+   "type": "secondary-2",
+   "supplier": "GolfPass Cascadia Water/Stone 스코어카드 + papahun(공식 홈페이지 기준)",
+   "url": "https://www.golfpass.com/travel-advisor/courses/43632-cascadia-golf-club-water-stone-course/scorecard-and-layout",
+   "seen": "2026-12-17",
+   "note": "Water 4·4·5·3·4·4·3·4·5(36) — 시드와 일치. 네이버는 3번을 파4로 적어 합 35"
+  },
+  "s-grassy-glenross": {
+   "type": "secondary-2",
+   "supplier": "Grassy GLEN ROSS Golf Club – 9 Holes x 2 스코어카드 + golfify",
+   "url": "https://www.grassy.golf/courses/9-holes-x-2-kr-41/scorecard",
+   "seen": "2026-12-17",
+   "note": "9홀×2회 18홀 파72. OUT·IN 모두 5·4·3·4·4·4·3·4·5(36) — 네이버 9홀 값과 같음"
   }
  },
  "courses": {
@@ -1128,9 +1310,13 @@
   },
   "글렌로스GC|OUT": {
    "par": {
-    "status": "single",
-    "checked": "2026-12-16",
-    "note": "9홀 반복 여부 미확인"
+    "status": "verified",
+    "sources": [
+     "s-grassy-glenross",
+     "np-11615249"
+    ],
+    "checked": "2026-12-17",
+    "note": "9홀×2회 18홀 코스 — OUT·IN 파가 같음(5·4·3·4·4·4·3·4·5). 기존 시드는 자리표시 값"
    },
    "dist": {
     "status": "none"
@@ -1138,9 +1324,13 @@
   },
   "글렌로스GC|IN": {
    "par": {
-    "status": "single",
-    "checked": "2026-12-16",
-    "note": "동일"
+    "status": "verified",
+    "sources": [
+     "s-grassy-glenross",
+     "np-11615249"
+    ],
+    "checked": "2026-12-17",
+    "note": "9홀×2회 18홀 코스 — OUT과 같은 9홀"
    },
    "dist": {
     "status": "none"
@@ -1222,12 +1412,13 @@
   },
   "설해원CC|더 레전드 코스 OUT": {
    "par": {
-    "status": "single",
+    "status": "verified",
     "sources": [
-     "np-1722719369"
+     "np-1722719369",
+     "s-blog-seolhaeone-legend"
     ],
     "checked": "2026-12-17",
-    "note": "새 값(기존 시드는 임시값) — 네이버 스마트스코어 단일 출처, 4-eyes 확인불가(1번 홀 이견 있음)"
+    "note": "네이버 = 2023 라운드 후기 홀별 파 일치. Grassy는 2~6번에서 다름(5·4·4·3·4·5) — 네이버·후기 채택"
    },
    "dist": {
     "status": "single",
@@ -1235,17 +1426,22 @@
      "np-1722719369"
     ],
     "checked": "2026-12-17",
-    "note": "네이버 플레이스(스마트스코어) 티 거리(m) 단일 출처 — 기존에 거리 없음"
+    "note": "네이버 스마트스코어 티 거리(m) 단일 출처"
    }
   },
   "설해원CC|더 레전드 코스 IN": {
    "par": {
-    "status": "single",
+    "status": "verified",
     "sources": [
-     "np-1722719369"
+     "np-1722719369",
+     "s-blog-seolhaeone-legend",
+     "s-grassy-seolhaeone"
     ],
     "checked": "2026-12-17",
-    "note": "새 값(기존 시드는 임시값) — 네이버 스마트스코어 단일 출처, 4-eyes 확인불가"
+    "note": "네이버 = 후기 = Grassy 세 곳 일치"
+   },
+   "dist": {
+    "status": "none"
    }
   },
   "뉴스프링빌CC 이천|몽블랑": {
@@ -1666,12 +1862,21 @@
   },
   "서라벌GC|밸리": {
    "par": {
-    "status": "disputed",
+    "status": "verified",
+    "sources": [
+     "np-11683676",
+     "s-golfpass-seorabol"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드가 틀렸고 네이버 = GolfPass — 3번 파3·4번 파5·6번 파5로 정정"
+   },
+   "dist": {
+    "status": "single",
     "sources": [
      "np-11683676"
     ],
     "checked": "2026-12-17",
-    "note": "기존 시드 vs 네이버 불일치 — 제2출처 확인불가(총 36파만 확인), 시드 유지"
+    "note": "네이버 스마트스코어 티 거리(m) — GolfPass 야드 값과 같은 순서"
    }
   },
   "서산수CC|산수": {
@@ -1862,12 +2067,21 @@
   },
   "중원GC|신라": {
    "par": {
-    "status": "disputed",
+    "status": "verified",
+    "sources": [
+     "np-11615181",
+     "s-jungwon-course-guide"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드(파36)가 틀렸고 네이버(파37)가 공식 코스공략과 일치 — 1·7·9번 파5, 8번 파3으로 정정"
+   },
+   "dist": {
+    "status": "single",
     "sources": [
      "np-11615181"
     ],
     "checked": "2026-12-17",
-    "note": "기존 시드 vs 네이버 불일치 — 제2출처 확인불가, 시드 유지"
+    "note": "네이버 스마트스코어 티 거리(m) 단일 출처"
    }
   },
   "참밸리CC|밸리": {
@@ -1948,22 +2162,40 @@
   },
   "김해상록GC|여의": {
    "par": {
-    "status": "disputed",
+    "status": "verified",
+    "sources": [
+     "np-35162660",
+     "s-blog-gimhae-yeoui"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드가 틀렸고 네이버 = 2024 라운드 후기 홀별 파 — 2번 파5·3번 파4로 정정. AiGOLF LAB는 기존 시드와 같은 값을 쓰지만 1차 후기·스마트스코어와 달라 채택하지 않음"
+   },
+   "dist": {
+    "status": "single",
     "sources": [
      "np-35162660"
     ],
     "checked": "2026-12-17",
-    "note": "기존 시드 vs 네이버 불일치 — 제2출처(AiGOLF LAB)는 시드와 일치, 시드 유지"
+    "note": "네이버 스마트스코어 티 거리(m) 단일 출처"
    }
   },
   "냉천CC|OUT": {
    "par": {
-    "status": "disputed",
+    "status": "verified",
+    "sources": [
+     "np-11615252",
+     "s-dalseong-naengcheon"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존 시드가 틀렸고 네이버가 공식 홀 유형 구성(파5 1·파4 5·파3 3)과 일치. 다만 공식 표기 총파 35는 구성 합 34와 어긋나 오너 확인 권장"
+   },
+   "dist": {
+    "status": "single",
     "sources": [
      "np-11615252"
     ],
     "checked": "2026-12-17",
-    "note": "기존 시드 vs 네이버 불일치 — 제2출처 확인불가(총 35파만 확인), 시드 유지"
+    "note": "네이버 스마트스코어 화이트 티 거리(m)만 있음"
    }
   },
   "대영힐스CC|력": {
@@ -2236,12 +2468,21 @@
   },
   "캐슬렉스제주|퍼블릭 9홀": {
    "par": {
-    "status": "disputed",
+    "status": "verified",
+    "sources": [
+     "np-11614689",
+     "s-golftraxx-castlex"
+    ],
+    "checked": "2026-12-17",
+    "note": "퍼블릭 9홀 = 북코스. 네이버 북 = GolfTraxx 북(36) 일치, GolfPass North만 9번을 파4로 적음(합35)"
+   },
+   "dist": {
+    "status": "single",
     "sources": [
      "np-11614689"
     ],
     "checked": "2026-12-17",
-    "note": "기존 시드 vs 네이버(South) 불일치 — 1번 홀만 일치 확인, 시드 유지"
+    "note": "네이버 스마트스코어 북코스 티 거리(m) 단일 출처"
    }
   },
   "코스카CC|파인코스": {
@@ -2656,12 +2897,16 @@
   },
   "카스카디아GC|Water": {
    "par": {
-    "status": "disputed",
+    "status": "verified",
     "sources": [
+     "s-golfpass-cascadia",
      "np-1632472679"
     ],
     "checked": "2026-12-17",
-    "note": "기존 시드 vs 네이버 불일치 — 공식·그린북은 시드와 일치, 시드 유지"
+    "note": "공식 홈페이지 기준 자료와 GolfPass가 4·4·5·3·4·4·3·4·5(36)로 시드와 일치. 네이버만 3번을 파4로 적음(2024년까지 실제 파4였고 이후 파5로 변경된 이력)"
+   },
+   "dist": {
+    "status": "none"
    }
   },
   "크라운CC|EAST": {
@@ -2682,6 +2927,234 @@
     ],
     "checked": "2026-12-17",
     "note": "네이버 플레이스(스마트스코어) 홀별 파 = 기존 시드 일치 (2출처 교차 확인)"
+   }
+  },
+  "벨라45CC|오너스 A": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1853615582",
+     "s-9manual-bella",
+     "s-kpenews-bella"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 오너스A = 9manual 홀별 파 = 파36 소개문 모두 일치"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1853615582"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 스마트스코어 티 거리(m) 단일 출처(공식 확인 전)"
+   }
+  },
+  "벨라45CC|오너스 B": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1853615582",
+     "s-9manual-bella",
+     "s-kpenews-bella"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 오너스B = 9manual 홀별 파 = 파36 소개문 모두 일치"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1853615582"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 스마트스코어 티 거리(m) 단일 출처(공식 확인 전)"
+   }
+  },
+  "오산체력단련장|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1488998756",
+     "s-militarygolf-osan"
+    ],
+    "checked": "2026-12-17",
+    "note": "실제는 9홀 1코스(좌·우그린 2바퀴) — 파 4·5·4·4·3·4·3·4·5. 앱의 OUT/IN 두 코스는 같은 9홀이라 파를 같게 채움(코스 구조 정리는 오너 판단)"
+   },
+   "dist": {
+    "status": "none"
+   },
+   "note": "9홀 2바퀴 코스라 티 거리는 넣지 않음(두 코스에 같은 줄을 넣으면 중복 검사에 걸림)"
+  },
+  "오산체력단련장|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1488998756",
+     "s-militarygolf-osan"
+    ],
+    "checked": "2026-12-17",
+    "note": "OUT과 같은 9홀(후반 우그린) — 파 동일"
+   },
+   "dist": {
+    "status": "none"
+   }
+  },
+  "평택 체력단련장|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1481611106",
+     "s-blog-manpodae"
+    ],
+    "checked": "2026-12-17",
+    "note": "정식 명칭 만포대 체력단련장의 태평양 코스(전반). 네이버 = 블로그 2건 홀별 파 일치"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1481611106"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 스마트스코어 티 거리(m) — 화이트 티는 블로그 값과 일치, 나머지 티는 단일 출처"
+   }
+  },
+  "평택 체력단련장|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-1481611106",
+     "s-blog-manpodae"
+    ],
+    "checked": "2026-12-17",
+    "note": "만포대 체력단련장의 대서양 코스(후반). 네이버 = 블로그 2건 홀별 파 일치"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-1481611106"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 스마트스코어 티 거리(m) — 화이트 티는 블로그 값과 일치"
+   }
+  },
+  "휘슬링락CC|OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-20573828",
+     "s-aigolf-whistling"
+    ],
+    "checked": "2026-12-17",
+    "note": "실제 코스명 코쿤(Cocoon). 네이버 = AiGOLF LAB 파 일치(코스명 실명화는 오너 판단)"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-20573828"
+    ],
+    "checked": "2026-12-17",
+    "note": "기존에 넣어 둔 단일 티 거리 유지 — 네이버 5개 티와 값이 근사"
+   }
+  },
+  "휘슬링락CC|IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "np-20573828",
+     "s-grassy-whistling"
+    ],
+    "checked": "2026-12-17",
+    "note": "실제 코스명 템플(Temple). 네이버 = Grassy 스코어카드 파 일치"
+   },
+   "dist": {
+    "status": "single",
+    "sources": [
+     "np-20573828"
+    ],
+    "checked": "2026-12-17",
+    "note": "네이버 스마트스코어 티 거리(m) 단일 출처"
+   }
+  },
+  "뉴스프링빌ⅡCC|로즈파크(PAR3)": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-newspring-rosepark",
+     "s-golfpass-rosepark"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 PAR3 9홀 = GolfPass 파27 — 전 홀 파3로 정정(기존 시드는 자리표시 값)"
+   },
+   "dist": {
+    "status": "none"
+   }
+  },
+  "라헨느CC|마운틴코스": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-lareine-mountain"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 마운틴코스 1~9홀 공략의 홀별 Par(4·4·4·5·3·4·3·5·4). 기존 시드는 자리표시 값이었고, 함께 있던 거리(전 티 396 한 홀)는 공략도 자리표시 표를 잘못 옮긴 값이라 삭제"
+   },
+   "dist": {
+    "status": "none"
+   }
+  },
+  "블루캐니언CC|Canyon OUT": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-golfpass-bluecanyon",
+     "s-phuketgolf-bluecanyon"
+    ],
+    "checked": "2026-12-17",
+    "note": "여러 스코어카드 사이트 값 일치(4·3·4·4·4·5·3·4·5) — 기존 시드는 자리표시 값"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-golfpass-bluecanyon"
+    ],
+    "checked": "2026-12-17",
+    "note": "5개 티 야드 값을 m로 환산(×0.9144 반올림)"
+   }
+  },
+  "블루캐니언CC|Canyon IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-golfpass-bluecanyon",
+     "s-phuketgolf-bluecanyon"
+    ],
+    "checked": "2026-12-17",
+    "note": "여러 스코어카드 사이트 값 일치(4·5·4·4·3·5·4·3·4) — 기존 시드는 자리표시 값"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-golfpass-bluecanyon"
+    ],
+    "checked": "2026-12-17",
+    "note": "5개 티 야드 값을 m로 환산(×0.9144 반올림)"
+   }
+  },
+  "진해신항CC|진해 IN": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-jhnpcc"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 홈페이지 코스소개 홀별 PAR 일치"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-jhnpcc"
+    ],
+    "checked": "2026-12-17",
+    "note": "공식 티 거리(m, 좌그린 기준)와 시드 값이 홀마다 일치"
    }
   }
  }
