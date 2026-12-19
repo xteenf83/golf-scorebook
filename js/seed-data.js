@@ -56,7 +56,7 @@ const SEED_REMOVED = [
  ["코스모스링스","OUT",[4,4,5,4,3,4,3,5,4]],
  ["코스모스링스","IN",[4,4,4,5,3,4,4,3,5]],
 ];
-const APP_VERSION = "v143";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
+const APP_VERSION = "v144";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
 const DEFAULT_COURSES = [
  {"club":"서원힐스CC","name":"웨스트","pars":[5,4,4,3,4,4,3,5,4],"dist":{
    "Black":[515,425,378,165,367,316,170,565,343],
