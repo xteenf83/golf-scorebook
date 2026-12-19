@@ -82,7 +82,7 @@ function importRound(x){
 }
 // 가져오는 라운드의 전반·후반 코스 중 홀별 파 9개가 모두 있는 코스만 골라냄 (front.pars 또는 holes[].par에서)
 function importCourses(x,club){
-  const out=[], okPar=v=>Number.isInteger(v)&&v>=3&&v<=6;
+  const out=[], okPar=v=>Number.isInteger(v)&&v>=3&&v<=7;
   [["front",0],["back",9]].forEach(([half,off])=>{
     const h=x&&x[half]; if(!h||typeof h!=="object") return;
     const name=String(h.course||"").trim(); if(!name) return;

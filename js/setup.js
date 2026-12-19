@@ -16,7 +16,7 @@ function clubCourses(club){   // 이 골프장의 내 코스 + 내 코스에 없
 async function ownCourse(id){   // 고른 코스를 내 코스로 (기본 코스면 이때 복사). 없으면 null
   const c=pickCourse(id); if(!c||!c.id.startsWith(SEED_ID)) return c||null;
   const ex=courses.find(x=>x.club===c.club&&x.name===c.name); if(ex) return ex;
-  const body={club:c.club,name:c.name,pars:[...c.pars],...(c.dist?{dist:clone(c.dist)}:{}),...(c.unverified?{unverified:true}:{}),createdAt:Date.now()};
+  const body={club:c.club,name:c.name,pars:[...c.pars],...(c.dist?{dist:clone(c.dist)}:{}),...(c.unverified?{unverified:true}:{}),src:"seed",createdAt:Date.now()};
   const ref=await ccol.add(body); const nc={id:ref.id,...body,pars:[...c.pars]}; courses.push(nc); return nc;
 }
 function fillClubList(){$("clubList").innerHTML=[...new Set([...clubs(),...DEFAULT_COURSES.map(d=>d.club)])].sort().map(c=>`<option value="${esc(c)}">`).join("")}
@@ -40,7 +40,7 @@ function updSetupInfo(){
   updGhostNote();
   const unv=(setupHoles===18?[$("sFront").value,$("sBack").value]:[$("sFront").value]).map(pickCourse).filter(c=>c&&c.unverified);
   if($("sDate").value>today()){ if(club) $("setupInfo").textContent="" }   // 일정은 설명 없이
-  else if(club&&!isNew&&unv.length) $("setupInfo").textContent=`⚠ ${[...new Set(unv.map(c=>c.name))].join(", ")} 코스는 홀별 파가 아직 확인되지 않았어요. 티잉그라운드 안내판과 다르면 코스 탭에서 수정해 주세요. 한 번 완주하면 확인된 코스로 바뀝니다.`;
+  else if(club&&!isNew&&unv.length) $("setupInfo").textContent=`⚠ ${[...new Set(unv.map(c=>c.name))].join(", ")} 코스는 홀별 파가 아직 확인되지 않았어요. 티잉그라운드 안내판과 다르면 코스 탭에서 수정해 주세요. 공식 자료로 확인되면 다음 업데이트에서 풀립니다.`;
 }
 $("sTee").addEventListener("change",()=>{ $("sTee").dataset.touched="1" });   // 직접 고른 티는 코스를 바꿔도 유지
 let setupMode="hole", setupHoles=18;

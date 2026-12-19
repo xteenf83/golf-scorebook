@@ -192,11 +192,11 @@ $("cdCourses").onclick=e=>{
     return rerender(); }
   const b=e.target.closest("button[data-i]"); if(!b||!parEdit) return;
   if(b.closest("[data-cid]").dataset.cid!==parEdit.cid) return;
-  const i=+b.dataset.i; parEdit.pars[i]=parEdit.pars[i]===5?3:parEdit.pars[i]+1; rerender()};
+  const i=+b.dataset.i; parEdit.pars[i]=parEdit.pars[i]>=7?3:parEdit.pars[i]+1; rerender()};
 $("cAdd").onclick=async()=>{
   const club=$("cClub").value.trim(), name=$("cName").value.trim();
   if(!club||!name){$("courseMsg").textContent="골프장과 코스 이름을 입력하세요.";return}
   if(courses.some(c=>c.club===club&&c.name===name)){$("courseMsg").textContent="이미 있는 코스입니다.";return}
-  await ccol.add({club,name,pars:[...DEFAULT_PARS],createdAt:Date.now()});
+  await ccol.add({club,name,pars:[...DEFAULT_PARS],src:"user",createdAt:Date.now()});
   $("cName").value=""; $("courseMsg").textContent=`${club} ${name} 코스를 추가했습니다. 홀을 탭해 파를 맞춰 주세요.`;
 };

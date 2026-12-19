@@ -154,7 +154,7 @@ function goNext(){
     if(!goNext.confirm){goNext.confirm=true;return}}
   goNext.confirm=false;
   cur.holes.forEach(x=>x.done=true); cur.status="done"; flush();
-  [cur.front&&cur.front.courseId,cur.back&&cur.back.courseId].filter(Boolean).forEach(cid=>{const c=courses.find(x=>x.id===cid); if(c&&c.unverified&&ccol){c.unverified=false; ccol.doc(cid).update({unverified:false}).catch(()=>{})}});
+  // 완주해도 '확인 필요'(unverified)는 풀지 않는다 — 홀별 파가 공식 자료로 확인될 때만 기본 코스에서 푼다
   const id=cur.id; setTimeout(()=>openRound(id,true),50);
 }
 $("nextBtn").onclick=()=>{ if(cur.status==="done"){ if(hole<lastHole()){hole++;flush();renderPlay();scrollTop()} } else goNext(); };

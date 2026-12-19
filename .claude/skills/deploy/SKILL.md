@@ -17,7 +17,10 @@ description: 골프 스코어북 앱을 배포한다(버전 올리기 → 점검
 
 ## 2. 점검 (실패하면 배포하지 않는다)
 ```sh
+node tools/course-check.mjs        # "형식 이상 없음" — "오류:" 줄이 하나라도 있으면 배포하지 않는다
+node tools/course-check.mjs --self-test   # "자체 시험 모두 통과" (점검 규칙이 실제로 도는지)
 node tools/flow-test.mjs      # "모두 통과"
+node tools/seed-sync-test.mjs  # "seedCourses 점검 모두 통과" (시드 동기화·파6·7 계산)
 node tools/calc-check.mjs     # "모두 일치"
 node tools/shot.mjs <스크래치폴더>/shots --only=<바꾼 화면>   # 오류·가로 넘침 메시지가 없어야 함
 node tools/dead-code.mjs      # "안 쓰는 코드 없음" (이번에 바꾸며 남은 옛 코드가 있으면 지우고 배포)
