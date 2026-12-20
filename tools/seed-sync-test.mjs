@@ -34,6 +34,9 @@ const courses = [
   { id: "c17", club: "태기산CC", name: "IN", pars: [4, 4, 3, 4, 5, 3, 4, 5, 4], createdAt: 1 },
   { id: "c18", club: "한양파인CC", name: "IN", pars: [4, 4, 5, 3, 4, 3, 4, 4, 5], createdAt: 1 },
   { id: "c19", club: "한양파인CC", name: "OUT", pars: [4, 3, 4, 3, 4, 4, 3, 5, 4], createdAt: 1 },
+  // 2026-12-20 오너 확인: 라헨느CC 마운틴코스·설해원CC 더 레전드 코스 OUT 제외
+  { id: "c20", club: "라헨느CC", name: "마운틴코스", pars: [4, 4, 4, 5, 3, 4, 3, 5, 4], createdAt: 1 },
+  { id: "c21", club: "설해원CC", name: "더 레전드 코스 OUT", pars: [5, 5, 3, 4, 4, 4, 3, 4, 4], createdAt: 1 },
 ];
 const rounds = [
   { id: "r1", date: "2026-10-01", club: "통도파인이스트CC", front: { courseId: "c2", course: "OUT", pars: [5, 4, 3, 4, 5, 4, 3, 4, 4] }, back: null,
@@ -69,6 +72,8 @@ ok(byId.c16 && byId.c16.club === "코브스윙GC" && byId.c16.name === "코브",
 ok(byId.c17 && byId.c17.club === "휘닉스 평창" && byId.c17.name === "Lake", "태기산CC IN → 휘닉스 평창 Lake");
 ok(!byId.c18, "한양파인 IN(같은 9홀 중복) 제거");
 ok(byId.c19 && byId.c19.name === "OUT" && byId.c19.pars.join() === "4,4,5,3,4,3,4,4,5", "한양파인 OUT은 공식 파로 맞춤");
+ok(!byId.c20, "라헨느CC 마운틴코스(추가 9홀) 제외");
+ok(!byId.c21, "설해원CC 더 레전드 코스 OUT 제외");
 const r1 = data.find(([k]) => k === "users/u1/rounds/r1")[1];
 ok(r1 && r1.front.course === "OUT" && r1.front.pars.join() === "5,4,3,4,5,4,3,4,4" && r1.holes.length === 9, "라운드 기록 보존");
 ok(p.errs.length === 0, "오류 없음 " + p.errs.join(" | "));
