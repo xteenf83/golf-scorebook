@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "note": "항목이 없으면 미확인이다. 파·거리 검증 상태를 따로 적는다. verified=공식·복수 출처로 확인, single=한 출처, disputed=출처끼리 다름, suspect=틀린 값이 섞인 것이 확인됨, none=거리 없음. 2026-12-17 오너 확정 정리 반영: 코스 이름을 실제 코스명으로(휘슬링락 코쿤·템플, 만포대 태평양·대서양, 진해신항 신항 IN·OUT, 동강·영월, 클럽나인브릿지 Creek·Highland, 알펜시아700 ALPS·ASIA, 코브스윙 코브·스윙), 같은 코스가 두 이름이던 것 통합(오산·글렌로스·한양파인·태기산CC·참밸리CC), 운영 종료한 코스모스링스 삭제. 2026-12-20 오너 확인 5건: 태기산 나인 CC 제외 유지, 라헨느CC 마운틴코스·설해원CC 더 레전드 코스 OUT 제외, 냉천CC OUT 네이버 기준 유지, 휘슬링락CC 클라우드 추가.",
  "sources": {
   "s-gc1": {
@@ -835,6 +835,34 @@
    "url": "https://www.ninebridges.co.kr/eng/course/highland_course.asp?1",
    "seen": "2026-12-17",
    "note": "홀별 파 + 홀당 거리 1개(티 이름 미표기). Creek 2번 홀은 원문이 1번과 겹쳐 파·거리를 비움"
+  },
+  "s-kokusaigolf-web": {
+   "type": "official-web",
+   "supplier": "鹿児島国際ゴルフ倶楽部 공식 홈페이지",
+   "url": "https://www.kokusaigolf.com/course.html",
+   "seen": "2026-12-21",
+   "note": "OUT·IN 홀별 파·HDCP, 2그린(BENT·KORAI)×5티(BT·CT·FT·GT·LT) 거리(yard). course_out.html·course_in.html 홀별 표도 같음"
+  },
+  "s-gdo-kokusai": {
+   "type": "secondary-2",
+   "supplier": "GDO 골프장 예약 코스 정보",
+   "url": "https://reserve.golfdigest.co.jp/golf-course/971104/course-info/",
+   "seen": "2026-12-21",
+   "note": "OUT·IN 홀별 파·BT·CT·FT·GT·LT 거리(yard) — 공식 BENT 값과 홀마다 일치(HDCP만 일부 다름)"
+  },
+  "s-gora-kokusai": {
+   "type": "secondary-2",
+   "supplier": "라쿠텐 GORA 코스 정보",
+   "url": "https://booking.gora.golf.rakuten.co.jp/guide/course_info/disp/c_id/460010/",
+   "seen": "2026-12-21",
+   "note": "OUT·IN 홀별 파·バック/レギュラー/フロント/レディース 거리(yard) — 공식 KORAI 값과 홀마다 일치"
+  },
+  "s-golfpass-kokusai": {
+   "type": "scorecard-site",
+   "supplier": "GolfPass Kagoshima Kokusai 스코어카드",
+   "url": "https://www.golfpass.com/travel-advisor/courses/41776-kagoshima-kokusai-golf-club/scorecard-and-layout",
+   "seen": "2026-12-21",
+   "note": "BENT 그린 Back·Compe·Front·Gold·Ladies 스코어카드 — 공식 BENT와 홀마다 일치"
   }
  },
  "courses": {
@@ -3204,6 +3232,56 @@
     "checked": "2026-12-17",
     "note": "공식 영문 홀 페이지의 홀당 거리 1개(티 이름 미표기)와 홀마다 일치"
    }
+  },
+  "가고시마국제CC|아웃": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-kokusaigolf-web",
+     "s-gdo-kokusai",
+     "s-gora-kokusai",
+     "s-golfpass-kokusai"
+    ],
+    "checked": "2026-12-21",
+    "note": "공식 홈페이지 = GDO = GORA = GolfPass 모두 4·4·3·4·5·3·4·5·4(파36)"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-kokusaigolf-web",
+     "s-gdo-kokusai",
+     "s-gora-kokusai",
+     "s-golfpass-kokusai"
+    ],
+    "checked": "2026-12-21",
+    "note": "벤트 5티(Back·Compe·Front·Gold·Ladies)=공식 홈페이지=GDO=GolfPass, 코라이 5티=공식 홈페이지=GORA 홀마다 일치. 거리(yard)×0.9144 반올림"
+   },
+   "note": "2026-12-21 추가 — 鹿児島国際ゴルフ倶楽部(가고시마 아이라시). 18홀 파72, 2그린(벤트·코라이)"
+  },
+  "가고시마국제CC|인": {
+   "par": {
+    "status": "verified",
+    "sources": [
+     "s-kokusaigolf-web",
+     "s-gdo-kokusai",
+     "s-gora-kokusai",
+     "s-golfpass-kokusai"
+    ],
+    "checked": "2026-12-21",
+    "note": "공식 홈페이지 = GDO = GORA = GolfPass 모두 5·4·3·4·4·3·4·4·5(파36)"
+   },
+   "dist": {
+    "status": "verified",
+    "sources": [
+     "s-kokusaigolf-web",
+     "s-gdo-kokusai",
+     "s-gora-kokusai",
+     "s-golfpass-kokusai"
+    ],
+    "checked": "2026-12-21",
+    "note": "벤트 5티(Back·Compe·Front·Gold·Ladies)=공식 홈페이지=GDO=GolfPass, 코라이 5티=공식 홈페이지=GORA 홀마다 일치. 거리(yard)×0.9144 반올림"
+   },
+   "note": "2026-12-21 추가 — 鹿児島国際ゴルフ倶楽部(가고시마 아이라시). 18홀 파72, 2그린(벤트·코라이)"
   }
  }
 }
