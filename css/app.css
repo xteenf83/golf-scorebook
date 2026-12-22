@@ -388,7 +388,7 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .periods button{height:56px;border-radius:14px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
 .periods button span{font-size:13.5px;font-weight:500;color:var(--t3)}
 .periods button b{font-size:13.5px;font-weight:700}
-.periods button.on{background:var(--fill)} .periods button.on span{font-weight:700;color:var(--t1)}
+.periods button.on{background:var(--brand-soft)} .periods button.on span{font-weight:700;color:var(--brand-text)}
 /* 밑줄 탭 */
 .utabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-bottom:1px solid var(--fill)}
 .utabs button{height:50px;border:0;border-radius:0;background:transparent;font-size:17px;font-weight:600;color:var(--t4)}
@@ -447,8 +447,9 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .tab svg .k{stroke:var(--card);stroke-width:2}
 .tab svg.on,.tab.on svg.off{display:none}
 .tab.on svg.on{display:block}
-.tab.on{color:var(--t1);font-weight:700;background:var(--glass-pill)}
-.fab{flex:none;width:68px;height:68px;border-radius:34px;padding:0;background:color-mix(in srgb,var(--brand) 72%,transparent);-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);color:#fff;display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(255,255,255,.4),inset 0 -4px 10px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.1),0 12px 18px rgba(14,154,90,.32);pointer-events:auto}
+.tab.on{color:var(--brand);font-weight:700;background:var(--brand-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 16%,transparent)}
+.tab.on svg{stroke-width:2.1}
+.fab{flex:none;width:68px;height:68px;border-radius:34px;padding:0;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(255,255,255,.34),inset 0 -4px 10px rgba(0,0,0,.16),0 2px 4px rgba(0,0,0,.12),0 14px 22px var(--seas-shadow,rgba(14,154,90,.32));pointer-events:auto}
 .fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .fab svg path.fill{fill:currentColor;stroke:none}
 /* 유리 가장자리 빛: 고른 흰 테두리 대신 위는 밝게 → 옆은 사라지고 → 아래는 은은하게 (빛이 위에서 들어오는 느낌) */
@@ -460,7 +461,7 @@ input,select,textarea,.panel input,.panel select{font-size:16px;background:var(-
 .bottomnav .pill,.bottomnav .memobtn{position:relative;-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%);box-shadow:var(--glass-edge),var(--glass-shadow)}
 .bottomnav .pill.gray,.bottomnav .memobtn{background:var(--glass);color:var(--t1)}
 .bottomnav .pill.soft{background:var(--glass);color:var(--brand-text)}
-.bottomnav .pill.solid{background:color-mix(in srgb,var(--brand) 72%,transparent);box-shadow:inset 0 2px 6px rgba(255,255,255,.4),inset 0 -4px 10px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.1),0 12px 18px rgba(14,154,90,.32)}
+.bottomnav .pill.solid{background:var(--brand);box-shadow:inset 0 2px 6px rgba(255,255,255,.34),inset 0 -4px 10px rgba(0,0,0,.16),0 2px 4px rgba(0,0,0,.12),0 12px 18px var(--seas-shadow,rgba(14,154,90,.32))}
 .bottomnav .memobtn.has{background:color-mix(in srgb,var(--notice-bg) 70%,transparent)}
 .bottomnav .pill::before,.bottomnav .memobtn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--glass-rim);pointer-events:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -871,7 +872,7 @@ details.more>.screen{margin-top:12px}
 .splash::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,0) 45%,rgba(4,20,10,.82) 100%)}
 .sp-main,.sp-load{position:absolute;left:28px;right:28px;z-index:1}
 .sp-main{bottom:calc(118px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
-.sp-icon{width:56px;height:56px;border-radius:17px;background:#0E9A5A;display:grid;place-items:center}
+.sp-icon{width:56px;height:56px;border-radius:17px;background:var(--brand);box-shadow:0 10px 24px var(--seas-shadow,rgba(14,154,90,.32));display:grid;place-items:center}
 .sp-icon svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 .sp-t{font-size:36px;font-weight:800;letter-spacing:-0.05em;line-height:1.15}
 .sp-s{font-size:15px;font-weight:500;opacity:.8;margin-top:10px}
@@ -1228,3 +1229,146 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
   -webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
 .dpcol::-webkit-scrollbar{display:none}
 .dpcol div{height:44px;line-height:44px;text-align:center;font-size:20px;font-weight:600;color:var(--t1);scroll-snap-align:center}
+
+/* ============================================================================
+   기능 이름: 4계절 자동 테마 (봄·여름·가을·겨울, 명절 제외)
+   날짜(3–5 봄 · 6–8 여름 · 9–11 가을 · 12–2 겨울)는 index.html <head> 스크립트와
+   js/seasonal-theme.js 가 html[data-season] 에 넣는다. 아래는 그 값에 따라
+   바탕·포인트색·사진 스크림·시즌 배지를 갈아입히는 규칙이다.
+   기간 버튼(.periods button.on)·아래 탭(.tab.on)·FAB(.fab)·하단 버튼(.bottomnav .pill.solid)·
+   스플래시 아이콘(.sp-icon)은 위쪽 원래 규칙을 var(--brand)·var(--brand-soft)로 바꿔 두었다(중복 규칙 없음).
+   사진은 images/season/{hero,splash,insights,badges,courses}-{계절}.jpg (js/seasonal-theme.js 가 교체)
+   ============================================================================ */
+/* ---------- 1) 색 토큰 (라이트) ---------- */
+:root[data-season="spring"]{        /* 봄 · 벚꽃 : 벚꽃 핑크 포인트 */
+  --bg:#FDF3F6; --fill:#FAEBF0; --fill2:#FFF8FA; --line:#F3DCE4; --line2:#E8C3D0;
+  --brand:#C23B6B; --brand-text:#A5325B; --brand-soft:#FBE4EC;
+  --seas:#E06A92; --seas-deep:#A5325B; --seas-soft:#FBE7EE; --seas-ink:#FFE3EC;
+  --seas-wash-top:#FBE0EA; --seas-shadow:rgba(194,59,107,.36);
+  --seas-head-wash:linear-gradient(135deg,rgba(255,205,222,.34) 0%,rgba(194,59,107,.10) 44%,rgba(194,59,107,0) 72%);
+  --splash-bg:#2B0F1C; --splash-top:rgba(43,15,28,.72); --splash-mid:rgba(43,15,28,.18); --splash-bot:rgba(28,8,17,.94);
+  --hero-pos:50% 62%;
+}
+:root[data-season="summer"]{        /* 여름 · 청량 : 깊은 청록 포인트 */
+  --bg:#EEF7FA; --fill:#E2F0F5; --fill2:#F6FBFC; --line:#D2E5EC; --line2:#B7D6E0;
+  --brand:#067A8C; --brand-text:#056270; --brand-soft:#DCF0F5;
+  --seas:#2AA3B8; --seas-deep:#056877; --seas-soft:#DCF1F6; --seas-ink:#D6F4FA;
+  --seas-wash-top:#D8EEF5; --seas-shadow:rgba(6,122,140,.36);
+  --seas-head-wash:linear-gradient(135deg,rgba(154,224,240,.26) 0%,rgba(6,122,140,.10) 44%,rgba(6,122,140,0) 72%);
+  --splash-bg:#04252E; --splash-top:rgba(4,37,46,.66); --splash-mid:rgba(4,37,46,.14); --splash-bot:rgba(3,26,34,.94);
+  --hero-pos:50% 68%;
+}
+:root[data-season="autumn"]{        /* 가을 · 단풍 : 번트 오렌지 포인트 */
+  --bg:#FBF2EA; --fill:#F5E7DA; --fill2:#FDF8F3; --line:#EEDBC9; --line2:#DFC4AB;
+  --brand:#B84314; --brand-text:#9C3911; --brand-soft:#F9E2D5;
+  --seas:#DE7A3A; --seas-deep:#9C3911; --seas-soft:#FBE6D8; --seas-ink:#FFE2C6;
+  --seas-wash-top:#F8E3D0; --seas-shadow:rgba(184,67,20,.36);
+  --seas-head-wash:linear-gradient(135deg,rgba(255,196,140,.30) 0%,rgba(184,67,20,.10) 44%,rgba(184,67,20,0) 72%);
+  --splash-bg:#2A1206; --splash-top:rgba(42,18,6,.66); --splash-mid:rgba(42,18,6,.14); --splash-bot:rgba(26,10,3,.94);
+  --hero-pos:50% 40%;
+}
+:root[data-season="winter"]{        /* 겨울 · 설경 : 아이스 스틸 블루 포인트 */
+  --bg:#EDF2F7; --fill:#E1E9F0; --fill2:#F6F9FC; --line:#D3DEE9; --line2:#B9CADA;
+  --brand:#23577A; --brand-text:#1E4A68; --brand-soft:#DFEAF3;
+  --seas:#6E9FC0; --seas-deep:#1E4A68; --seas-soft:#E2EDF6; --seas-ink:#DDEEFB;
+  --seas-wash-top:#DCE8F3; --seas-shadow:rgba(35,87,122,.36);
+  --seas-head-wash:linear-gradient(135deg,rgba(190,222,245,.30) 0%,rgba(35,87,122,.10) 44%,rgba(35,87,122,0) 72%);
+  --splash-bg:#0A1E30; --splash-top:rgba(10,30,48,.70); --splash-mid:rgba(10,30,48,.14); --splash-bot:rgba(6,18,30,.94);
+  --hero-pos:50% 66%;
+}
+
+/* ---------- 2) 색 토큰 (다크, 앱 설정 따름) ---------- */
+@media (prefers-color-scheme:dark){
+  :root[data-season="spring"]:not([data-theme="light"]){
+    --bg:#151015; --card:#201921; --fill:#2C222C; --fill2:#271F27; --line:#392C38; --line2:#4C3B4A;
+    --brand-soft:rgba(194,59,107,.20); --brand-text:#F09DB8;
+    --seas:#E887AA; --seas-deep:#F4B4C8; --seas-soft:rgba(194,59,107,.20); --seas-ink:#FFD9E4;
+    --seas-wash-top:#221822; --seas-shadow:rgba(194,59,107,.30); color-scheme:dark;
+  }
+  :root[data-season="summer"]:not([data-theme="light"]){
+    --bg:#0B1518; --card:#142126; --fill:#1C2C32; --fill2:#18262B; --line:#22363E; --line2:#2E4852;
+    --brand-soft:rgba(6,122,140,.22); --brand-text:#5FC3D2;
+    --seas:#4FB6C8; --seas-deep:#8FE0EC; --seas-soft:rgba(6,122,140,.22); --seas-ink:#CFF3FA;
+    --seas-wash-top:#0F2228; --seas-shadow:rgba(6,122,140,.30); color-scheme:dark;
+  }
+  :root[data-season="autumn"]:not([data-theme="light"]){
+    --bg:#15100C; --card:#211913; --fill:#2D2219; --fill2:#271E16; --line:#392C20; --line2:#4C3A2A;
+    --brand-soft:rgba(184,67,20,.22); --brand-text:#F09B6A;
+    --seas:#E88A4E; --seas-deep:#F6BC8F; --seas-soft:rgba(184,67,20,.22); --seas-ink:#FFDFC4;
+    --seas-wash-top:#241811; --seas-shadow:rgba(184,67,20,.30); color-scheme:dark;
+  }
+  :root[data-season="winter"]:not([data-theme="light"]){
+    --bg:#0C1218; --card:#151E26; --fill:#1D2934; --fill2:#1A252F; --line:#25333F; --line2:#334656;
+    --brand-soft:rgba(35,87,122,.24); --brand-text:#86BBDD;
+    --seas:#7FAFCE; --seas-deep:#B6D8EE; --seas-soft:rgba(35,87,122,.24); --seas-ink:#D9ECFA;
+    --seas-wash-top:#14202C; --seas-shadow:rgba(35,87,122,.30); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"][data-season="spring"]{
+  --bg:#151015; --card:#201921; --fill:#2C222C; --fill2:#271F27; --line:#392C38; --line2:#4C3B4A;
+  --brand-soft:rgba(194,59,107,.20); --brand-text:#F09DB8;
+  --seas:#E887AA; --seas-deep:#F4B4C8; --seas-soft:rgba(194,59,107,.20); --seas-ink:#FFD9E4;
+  --seas-wash-top:#221822; --seas-shadow:rgba(194,59,107,.30); color-scheme:dark;
+}
+:root[data-theme="dark"][data-season="summer"]{
+  --bg:#0B1518; --card:#142126; --fill:#1C2C32; --fill2:#18262B; --line:#22363E; --line2:#2E4852;
+  --brand-soft:rgba(6,122,140,.22); --brand-text:#5FC3D2;
+  --seas:#4FB6C8; --seas-deep:#8FE0EC; --seas-soft:rgba(6,122,140,.22); --seas-ink:#CFF3FA;
+  --seas-wash-top:#0F2228; --seas-shadow:rgba(6,122,140,.30); color-scheme:dark;
+}
+:root[data-theme="dark"][data-season="autumn"]{
+  --bg:#15100C; --card:#211913; --fill:#2D2219; --fill2:#271E16; --line:#392C20; --line2:#4C3A2A;
+  --brand-soft:rgba(184,67,20,.22); --brand-text:#F09B6A;
+  --seas:#E88A4E; --seas-deep:#F6BC8F; --seas-soft:rgba(184,67,20,.22); --seas-ink:#FFDFC4;
+  --seas-wash-top:#241811; --seas-shadow:rgba(184,67,20,.30); color-scheme:dark;
+}
+:root[data-theme="dark"][data-season="winter"]{
+  --bg:#0C1218; --card:#151E26; --fill:#1D2934; --fill2:#1A252F; --line:#25333F; --line2:#334656;
+  --brand-soft:rgba(35,87,122,.24); --brand-text:#86BBDD;
+  --seas:#7FAFCE; --seas-deep:#B6D8EE; --seas-soft:rgba(35,87,122,.24); --seas-ink:#D9ECFA;
+  --seas-wash-top:#14202C; --seas-shadow:rgba(35,87,122,.30); color-scheme:dark;
+}
+
+/* ---------- 3) 화면에 입히는 계절 레이어 ---------- */
+/* 화면 맨 위 계절 기운 → 아래로 앱 바탕색 (background-color도 --bg로 남긴다: 상태 표시줄 색) */
+html[data-season] #scroller{background-color:var(--bg);background-image:linear-gradient(180deg,var(--seas-wash-top) 0,var(--bg) 440px)}
+
+/* 홈 머리 사진: 계절 사진 위 좌하단 어두운 스크림 + 은은한 계절 기운 → 흰 제목이 또렷하게 */
+html[data-season] #homeHead{background:var(--splash-bg)}
+html[data-season] #homeHead img{object-position:var(--hero-pos)}
+html[data-season] #homeHead::after{background:
+  linear-gradient(90deg,rgba(0,0,0,.48) 0%,rgba(0,0,0,.22) 50%,rgba(0,0,0,0) 82%),
+  linear-gradient(180deg,rgba(0,0,0,.12) 0%,rgba(0,0,0,.04) 18%,rgba(0,0,0,.46) 50%,rgba(0,0,0,.86) 100%)}
+/* 분석·배지·코스 머리(얇은 사진 띠): 눈·하늘처럼 밝은 계절 사진에서도 흰 제목 대비 4.5:1 이상 — 왼쪽 스크림을 더 진하게 */
+html[data-season] #scrStats .phead::after,
+html[data-season] #scrBadges .phead::after,
+html[data-season] #scrCourses .phead::after{background:
+  linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.66) 22%,rgba(0,0,0,.38) 48%,rgba(0,0,0,.10) 80%,rgba(0,0,0,0) 100%),
+  linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(0,0,0,.02) 55%,rgba(0,0,0,.20) 100%)}
+html[data-season] .season-wash{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--seas-head-wash);mix-blend-mode:soft-light}
+html[data-season] .season-chip{position:absolute;top:12px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 10px;border-radius:15px;
+  background:rgba(12,16,20,.60);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.20);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+html[data-season] .season-chip i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--seas);box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+html[data-season] .season-chip svg{width:14px;height:14px;flex:none;color:var(--seas-ink)}
+
+
+
+/* 평균 카드는 계절 그림자 한 겹 */
+html[data-season] .avgcard{box-shadow:0 14px 30px -24px var(--seas-shadow)}
+
+/* 시작 화면: 계절 사진 + 위아래 색 기운 + 좌측 어두운 스크림 */
+html[data-season] .splash{background:var(--splash-bg)}
+html[data-season] .splash img{object-position:var(--hero-pos)}
+html[data-season] .splash::before{background:linear-gradient(180deg,var(--splash-top) 0%,var(--splash-mid) 32%,rgba(0,0,0,0) 62%)}
+html[data-season] .splash::after{background:
+  linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.12) 52%,rgba(0,0,0,0) 82%),
+  linear-gradient(180deg,rgba(0,0,0,.04) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.50) 52%,var(--splash-bot) 88%)}
+html[data-season] .sp-season{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:15px;white-space:nowrap;flex:none;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1;color:var(--seas-ink);
+  background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+html[data-season] .sp-season svg{width:14px;height:14px;flex:none}
+html[data-season] .sp-season i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--seas-ink);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+html[data-season] .sp-greet{margin-top:12px;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--seas-ink)}
+html[data-season] .sp-greet + .sp-s{margin-top:8px}
+html[data-season] .sp-track i{background:var(--seas-ink)}
