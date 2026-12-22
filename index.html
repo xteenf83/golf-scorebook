@@ -26,6 +26,13 @@
   window.addEventListener("pageshow",sync);
 })();
 </script>
+<script>
+/* 4계절 자동 테마: 첫 페인트 전에 지금 달로 html[data-season]을 정한다 (3–5 봄 · 6–8 여름 · 9–11 가을 · 12–2 겨울, 명절 없음)
+   색은 css/app.css 끝 "4계절 자동 테마" 블록, 사진·시즌 배지는 js/seasonal-theme.js 가 맡는다 */
+(function(){ var m=new Date().getMonth()+1;
+  document.documentElement.dataset.season = m>=3&&m<=5?"spring":m>=6&&m<=8?"summer":m>=9&&m<=11?"autumn":"winter";
+})();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- default(불투명) 상태바: black-translucent는 iOS 26+ 홈 화면 앱에서 화면 아래가 상태바 높이만큼 비는 WebKit 버그가 있음 -->
@@ -48,7 +55,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/app.css?v=146">
+<link rel="stylesheet" href="css/app.css?v=147">
 </head>
 <body>
 <!-- 시작 화면: 기록을 불러오는 동안 (최소 0.8초), 사진을 못 불러오면 짙은 초록 단색 -->
@@ -190,7 +197,7 @@
 
   <!-- STATS (분석) -->
   <section class="screen" id="scrStats" hidden>
-    <div class="phead"><img src="images/insights-header-bunker.jpg" alt="" onerror="this.remove()"><div><h1>분석</h1></div></div>
+    <div class="phead" id="insightsHead"><img src="images/insights-header-bunker.jpg" alt="" onerror="this.remove()"><div><h1>분석</h1></div></div>
     <div class="pbar" id="rangeBar" role="group" aria-label="분석 기간">
       <button data-k="recent" aria-haspopup="menu"><span id="rRecent">최근 5라운드</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <button data-k="season" aria-haspopup="menu"><span id="rSeason">시즌</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -343,7 +350,7 @@
 
   <!-- BADGES -->
   <section class="screen" id="scrBadges" hidden>
-    <div class="phead"><img src="images/badges-header-night.jpg" alt="" onerror="this.remove()"><div><h1>배지</h1></div></div>
+    <div class="phead" id="badgesHead"><img src="images/badges-header-night.jpg" alt="" onerror="this.remove()"><div><h1>배지</h1></div></div>
     <div class="screen" id="badgeBox"></div>
   </section>
 
@@ -374,7 +381,7 @@
   <!-- COURSES -->
   <section class="screen" id="scrCourses" hidden>
     <div class="screen" id="courseListView">
-    <div class="phead"><img src="images/courses-header-fairways.jpg" alt="" onerror="this.remove()"><div><h1>코스</h1></div></div>
+    <div class="phead" id="coursesHead"><img src="images/courses-header-fairways.jpg" alt="" onerror="this.remove()"><div><h1>코스</h1></div></div>
     <section class="panel vmap" id="visitMap"></section>
     <section class="panel">
       <p class="note" style="margin-top:0">골프장을 누르면 코스별 홀 파를 확인하고 고칠 수 있습니다. <span id="reqCourseHint">찾는 골프장이 없으면 <button class="linkbtn acc" id="reqCourseLink" style="min-height:0;padding:0">추가 요청 ›</button></span></p>
@@ -419,22 +426,23 @@
 <div class="bdv" id="bdv" hidden></div>
 
 <!-- 스크립트: firebase.js가 먼저, 나머지는 적힌 순서대로 실행된다 (모두 같은 전역 공간을 함께 씀) -->
-<script type="module" src="js/firebase.js?v=146"></script>
-<script defer src="js/seed-data.js?v=146"></script>
-<script defer src="js/base.js?v=146"></script>
-<script defer src="js/datepick.js?v=146"></script>
-<script defer src="js/home.js?v=146"></script>
-<script defer src="js/stats.js?v=146"></script>
-<script defer src="js/setup.js?v=146"></script>
-<script defer src="js/lesson.js?v=146"></script>
-<script defer src="js/schedule.js?v=146"></script>
-<script defer src="js/weather.js?v=146"></script>
-<script defer src="js/play.js?v=146"></script>
-<script defer src="js/round.js?v=146"></script>
-<script defer src="js/courses.js?v=146"></script>
-<script defer src="js/backup.js?v=146"></script>
-<script defer src="js/fun.js?v=146"></script>
-<script defer src="js/share.js?v=146"></script>
-<script defer src="js/app.js?v=146"></script>
+<script type="module" src="js/firebase.js?v=147"></script>
+<script defer src="js/seed-data.js?v=147"></script>
+<script defer src="js/base.js?v=147"></script>
+<script defer src="js/datepick.js?v=147"></script>
+<script defer src="js/seasonal-theme.js?v=147"></script>
+<script defer src="js/home.js?v=147"></script>
+<script defer src="js/stats.js?v=147"></script>
+<script defer src="js/setup.js?v=147"></script>
+<script defer src="js/lesson.js?v=147"></script>
+<script defer src="js/schedule.js?v=147"></script>
+<script defer src="js/weather.js?v=147"></script>
+<script defer src="js/play.js?v=147"></script>
+<script defer src="js/round.js?v=147"></script>
+<script defer src="js/courses.js?v=147"></script>
+<script defer src="js/backup.js?v=147"></script>
+<script defer src="js/fun.js?v=147"></script>
+<script defer src="js/share.js?v=147"></script>
+<script defer src="js/app.js?v=147"></script>
 </body>
 </html>

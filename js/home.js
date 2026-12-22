@@ -68,7 +68,7 @@ function renderHome(){
         $("resumeDelNo").onclick=()=>acts(false);
       } else $("resumeBtn").onclick=()=>openPlay(playing.id) };
     $("resumeBox").innerHTML=`<section class="panel live"><div class="lmain"><b>${at%9+1}번 홀 차례예요</b><small>${sub}</small><div id="resumeActs"></div></div>
-      <img src="images/home-live-aerial.jpg" alt="" onerror="this.style.visibility='hidden'"><button class="iconbtn more" id="resumeMore" aria-label="진행 중 라운드 메뉴 (삭제)"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></section>`;
+      <img src="${window.SeasonTheme?SeasonTheme.heroSrc():'images/home-live-aerial.jpg'}" alt="" onerror="this.style.visibility='hidden'"><button class="iconbtn more" id="resumeMore" aria-label="진행 중 라운드 메뉴 (삭제)"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></section>`;
     $("resumeMore").onclick=()=>acts(true);
     acts(false);
   } else if(liveLesson()){
@@ -76,7 +76,7 @@ function renderHome(){
     const x=liveLesson(), n=(lessonText(x).match(/\S.*$/gm)||[]).length;
     $("resumeBox").innerHTML=`<section class="panel live"><div class="lmain"><b>필드 레슨 중이에요</b><small>${esc([courseTxt(x,"·"),n?`메모 ${n}줄`:"아직 메모 없음"].filter(Boolean).join(" · "))}</small>
       <div id="resumeActs"><button class="outline" id="lessonResume">메모 이어 쓰기</button></div></div>
-      <img src="images/home-live-aerial.jpg" alt="" onerror="this.style.visibility='hidden'"></section>`;
+      <img src="${window.SeasonTheme?SeasonTheme.heroSrc():'images/home-live-aerial.jpg'}" alt="" onerror="this.style.visibility='hidden'"></section>`;
     $("lessonResume").onclick=()=>openLesson(x.id,"Home");
   } else $("resumeBox").innerHTML="";
   renderSched(); renderHero(); renderMissionNote();

@@ -2,11 +2,16 @@
 // 데이터(Firestore)와 로그인 요청은 건드리지 않습니다 — Firestore가 자체적으로 오프라인 저장을 합니다.
 // 베타(/beta/)는 같은 사이트 안이라 저장 공간을 함께 쓰므로 이름을 따로 두고, 서로의 저장본을 지우지 않는다
 const IS_BETA = self.registration.scope.includes("/beta/");
-const CACHE = (IS_BETA ? "beta-" : "") + "golf-scorebook-v146";
+const CACHE = (IS_BETA ? "beta-" : "") + "golf-scorebook-v147";
 const SHELL = ["./", "./index.html", "./firebase-config.js", "./manifest.webmanifest",
   "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png",
   "./images/splash-aerial-bunkers.jpg", "./images/home-live-aerial.jpg", "./images/insights-header-bunker.jpg", "./images/share-card-lush.jpg",
-  "./images/home-header-aerial.jpg", "./images/courses-header-fairways.jpg", "./images/badges-header-night.jpg", "./images/teeshot-lefty.jpg"];
+  "./images/home-header-aerial.jpg", "./images/courses-header-fairways.jpg", "./images/badges-header-night.jpg", "./images/teeshot-lefty.jpg",
+  // 4계절 자동 테마 사진(images/season/, js/seasonal-theme.js 가 계절에 맞는 것만 골라 씀) — 오프라인에서도 계절이 바뀌면 바로 쓴다
+  "./images/season/hero-spring.jpg", "./images/season/splash-spring.jpg", "./images/season/insights-spring.jpg", "./images/season/badges-spring.jpg", "./images/season/courses-spring.jpg",
+  "./images/season/hero-summer.jpg", "./images/season/splash-summer.jpg", "./images/season/insights-summer.jpg", "./images/season/badges-summer.jpg", "./images/season/courses-summer.jpg",
+  "./images/season/hero-autumn.jpg", "./images/season/splash-autumn.jpg", "./images/season/insights-autumn.jpg", "./images/season/badges-autumn.jpg", "./images/season/courses-autumn.jpg",
+  "./images/season/hero-winter.jpg", "./images/season/splash-winter.jpg", "./images/season/insights-winter.jpg", "./images/season/badges-winter.jpg", "./images/season/courses-winter.jpg"];
 // 글꼴 CSS도 설치 때 받아 둔다 (글자 조각 woff2는 처음 쓰일 때 저장)
 const FONT_CSS = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
 const CDN_HOSTS = ["www.gstatic.com", "cdn.jsdelivr.net"];
