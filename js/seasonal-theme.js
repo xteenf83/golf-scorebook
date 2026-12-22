@@ -6,7 +6,7 @@
        시작 화면 #splash · 로그인 카드 .logincard · 홈 머리 #homeHead · 홈 '진행 중 라운드' 카드(hero 와 같은 사진)
        분석 #insightsHead · 배지 #badgesHead · 코스 #coursesHead
      (index.html 의 사진 자리는 src 없이 비워 둔다 — 옛 초록 사진이 먼저 번쩍이지 않게. 이 파일이 계절 사진을 붙인다)
-   · 홈 머리 좌상단 시즌 배지(.season-chip) · 시작 화면 시즌 칩과 인사 한 줄(.sp-season/.sp-greet)
+   · 홈 머리 좌상단 시즌 배지(.season-chip). 시작 화면은 계절 사진만 바꾼다(v150: 시즌 칩·인사 한 줄 제거)
    첫 페인트 전 html[data-season] 은 index.html <head> 스크립트가 먼저 넣고,
    이 파일(defer)이 사진·장식을 붙인다. 자정을 넘겨 앱으로 돌아오면 다시 적용한다.
    사진을 못 받으면(오프라인 첫 방문 등) 기존 사진으로 되돌린다. 저장 형식은 건드리지 않는다. */
@@ -14,10 +14,10 @@
   const DIR = "images/season/";
 
   const TEXT = {
-    spring: { chip:"봄 · 벚꽃",   greet:"벚꽃 아래, 가벼운 오늘의 라운드" },
-    summer: { chip:"여름 · 청량", greet:"초록이 짙은 날, 시원한 한 라운드" },
-    autumn: { chip:"가을 · 단풍", greet:"단풍 든 필드, 깊어지는 한 라운드" },
-    winter: { chip:"겨울 · 설경", greet:"눈 덮인 필드, 조용한 한 라운드" }
+    spring: { chip:"봄 · 벚꽃" },
+    summer: { chip:"여름 · 청량" },
+    autumn: { chip:"가을 · 단풍" },
+    winter: { chip:"겨울 · 설경" }
   };
 
   /* 배지에 쓰는 작은 선 아이콘 */
@@ -90,18 +90,11 @@
     chip.innerHTML = ICON[c.season] + "<span>" + c.texts.chip + "</span>"; head.appendChild(chip);
   }
 
-  /* 시작 화면: 계절 사진 + 시즌 칩 + 인사 한 줄 */
+  /* 시작 화면: 계절 사진만 (v150부터 시즌 칩·인사 한 줄은 넣지 않는다) */
   function decorateSplash(el){
     const sp = el || document.getElementById("splash"); if(!sp) return;
     const c = cur && cur.season === seasonFor() ? cur : apply();
     swapImg(sp.querySelector("img"), SRC.splash(c.season));
-    sp.querySelectorAll(".sp-season,.sp-greet").forEach(e => e.remove());
-    const main = sp.querySelector(".sp-main"); if(!main) return;
-    const chip = document.createElement("span"); chip.className = "sp-season";
-    chip.innerHTML = ICON[c.season] + "<span>" + c.texts.chip + "</span>";
-    main.insertBefore(chip, main.firstChild);
-    const t = main.querySelector(".sp-t");
-    if(t){ const g = document.createElement("div"); g.className = "sp-greet"; g.textContent = c.texts.greet; t.after(g); }
   }
 
   /* 날짜가 바뀌었으면(자정을 넘겨 앱으로 돌아올 때 등) 다시 적용 */
