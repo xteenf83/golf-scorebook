@@ -2,6 +2,7 @@
 /* Layout: one phone-width column; screens (home / setup / play / round / courses) swap in place; play screen has a fixed bottom nav for one-handed input */
 /* 디자인 v3 토큰 (design/v3/HANDOFF.md 2장). 예전 이름(--paper, --ink …)은 새 토큰을 가리키는 별칭 */
 :root{
+  --safe-top:env(safe-area-inset-top,0px);
   --bg:#F2F4F6; --card:#FFFFFF; --fill:#F2F4F6; --fill2:#F7F8FA;
   --t1:#191F28; --t2:#4E5968; --t3:#6B7684; --t4:#8B95A1; --t5:#B0B8C1;
   --line:#E5E8EB; --line2:#D1D6DB;
@@ -197,11 +198,12 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .pars button.p5{background:var(--bg);border-color:var(--ink)}
 /* PWA: status bar area (black-translucent) + login */
 /* 문서 전체가 아니라 #scroller 안에서만 스크롤: iOS 홈 화면 앱에서 하단 고정 바가 바닥에서 뜨는 문제 방지 */
+html{background:var(--bg)}
 html,body{height:100%;overflow:hidden}
 body{margin:0}
-#scroller{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:env(safe-area-inset-top,0px)}
+#scroller{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding-top:var(--safe-top)}
 /* 맨 위에 고정된 단색 띠: iOS 26+ 홈 화면 앱이 화면 위쪽 가장자리를 흐리게 처리하는 것을 막음 */
-.statusbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 6px);background:var(--bg);z-index:20}
+.statusbar{position:fixed;top:0;left:0;right:0;height:calc(var(--safe-top) + 6px);background:var(--bg);z-index:20}
 .who{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .who button{padding:6px 10px;font-size:12px}
 .linkbtn{border:0;background:none;padding:6px 0;font-size:13px;font-weight:500;color:var(--muted);text-decoration:underline}
@@ -1330,8 +1332,15 @@ svg.ibars .trend{stroke:var(--t2);stroke-width:1.8;stroke-dasharray:6 5;stroke-l
 }
 
 /* ---------- 3) 화면에 입히는 계절 레이어 ---------- */
-/* 화면 맨 위 계절 기운 → 아래로 앱 바탕색 (background-color도 --bg로 남긴다: 상태 표시줄 색) */
-html[data-season] #scroller{background-color:var(--bg);background-image:linear-gradient(180deg,var(--seas-wash-top) 0,var(--bg) 440px)}
+/* 화면 맨 위 계절 기운 → 아래로 앱 바탕색 (background-color도 --bg로 남긴다: 상태 표시줄 색)
+   v148: 맨 위 상태 표시줄 칸(0 ~ safe-top + 6px, .statusbar 띠)은 순수 --bg 로 두고, 계절 기운은 그 아래에서
+   --bg → --seas-wash-top → --bg 로 부드럽게 시작한다. 예전엔 그라데이션이 화면 0px에서 --seas-wash-top 으로
+   바로 시작해 상태 표시줄 아래 경계에 밝은 띠가 한 줄로 끊겨 보였다(iPhone 홈 화면 앱) */
+html[data-season] #scroller{background-color:var(--bg);background-image:linear-gradient(180deg,
+  var(--bg) 0,
+  var(--bg) calc(var(--safe-top) + 6px),
+  var(--seas-wash-top) calc(var(--safe-top) + 96px),
+  var(--bg) calc(var(--safe-top) + 440px))}
 
 /* 홈 머리 사진: 계절 사진 위 좌하단 어두운 스크림 + 은은한 계절 기운 → 흰 제목이 또렷하게 */
 html[data-season] #homeHead{background:var(--splash-bg)}

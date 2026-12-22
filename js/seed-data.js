@@ -61,7 +61,7 @@ const SEED_REMOVED = [
  ["라헨느CC","마운틴코스",[4,4,4,5,3,4,3,5,4]],
  ["설해원CC","더 레전드 코스 OUT",[5,5,3,4,4,4,3,4,4]],
 ];
-const APP_VERSION = "v147";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
+const APP_VERSION = "v148";   // 버전은 node tools/bump.mjs 로 한꺼번에 올릴 것
 const DEFAULT_COURSES = [
  {"club":"서원힐스CC","name":"웨스트","pars":[5,4,4,3,4,4,3,5,4],"dist":{
    "Black":[515,425,378,165,367,316,170,565,343],
