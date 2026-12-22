@@ -70,6 +70,7 @@
   function apply(date){
     const season = seasonFor(date);
     document.documentElement.dataset.season = season;
+    if(window.ThemeColor) window.ThemeColor.sync(season);   // 상태 표시줄 theme-color 도 계절 --bg 와 맞춘다
     cur = { season, texts: texts(season) };
     SLOTS.forEach(([sel, srcOf]) => swapImg(document.querySelector(sel), srcOf(season)));
     return cur;

@@ -7,13 +7,29 @@
 <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <script>
-/* 상태 표시줄 색: iOS 홈 화면 앱은 라이트·다크가 바뀐 뒤(밤↔아침 자동 전환 등) 앱으로 돌아와도
-   상태 표시줄 칸 색을 다시 읽지 않아, 앱은 다크인데 위 칸만 밝게 남는 일이 있다.
-   → 지금 화면 모드에 맞는 색 하나만 남기고, 모드가 바뀌거나 앱으로 돌아올 때마다 태그를 새로 넣어 다시 읽게 한다 */
+/* 4계절 자동 테마: 첫 페인트 전에 지금 달로 html[data-season]을 정한다 (3–5 봄 · 6–8 여름 · 9–11 가을 · 12–2 겨울, 명절 없음)
+   색은 css/app.css 끝 "4계절 자동 테마" 블록, 사진·시즌 배지는 js/seasonal-theme.js 가 맡는다 */
 (function(){
+  function seasonNow(){ var m=new Date().getMonth()+1; return m>=3&&m<=5?"spring":m>=6&&m<=8?"summer":m>=9&&m<=11?"autumn":"winter"; }
+  document.documentElement.dataset.season = seasonNow();
+
+  /* 상태 표시줄 색: iOS 홈 화면 앱은 상태 표시줄 칸 색을 meta theme-color 에서 읽고, 모드가 바뀐 뒤(밤↔아침 자동 전환·계절 전환 등)
+     앱으로 돌아와도 다시 읽지 않는 때가 있다. → 지금 계절 × 라이트/다크의 --bg(css/app.css 토큰)와 같은 HEX 하나만 남기고,
+     계절·화면 모드가 바뀌거나 앱으로 돌아올 때마다 태그를 새로 넣어 다시 읽게 한다 */
+  var BG = {
+    spring:{ light:"#FDF3F6", dark:"#151015" },
+    summer:{ light:"#EEF7FA", dark:"#0B1518" },
+    autumn:{ light:"#FBF2EA", dark:"#15100C" },
+    winter:{ light:"#EDF2F7", dark:"#0C1218" }
+  };
   var mq=matchMedia("(prefers-color-scheme: dark)");
-  function sync(){
-    var c=mq.matches?"#101013":"#F2F4F6", n=document.createElement("meta");
+  function sync(season){
+    var root=document.documentElement, s=season || seasonNow();
+    root.dataset.season = s;
+    var theme=root.dataset.theme;
+    var dark = theme==="dark" || (theme!=="light" && mq.matches);
+    var c = (BG[s] || BG.winter)[dark ? "dark" : "light"];
+    var n=document.createElement("meta");
     n.name="theme-color"; n.content=c;
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.remove()});
     document.head.appendChild(n);
@@ -21,16 +37,11 @@
     if(sb){ var at=sb.nextSibling, host=sb.parentNode; sb.remove(); requestAnimationFrame(function(){host.insertBefore(sb,at)}) }
   }
   sync();
-  if(mq.addEventListener) mq.addEventListener("change",sync); else if(mq.addListener) mq.addListener(sync);
+  function resync(){ sync() }
+  if(mq.addEventListener) mq.addEventListener("change",resync); else if(mq.addListener) mq.addListener(resync);
   document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") sync() });
-  window.addEventListener("pageshow",sync);
-})();
-</script>
-<script>
-/* 4계절 자동 테마: 첫 페인트 전에 지금 달로 html[data-season]을 정한다 (3–5 봄 · 6–8 여름 · 9–11 가을 · 12–2 겨울, 명절 없음)
-   색은 css/app.css 끝 "4계절 자동 테마" 블록, 사진·시즌 배지는 js/seasonal-theme.js 가 맡는다 */
-(function(){ var m=new Date().getMonth()+1;
-  document.documentElement.dataset.season = m>=3&&m<=5?"spring":m>=6&&m<=8?"summer":m>=9&&m<=11?"autumn":"winter";
+  window.addEventListener("pageshow",resync);
+  window.ThemeColor = { sync: sync };
 })();
 </script>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,7 +66,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/app.css?v=147">
+<link rel="stylesheet" href="css/app.css?v=148">
 </head>
 <body>
 <!-- 시작 화면: 기록을 불러오는 동안 (최소 0.8초), 사진을 못 불러오면 짙은 초록 단색 -->
@@ -426,23 +437,23 @@
 <div class="bdv" id="bdv" hidden></div>
 
 <!-- 스크립트: firebase.js가 먼저, 나머지는 적힌 순서대로 실행된다 (모두 같은 전역 공간을 함께 씀) -->
-<script type="module" src="js/firebase.js?v=147"></script>
-<script defer src="js/seed-data.js?v=147"></script>
-<script defer src="js/base.js?v=147"></script>
-<script defer src="js/datepick.js?v=147"></script>
-<script defer src="js/seasonal-theme.js?v=147"></script>
-<script defer src="js/home.js?v=147"></script>
-<script defer src="js/stats.js?v=147"></script>
-<script defer src="js/setup.js?v=147"></script>
-<script defer src="js/lesson.js?v=147"></script>
-<script defer src="js/schedule.js?v=147"></script>
-<script defer src="js/weather.js?v=147"></script>
-<script defer src="js/play.js?v=147"></script>
-<script defer src="js/round.js?v=147"></script>
-<script defer src="js/courses.js?v=147"></script>
-<script defer src="js/backup.js?v=147"></script>
-<script defer src="js/fun.js?v=147"></script>
-<script defer src="js/share.js?v=147"></script>
-<script defer src="js/app.js?v=147"></script>
+<script type="module" src="js/firebase.js?v=148"></script>
+<script defer src="js/seed-data.js?v=148"></script>
+<script defer src="js/base.js?v=148"></script>
+<script defer src="js/datepick.js?v=148"></script>
+<script defer src="js/seasonal-theme.js?v=148"></script>
+<script defer src="js/home.js?v=148"></script>
+<script defer src="js/stats.js?v=148"></script>
+<script defer src="js/setup.js?v=148"></script>
+<script defer src="js/lesson.js?v=148"></script>
+<script defer src="js/schedule.js?v=148"></script>
+<script defer src="js/weather.js?v=148"></script>
+<script defer src="js/play.js?v=148"></script>
+<script defer src="js/round.js?v=148"></script>
+<script defer src="js/courses.js?v=148"></script>
+<script defer src="js/backup.js?v=148"></script>
+<script defer src="js/fun.js?v=148"></script>
+<script defer src="js/share.js?v=148"></script>
+<script defer src="js/app.js?v=148"></script>
 </body>
 </html>
