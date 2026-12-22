@@ -865,13 +865,14 @@ details.more>.screen{margin-top:12px}
 .ytable thead th{border-bottom-color:var(--t1);font-weight:700}
 .ytable tbody th,.ytable thead th:first-child{background:var(--card)}
 /* ===== 시작 화면 (HANDOFF 4-1) ===== */
-/* 시작 화면은 fixed: iOS 26은 맨 위 고정 요소의 배경색(#1F3A22)으로 상태 표시줄 칸을 칠한다.
-   시작 화면이 사라지면 그다음 고정 요소인 #scroller(앱 배경색)를 다시 읽는다 — #scroller에 배경색이 없으면 초록이 남으니 지우지 말 것 */
-.splash{position:fixed;inset:0;z-index:100;background:#1F3A22;color:#fff;overflow:hidden;transition:opacity .3s ease}
+/* 시작 화면은 fixed: iOS 26은 맨 위 고정 요소의 배경색(계절 --splash-bg)으로 상태 표시줄 칸을 칠한다.
+   시작 화면이 사라지면 그다음 고정 요소인 #scroller(앱 배경색)를 다시 읽는다 — #scroller에 배경색이 없으면 시작 화면 색이 남으니 지우지 말 것.
+   v149: 옛 초록 사진·단색(#1F3A22)을 지웠다. 사진 자리(<img>)는 index.html 에서 src 없이 비워 두고 js/seasonal-theme.js 가 계절 사진을 붙인다 */
+.splash{position:fixed;inset:0;z-index:100;background:var(--splash-bg,#0A1E30);color:#fff;overflow:hidden;transition:opacity .3s ease}
 .splash.bye{opacity:0;pointer-events:none}
 .splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.splash::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(180deg,#1F3A22 0%,rgba(31,58,34,.6) 35%,rgba(31,58,34,0) 100%);z-index:1;pointer-events:none}
-.splash::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,0) 45%,rgba(4,20,10,.82) 100%)}
+.splash::before{content:"";position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.22) 35%,rgba(0,0,0,0) 100%);z-index:1;pointer-events:none}
+.splash::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 100%)}
 .sp-main,.sp-load{position:absolute;left:28px;right:28px;z-index:1}
 .sp-main{bottom:calc(118px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
 .sp-icon{width:56px;height:56px;border-radius:17px;background:var(--brand);box-shadow:0 10px 24px var(--seas-shadow,rgba(14,154,90,.32));display:grid;place-items:center}
@@ -887,7 +888,7 @@ details.more>.screen{margin-top:12px}
 header.top.sub{justify-content:flex-start;gap:2px;margin-left:-10px}
 header.top.sub .tt{flex:1}
 header.top.sub h1{font-size:22px;font-weight:700;letter-spacing:-0.035em}
-.logincard{position:relative;height:420px;border-radius:24px;overflow:hidden;background:#1F3A22;color:#fff}
+.logincard{position:relative;height:420px;border-radius:24px;overflow:hidden;background:var(--splash-bg,#0A1E30);color:#fff}
 .logincard.short{height:300px}
 #menuBtn{position:relative}
 #menuBtn.dot::after{content:"";position:absolute;top:9px;right:8px;width:9px;height:9px;border-radius:50%;background:#F04438;box-shadow:0 0 0 2px var(--card,#fff)}
@@ -1032,7 +1033,7 @@ div.grow:active{background:none}
 #installNote .go small{font-size:12.5px;font-weight:500;color:var(--t3);margin-top:2px}
 #installNote .x{width:44px;height:44px;border:0;background:none;color:var(--t4);display:grid;place-items:center;padding:0;min-height:0}
 .logincard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.logincard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(4,20,10,.85) 100%)}
+.logincard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.85) 100%)}
 .logincard>div{position:absolute;left:24px;right:24px;bottom:24px;z-index:1;display:flex;flex-direction:column;gap:12px}
 .logincard b{font-size:28px;font-weight:800;letter-spacing:-0.045em;line-height:1.25}
 .logincard p{margin:0;font-size:14.5px;opacity:.85;line-height:1.5}
@@ -1366,9 +1367,12 @@ html[data-season] .season-chip svg{width:14px;height:14px;flex:none;color:var(--
 /* 평균 카드는 계절 그림자 한 겹 */
 html[data-season] .avgcard{box-shadow:0 14px 30px -24px var(--seas-shadow)}
 
-/* 시작 화면: 계절 사진 + 위아래 색 기운 + 좌측 어두운 스크림 */
+/* 시작 화면: 계절 사진 + 위아래 색 기운 + 좌측 어두운 스크림 (로그인 카드도 같은 계절 시작 사진) */
 html[data-season] .splash{background:var(--splash-bg)}
 html[data-season] .splash img{object-position:var(--hero-pos)}
+html[data-season] .logincard{background:var(--splash-bg)}
+html[data-season] .logincard img{object-position:var(--hero-pos)}
+html[data-season] .logincard::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,var(--splash-bot) 100%)}
 html[data-season] .splash::before{background:linear-gradient(180deg,var(--splash-top) 0%,var(--splash-mid) 32%,rgba(0,0,0,0) 62%)}
 html[data-season] .splash::after{background:
   linear-gradient(90deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,.12) 52%,rgba(0,0,0,0) 82%),

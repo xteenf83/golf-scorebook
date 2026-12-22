@@ -3,8 +3,9 @@
    지금 기기 시각의 달로 계절을 정한다: 3–5 봄 · 6–8 여름 · 9–11 가을 · 12–2 겨울.
    · 색(바탕·포인트·스크림)은 html[data-season] CSS(css/app.css 끝 블록)가 바꾼다
    · 사진은 images/season/ 의 계절 사진으로 바꾼다:
-       시작 화면 #splash · 홈 머리 #homeHead · 홈 '진행 중 라운드' 카드(hero 와 같은 사진)
+       시작 화면 #splash · 로그인 카드 .logincard · 홈 머리 #homeHead · 홈 '진행 중 라운드' 카드(hero 와 같은 사진)
        분석 #insightsHead · 배지 #badgesHead · 코스 #coursesHead
+     (index.html 의 사진 자리는 src 없이 비워 둔다 — 옛 초록 사진이 먼저 번쩍이지 않게. 이 파일이 계절 사진을 붙인다)
    · 홈 머리 좌상단 시즌 배지(.season-chip) · 시작 화면 시즌 칩과 인사 한 줄(.sp-season/.sp-greet)
    첫 페인트 전 html[data-season] 은 index.html <head> 스크립트가 먼저 넣고,
    이 파일(defer)이 사진·장식을 붙인다. 자정을 넘겨 앱으로 돌아오면 다시 적용한다.
@@ -44,6 +45,7 @@
   };
   const SLOTS = [
     ["#splash img", SRC.splash],
+    [".logincard img", SRC.splash],
     ["#homeHead img", SRC.hero],
     ["#resumeBox .panel.live img", SRC.hero],
     ["#insightsHead img", SRC.insights],

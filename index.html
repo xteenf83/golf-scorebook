@@ -50,28 +50,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="스코어북">
 <link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
-<!-- 실행 이미지: HTML이 뜨기 전 흰 화면 대신 시작 화면 사진 (tools/startup-images.mjs로 다시 만들기) -->
-<link rel="apple-touch-startup-image" href="images/startup/launch-1320x2868.jpg" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1290x2796.jpg" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1260x2736.jpg" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1206x2622.jpg" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1179x2556.jpg" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1284x2778.jpg" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1170x2532.jpg" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1242x2688.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-828x1792.jpg" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-1125x2436.jpg" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="images/startup/launch-750x1334.jpg" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="icon" href="icons/icon-192.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/app.css?v=148">
+<link rel="stylesheet" href="css/app.css?v=149">
 </head>
 <body>
-<!-- 시작 화면: 기록을 불러오는 동안 (최소 0.8초), 사진을 못 불러오면 짙은 초록 단색 -->
+<!-- 시작 화면: 기록을 불러오는 동안 (최소 0.8초). 계절 사진은 js/seasonal-theme.js 가 붙이고, 못 불러오면 계절 단색(--splash-bg)만 보인다 -->
 <div class="splash" id="splash" role="status" aria-label="기록을 불러오는 중">
-  <img src="images/splash-aerial-bunkers.jpg" alt="" onerror="this.remove()">
+  <img alt="">
   <div class="sp-main">
     <div class="sp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20.5V3.6l10 4.1-10 4.1"/></svg></div>
     <div><div class="sp-t">오늘의 한 타까지,<br>빠짐없이.</div><div class="sp-s">나의 골프 스코어북</div></div>
@@ -98,7 +86,7 @@
   <!-- LOGIN -->
   <section class="screen" id="scrLogin" hidden>
     <section class="logincard">
-      <img src="images/splash-aerial-bunkers.jpg" alt="" onerror="this.remove()">
+      <img alt="">
       <div><div class="sp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20.5V3.6l10 4.1-10 4.1"/></svg></div>
       <b>라운드마다 쌓이는<br>나만의 스코어 기록</b>
       <p>구글 계정으로 로그인하면 기록이 클라우드에 저장되어 폰을 바꿔도 그대로 남습니다.</p></div>
@@ -437,23 +425,23 @@
 <div class="bdv" id="bdv" hidden></div>
 
 <!-- 스크립트: firebase.js가 먼저, 나머지는 적힌 순서대로 실행된다 (모두 같은 전역 공간을 함께 씀) -->
-<script type="module" src="js/firebase.js?v=148"></script>
-<script defer src="js/seed-data.js?v=148"></script>
-<script defer src="js/base.js?v=148"></script>
-<script defer src="js/datepick.js?v=148"></script>
-<script defer src="js/seasonal-theme.js?v=148"></script>
-<script defer src="js/home.js?v=148"></script>
-<script defer src="js/stats.js?v=148"></script>
-<script defer src="js/setup.js?v=148"></script>
-<script defer src="js/lesson.js?v=148"></script>
-<script defer src="js/schedule.js?v=148"></script>
-<script defer src="js/weather.js?v=148"></script>
-<script defer src="js/play.js?v=148"></script>
-<script defer src="js/round.js?v=148"></script>
-<script defer src="js/courses.js?v=148"></script>
-<script defer src="js/backup.js?v=148"></script>
-<script defer src="js/fun.js?v=148"></script>
-<script defer src="js/share.js?v=148"></script>
-<script defer src="js/app.js?v=148"></script>
+<script type="module" src="js/firebase.js?v=149"></script>
+<script defer src="js/seed-data.js?v=149"></script>
+<script defer src="js/base.js?v=149"></script>
+<script defer src="js/datepick.js?v=149"></script>
+<script defer src="js/seasonal-theme.js?v=149"></script>
+<script defer src="js/home.js?v=149"></script>
+<script defer src="js/stats.js?v=149"></script>
+<script defer src="js/setup.js?v=149"></script>
+<script defer src="js/lesson.js?v=149"></script>
+<script defer src="js/schedule.js?v=149"></script>
+<script defer src="js/weather.js?v=149"></script>
+<script defer src="js/play.js?v=149"></script>
+<script defer src="js/round.js?v=149"></script>
+<script defer src="js/courses.js?v=149"></script>
+<script defer src="js/backup.js?v=149"></script>
+<script defer src="js/fun.js?v=149"></script>
+<script defer src="js/share.js?v=149"></script>
+<script defer src="js/app.js?v=149"></script>
 </body>
 </html>

@@ -16,12 +16,12 @@ try {
   await p.reload(); await wait(3000);   // 서비스워커가 페이지를 맡은 뒤 글꼴 조각까지 저장되게 한 번 더
   ok(await p.evaluate(() => !!navigator.serviceWorker.controller), "서비스워커 작동");
   const keys = await p.evaluate(async () => { const c = await caches.open((await caches.keys())[0]); return (await c.keys()).map(r => r.url) });
-  ok(keys.some(u => u.includes("images/splash")) && keys.some(u => u.includes("pretendard")), `캐시에 사진·글꼴 (${keys.length}개 파일)`);
+  ok(keys.some(u => u.includes("images/season/splash")) && keys.some(u => u.includes("pretendard")), `캐시에 계절 시작 사진·글꼴 (${keys.length}개 파일)`);
   ok(keys.some(u => /js\/app\.js\?v=\d+/.test(u)) && keys.some(u => /css\/app\.css\?v=\d+/.test(u)), "캐시에 버전 붙은 css·js");
   await ctx.setOffline(true);
   await p.reload(); await wait(2500);
   ok(!(await p.isHidden("#scrLogin")) || !(await p.isHidden("#scrHome")), "오프라인으로 다시 열어도 앱 화면이 뜸");
-  const imgs = await p.evaluate(async () => { const r = {}; for (const f of ["splash-aerial-bunkers", "home-live-aerial", "insights-header-bunker", "share-card-lush"]) { const i = new Image(); i.src = `images/${f}.jpg`; try { await i.decode(); r[f] = i.naturalWidth } catch (e) { r[f] = 0 } } return r });
+  const imgs = await p.evaluate(async () => { const r = {}; for (const f of ["season/splash-winter", "home-live-aerial", "insights-header-bunker", "share-card-lush"]) { const i = new Image(); i.src = `images/${f}.jpg`; try { await i.decode(); r[f] = i.naturalWidth } catch (e) { r[f] = 0 } } return r });
   ok(Object.values(imgs).every(w => w > 0), "오프라인 사진 4장: " + JSON.stringify(imgs));
   const font = await p.evaluate(async () => { await document.fonts.ready; return document.fonts.check('700 16px "Pretendard Variable"', "가나다") && [...document.fonts].some(f => /Pretendard/.test(f.family) && f.status === "loaded") });
   ok(font, "오프라인 Pretendard 글꼴");
