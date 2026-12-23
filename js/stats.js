@@ -157,6 +157,7 @@ $("roundBack").onclick=leaveRound;
 /* ---------- 지표별 변화: 평균 그래프와 같은 두 구간, 상세 기록만 집계 ---------- */
 function metricComparison(rs,prev){
   const groups=[prev,rs].map(group=>group.filter(hasDetail).map(roundCalc));
+  if(groups.some(cs=>!cs.length))return null;
   const labels=[`직전 ${prev.length}회`,typeof range==="string"?range+" 시즌":`최근 ${rs.length}회`];
   const metrics=[["페어웨이 안착률","fwH","fwN"],["그린 적중률","gir","n"],["평균 퍼트 수","putts",null,"개"],["평균 OB","ob",null,"회"]];
   const changes=[];
@@ -173,11 +174,10 @@ function metricComparison(rs,prev){
     return `<section class="gmetric"><b>${name}</b><strong style="color:var(${!delta?"--t3":(den?delta>0:delta<0)?"--under":"--over"})">${change}</strong>
       ${values.map((v,i)=>`<div><span><i style="width:${100*v/scale}%"></i></span><b>${v==null?"—":den?v+"%":v.toFixed(1)+unit}</b></div>`).join("")}</section>`;
   }).join("");
-  const enough=groups.every(cs=>cs.length);
-  const summary=enough?(changes.slice(-2).join(" · ")||"주요 지표에 변화가 없어요."):"두 기간 모두 상세 기록이 있어야 지표를 비교할 수 있어요.";
+  const summary=changes.slice(-2).join(" · ")||"주요 지표에 변화가 없어요.";
   const diff=+(avgOf(rs.map(r=>scoreOf(r).tot))-avgOf(prev.map(r=>scoreOf(r).tot))).toFixed(1);
   return {
-    card:`<section class="panel gcompare"><div>${labels[0]} 대비<strong>${diff>0?"+":""}${diff.toFixed(1)}타</strong></div>${enough?'<button class="gaction" id="metricOpen">지표별 변화 보기</button>':""}<small>${summary}</small></section>`,
+    card:`<section class="panel gcompare"><div>${labels[0]} 대비<strong>${diff>0?"+":""}${diff.toFixed(1)}타</strong></div><button class="gaction" id="metricOpen">지표별 변화 보기</button><small>${summary}</small></section>`,
     open:()=>infoSheet("지표별 변화",`<div class="glegend"><span>${labels[0]}</span><span>${labels[1]}</span></div>${rows}<p>18홀 상세 기록 기준 · 직전 ${groups[0].length}회 / 선택 ${groups[1].length}회</p>`)
   };
 }
