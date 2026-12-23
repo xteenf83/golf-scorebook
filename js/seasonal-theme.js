@@ -61,14 +61,12 @@
     return cur;
   }
 
-  /* 홈 머리 계절 사진과 색상 */ 
+  /* 홈 머리 계절 사진 */ 
   function decorateHome(){
     const head = document.getElementById("homeHead"); if(!head) return;
     const c = cur && cur.season === seasonFor() ? cur : apply();
     swapImg(head.querySelector("img"), SRC.hero(c.season));
     swapImg(document.querySelector("#resumeBox .panel.live img"), SRC.hero(c.season));
-    head.querySelectorAll(".season-wash").forEach(e => e.remove());
-    const wash = document.createElement("span"); wash.className = "season-wash"; head.appendChild(wash);
   }
 
   /* 시작 화면: 계절 사진만 (v150부터 시즌 칩·인사 한 줄은 넣지 않는다) */
