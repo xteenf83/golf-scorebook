@@ -14,7 +14,7 @@ const dDays=date=>Math.round((new Date(date+"T00:00")-new Date(today()+"T00:00")
 function schedDay(x){ const d=new Date(x.date+"T00:00"); return `${d.getMonth()+1}월 ${d.getDate()}일 (${"일월화수목금토"[d.getDay()]})` }
 function renderSched(){
   const box=$("schedBox"), up=upcoming();
-  if(!up.length){ box.innerHTML=""; return }
+  if(!up.length){ box.onclick=null; box.innerHTML=""; return }
   const x=up[0], dd=dDays(x.date), now=dd===0, playing=playingRound();
   let when=`${schedDay(x)} · ${esc(x.time)}`;
   if(now){ const left=Math.round((new Date(`${x.date}T${x.time}`)-Date.now())/6e4);
@@ -22,12 +22,11 @@ function renderSched(){
   const sub=[isLessonSched(x)?"필드 레슨":"",courseTxt(x," → "),SCHED_MODE[x.mode]||"",x.tee?teeKo(x.tee)+" 티":"",x.holes===9?"9홀":""].filter(Boolean).join(" · ");
   box.innerHTML=`<section class="panel tee${now&&!playing?" today":""}"><button class="edit" data-list>전체 일정 ›</button>
       <div class="thd"><span class="dday">${now?"오늘":"D-"+dd}</span><span class="when">${when}</span></div>
-      <div class="crow2"><b class="club">${esc(x.club)}</b>${x.mates?.length?`<span class="mates">${esc(x.mates.join(" · "))}</span>`:""}</div>${sub?`<span class="sub">${esc(sub)}</span>`:""}
+      <div class="crow2"><button class="club" aria-haspopup="dialog" aria-label="${esc(x.club)} 일정 상세">${esc(x.club)}</button>${x.mates?.length?`<span class="mates">${esc(x.mates.join(" · "))}</span>`:""}</div>${sub?`<span class="sub">${esc(sub)}</span>`:""}
       ${schedWx(x,now)}${x.memo?`<p class="memo">${esc(x.memo)}</p>`:""}
-      <div class="acts">${now?(playing?"":`<button class="go" data-sgo>${isLessonSched(x)?"레슨 시작":"라운드 시작"}</button>`):'<button class="outline" data-scal>캘린더에 추가</button>'}<button class="gaction">일정 상세 보기</button></div></section>`;
+      ${now&&!playing?`<button class="go" data-sgo>${isLessonSched(x)?"레슨 시작":"라운드 시작"}</button>`:""}</section>`;
   box.onclick=e=>{
     if(e.target.closest("[data-list]"))return scheduleList();
-    if(e.target.closest("[data-scal]"))return schedCal(x);
     if(e.target.closest("[data-sgo]"))return startFromSched(x);
     scheduleInfo(x);
   };
