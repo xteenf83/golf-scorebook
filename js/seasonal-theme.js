@@ -6,34 +6,17 @@
        시작 화면 #splash · 로그인 카드 .logincard · 홈 머리 #homeHead · 홈 '진행 중 라운드' 카드(hero 와 같은 사진)
        분석 #insightsHead · 배지 #badgesHead · 코스 #coursesHead
      (index.html 의 사진 자리는 src 없이 비워 둔다 — 옛 초록 사진이 먼저 번쩍이지 않게. 이 파일이 계절 사진을 붙인다)
-   · 홈 머리 좌상단 시즌 배지(.season-chip). 시작 화면은 계절 사진만 바꾼다(v150: 시즌 칩·인사 한 줄 제거)
    첫 페인트 전 html[data-season] 은 index.html <head> 스크립트가 먼저 넣고,
    이 파일(defer)이 사진·장식을 붙인다. 자정을 넘겨 앱으로 돌아오면 다시 적용한다.
    사진을 못 받으면(오프라인 첫 방문 등) 기존 사진으로 되돌린다. 저장 형식은 건드리지 않는다. */
 (function(){
   const DIR = "images/season/";
 
-  const TEXT = {
-    spring: { chip:"봄 · 벚꽃" },
-    summer: { chip:"여름 · 청량" },
-    autumn: { chip:"가을 · 단풍" },
-    winter: { chip:"겨울 · 설경" }
-  };
-
-  /* 배지에 쓰는 작은 선 아이콘 */
-  const ICON = {
-    spring:`<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="6.4" r="3.3"/><circle cx="17.3" cy="10.3" r="3.3"/><circle cx="15.3" cy="16.6" r="3.3"/><circle cx="8.7" cy="16.6" r="3.3"/><circle cx="6.7" cy="10.3" r="3.3"/></g><circle cx="12" cy="12" r="2" fill="var(--brand)"/></svg>`,
-    summer:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="currentColor" stroke="none"/><path d="M12 2.6v2.5M12 18.9v2.5M2.6 12h2.5M18.9 12h2.5M5.4 5.4l1.8 1.8M16.8 16.8l1.8 1.8M18.6 5.4l-1.8 1.8M7.2 16.8l-1.8 1.8"/></svg>`,
-    autumn:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 L13.6 4.8 L16.8 3.4 L16.2 6.8 L20.6 6.6 L18.2 9.8 L21.4 12.6 L17.4 13.6 L18.6 17.6 L14 16 L12.9 20.8 L12 21.6 L11.1 20.8 L10 16 L5.4 17.6 L6.6 13.6 L2.6 12.6 L5.8 9.8 L3.4 6.6 L7.8 6.8 L7.2 3.4 L10.4 4.8 Z"/></svg>`,
-    winter:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 2.4v19.2M3.7 7.2l16.6 9.6M20.3 7.2 3.7 16.8"/><path d="M12 6.7 9.7 4.8M12 6.7l2.3-1.9M12 17.3l-2.3 1.9M12 17.3l2.3 1.9"/></svg>`
-  };
-
   /* 날짜 → 계절 */
   function seasonFor(date){
     const d = date instanceof Date ? date : new Date(), m = d.getMonth() + 1;
     return m >= 3 && m <= 5 ? "spring" : m >= 6 && m <= 8 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter";
   }
-  const texts = season => TEXT[season];
 
   /* 계절 사진 경로 (hero 는 홈 머리 + 홈 '진행 중 라운드' 카드 겸용) */
   const SRC = {
@@ -73,21 +56,19 @@
     const season = seasonFor(date);
     document.documentElement.dataset.season = season;
     if(window.ThemeColor) window.ThemeColor.sync(season);   // 상태 표시줄 theme-color 도 계절 --bg 와 맞춘다
-    cur = { season, texts: texts(season) };
+    cur = { season };
     SLOTS.forEach(([sel, srcOf]) => swapImg(document.querySelector(sel), srcOf(season)));
     return cur;
   }
 
-  /* 홈 머리: 시즌 기운 + 좌상단 시즌 배지 (다시 그려도 하나만 남는다) */
+  /* 홈 머리 계절 사진과 색상 */ 
   function decorateHome(){
     const head = document.getElementById("homeHead"); if(!head) return;
     const c = cur && cur.season === seasonFor() ? cur : apply();
     swapImg(head.querySelector("img"), SRC.hero(c.season));
     swapImg(document.querySelector("#resumeBox .panel.live img"), SRC.hero(c.season));
-    head.querySelectorAll(".season-wash,.season-chip").forEach(e => e.remove());
+    head.querySelectorAll(".season-wash").forEach(e => e.remove());
     const wash = document.createElement("span"); wash.className = "season-wash"; head.appendChild(wash);
-    const chip = document.createElement("span"); chip.className = "season-chip";
-    chip.innerHTML = ICON[c.season] + "<span>" + c.texts.chip + "</span>"; head.appendChild(chip);
   }
 
   /* 시작 화면: 계절 사진만 (v150부터 시즌 칩·인사 한 줄은 넣지 않는다) */
@@ -112,5 +93,5 @@
   document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") refresh(); });
   window.addEventListener("pageshow", refresh);
 
-  window.SeasonTheme = { apply, decorateHome, decorateSplash, refresh, seasonFor, texts, ICON, heroSrc };
+  window.SeasonTheme = { apply, decorateHome, decorateSplash, refresh, seasonFor, heroSrc };
 })();
