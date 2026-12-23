@@ -156,3 +156,33 @@ async function flush(){
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
 
 const courseTimers={};
+
+/* ---------- 하단 정보 팝업: 배경은 그대로 두고 목록과 상세를 같은 창에 표시 ---------- */
+function infoSheet(title,html,act,extra=""){
+  let dlg=document.querySelector("dialog.ginfo");
+  if(!dlg){
+    dlg=document.createElement("dialog");
+    dlg.className="ginfo";
+    document.body.append(dlg);
+    dlg.onclose=()=>dlg.remove();
+    let start;
+    dlg.addEventListener("touchstart",e=>{
+      start=e.touches.length===1 && (e.target.closest("header")||!dlg.querySelector("article").scrollTop) ? e.touches[0]:null;
+    },{passive:true});
+    dlg.addEventListener("touchend",e=>{
+      if(!start)return;
+      const end=e.changedTouches[0], dy=end.clientY-start.clientY;
+      if(dy>70 && dy>Math.abs(end.clientX-start.clientX)*1.5)dlg.close();
+      start=null;
+    });
+  }
+  dlg.setAttribute("aria-label",title);
+  dlg.innerHTML=`<header><h2>${esc(title)}</h2>${extra}<button data-act="close" aria-label="닫기">×</button></header><article>${html}</article>`;
+  dlg.onclick=e=>{
+    const b=e.target.closest("button");
+    if(e.target===dlg && e.clientY<dlg.getBoundingClientRect().top || b?.dataset.act==="close")return dlg.close();
+    if(b&&act)act(b.dataset.act,dlg);
+  };
+  if(!dlg.open)dlg.showModal();
+  dlg.querySelector('[data-act="close"]').focus({preventScroll:true});
+}

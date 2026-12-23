@@ -45,6 +45,8 @@ function renderInsights(all,rs){
     cards.push(`<section class="sstack" aria-label="평균 스코어와 숫자 요약 (옆으로 넘기기)"><div class="sscroll" id="sscroll">
       <div class="panel ic sslide" aria-label="1/2 평균 스코어">${graph}</div><div class="panel sslide sstats" aria-label="2/2 숫자 요약">${stats}</div></div>
       <div class="sdots" id="sdots"><i class="on"></i><i></i></div></section>`) }
+  const comparison=prev.length?metricComparison(rs,prev):null;
+  if(comparison)cards.push(comparison.card);
   // 3) 티샷 방향 + 구질 분포 + 변화 한 줄
   const det=rs.filter(hasDetail);
   if(det.length){ const hs=det.flatMap(r=>r.holes), t=hs.filter(h=>h.par>=4&&h.fw), L=t.filter(h=>fwSide(h,"L")).length, H=t.filter(fwHit).length, R=t.filter(h=>fwSide(h,"R")).length, pc=v=>t.length?Math.round(v/t.length*100):0;
@@ -58,6 +60,7 @@ function renderInsights(all,rs){
       ${missLine(hs)}
       ${s0!=null&&s1!=null&&s0!==s1?`<div class="tipbox ico"><span class="tic"><svg viewBox="0 0 24 24"><path d="${s1<s0?"M4 17l6-6 4 4 6-7M15 8h5v5":"M4 7l6 6 4-4 6 7M15 16h5v-5"}"/></svg></span><span>슬라이스가 <b>${s0}% → ${s1}%</b>로 ${s1<s0?"줄었어요. 연습이 효과를 내고 있어요.":"늘었어요. 티샷 방향을 다시 점검해 보세요."}</span></div>`:""}</section>`) }
   box.innerHTML=cards.join("");
+  if($("metricOpen"))$("metricOpen").onclick=comparison.open;
   // 카드 묶음: 넘길 때 아래 점 표시, 보던 카드 기억
   const sc2=$("sscroll"); if(sc2){ const dots=[...$("sdots").children];
     // 보고 있는 카드 높이에 맞춤 — 짧은 그래프 카드 아래에 빈 공간이 남지 않게
@@ -150,3 +153,31 @@ $("rlList").onclick=e=>{const l=e.target.closest("[data-lesson]");if(l)return op
 function backTo(from){ if(from==="Rounds") openAllRounds(); else if(from==="Courses"){show("Courses");renderCourses()} else {show("Home");renderHome()} }
 const leaveRound=()=>backTo(roundFrom);
 $("roundBack").onclick=leaveRound;
+
+/* ---------- 지표별 변화: 평균 그래프와 같은 두 구간, 상세 기록만 집계 ---------- */
+function metricComparison(rs,prev){
+  const groups=[prev,rs].map(group=>group.filter(hasDetail).map(roundCalc));
+  const labels=[`직전 ${prev.length}회`,typeof range==="string"?range+" 시즌":`최근 ${rs.length}회`];
+  const metrics=[["페어웨이 안착률","fwH","fwN"],["그린 적중률","gir","n"],["평균 퍼트 수","putts",null,"개"],["평균 OB","ob",null,"회"]];
+  const changes=[];
+  const rows=metrics.map(([name,key,den,unit])=>{
+    const values=groups.map(cs=>{
+      const sum=k=>cs.reduce((s,c)=>s+c[k],0);
+      const n=den?sum(den):cs.length;
+      return n?(den?Math.round(100*sum(key)/n):+((sum(key)/n).toFixed(1))):null;
+    });
+    const [a,b]=values, delta=a==null||b==null?null:+(b-a).toFixed(1);
+    const scale=den?100:Math.max(1,a,b);
+    const change=delta==null?"비교 불가":delta===0?"동일":(delta>0?"+":"")+delta+(den?"%p":unit);
+    if(delta)changes.push(name.replace("평균 ","")+" "+change);
+    return `<section class="gmetric"><b>${name}</b><strong style="color:var(${!delta?"--t3":(den?delta>0:delta<0)?"--under":"--over"})">${change}</strong>
+      ${values.map((v,i)=>`<div><span><i style="width:${100*v/scale}%"></i></span><b>${v==null?"—":den?v+"%":v.toFixed(1)+unit}</b></div>`).join("")}</section>`;
+  }).join("");
+  const enough=groups.every(cs=>cs.length);
+  const summary=enough?(changes.slice(-2).join(" · ")||"주요 지표에 변화가 없어요."):"두 기간 모두 상세 기록이 있어야 지표를 비교할 수 있어요.";
+  const diff=+(avgOf(rs.map(r=>scoreOf(r).tot))-avgOf(prev.map(r=>scoreOf(r).tot))).toFixed(1);
+  return {
+    card:`<section class="panel gcompare"><div>${labels[0]} 대비<strong>${diff>0?"+":""}${diff.toFixed(1)}타</strong></div>${enough?'<button class="gaction" id="metricOpen">지표별 변화 보기</button>':""}<small>${summary}</small></section>`,
+    open:()=>infoSheet("지표별 변화",`<div class="glegend"><span>${labels[0]}</span><span>${labels[1]}</span></div>${rows}<p>18홀 상세 기록 기준 · 직전 ${groups[0].length}회 / 선택 ${groups[1].length}회</p>`)
+  };
+}

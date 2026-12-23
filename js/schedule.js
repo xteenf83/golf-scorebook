@@ -16,23 +16,63 @@ function renderSched(){
   const box=$("schedBox"), up=upcoming();
   if(!up.length){ box.innerHTML=""; return }
   const x=up[0], dd=dDays(x.date), now=dd===0, playing=playingRound();
-  let when=`${schedDay(x)} · ${x.time} ${schedWhat(x)}`;
+  let when=`${schedDay(x)} · ${esc(x.time)}`;
   if(now){ const left=Math.round((new Date(`${x.date}T${x.time}`)-Date.now())/6e4);
-    when=`${x.time} ${schedWhat(x)}`+(left>0?` · ${left>=60?Math.floor(left/60)+"시간 ":""}${left%60}분 남음`:"") }
+    when=`${esc(x.time)} ${schedWhat(x)}`+(left>0?` · ${left>=60?Math.floor(left/60)+"시간 ":""}${left%60}분 남음`:"") }
   const sub=[isLessonSched(x)?"필드 레슨":"",courseTxt(x," → "),SCHED_MODE[x.mode]||"",x.tee?teeKo(x.tee)+" 티":"",x.holes===9?"9홀":""].filter(Boolean).join(" · ");
-  box.innerHTML=`<section class="panel tee${now&&!playing?" today":""}"><button class="edit" data-sedit="${x.id}">수정</button>
+  box.innerHTML=`<section class="panel tee${now&&!playing?" today":""}"><button class="edit" data-list>전체 일정 ›</button>
       <div class="thd"><span class="dday">${now?"오늘":"D-"+dd}</span><span class="when">${when}</span></div>
-      <div class="crow2"><b class="club">${esc(x.club)}</b>${x.mates&&x.mates.length?`<span class="mates">${esc(x.mates.join(" · "))}</span>`:""}</div>${sub?`<span class="sub">${esc(sub)}</span>`:""}
+      <div class="crow2"><b class="club">${esc(x.club)}</b>${x.mates?.length?`<span class="mates">${esc(x.mates.join(" · "))}</span>`:""}</div>${sub?`<span class="sub">${esc(sub)}</span>`:""}
       ${schedWx(x,now)}${x.memo?`<p class="memo">${esc(x.memo)}</p>`:""}
-      <div class="acts">${now?(playing?"":`<button class="go" data-sgo="${x.id}">${isLessonSched(x)?"레슨 시작":"라운드 시작"}</button>`):`<button class="outline" data-scal="${x.id}">캘린더에 추가</button>`}</div></section>
-    ${up.length>1?`<div class="nexts">${up.slice(1,4).map(y=>`<button data-sedit="${y.id}"><span>${schedDay(y)} ${y.time} · ${esc(y.club)}</span><b>${dDays(y.date)?"D-"+dDays(y.date):"오늘"}</b></button>`).join("")}</div>`:""}`;
+      <div class="acts">${now?(playing?"":`<button class="go" data-sgo>${isLessonSched(x)?"레슨 시작":"라운드 시작"}</button>`):'<button class="outline" data-scal>캘린더에 추가</button>'}<button class="gaction">일정 상세 보기</button></div></section>`;
+  box.onclick=e=>{
+    if(e.target.closest("[data-list]"))return scheduleList();
+    if(e.target.closest("[data-scal]"))return schedCal(x);
+    if(e.target.closest("[data-sgo]"))return startFromSched(x);
+    scheduleInfo(x);
+  };
 }
-$("schedBox").onclick=e=>{
-  const b=e.target.closest("button"); if(!b) return; const find=id=>scheds.find(x=>x.id===id);
-  if(b.dataset.sedit&&find(b.dataset.sedit)) editSched(find(b.dataset.sedit));
-  else if(b.dataset.scal&&find(b.dataset.scal)) schedCal(find(b.dataset.scal));
-  else if(b.dataset.sgo&&find(b.dataset.sgo)) startFromSched(find(b.dataset.sgo));
-};
+/* ---------- 전체 일정과 상세 ---------- */
+function scheduleList(){
+  const list=upcoming();
+  infoSheet("전체 일정",list.map((x,i)=>`<button class="gdate" data-act="${i}"><span>${schedDay(x)} · ${schedWhat(x)}<strong>${esc(x.club)}</strong></span><b>${esc(x.time)} ›</b></button>`).join(""),i=>scheduleInfo(list[i],true));
+}
+function scheduleInfo(x,fromList=false){
+  const dd=dDays(x.date),lesson=isLessonSched(x);
+  const sub=[courseTxt(x," → "),x.tee?teeKo(x.tee)+" 티":"",x.holes===9?"9홀":"",SCHED_MODE[x.mode]].filter(Boolean).join(" · ");
+  const past=lesson?[]:statRounds().filter(r=>r.club===x.club).slice(0,3);
+  const scores=past.map(r=>scoreOf(r).tot);
+  // 같은 코스의 같은 홀에서 두 번 이상 반복된 좌우 미스만 표시
+  let hint="";
+  for(const course of [x.front?.course,x.back?.course].filter(Boolean)){
+    const hs=past.filter(hasDetail).flatMap(r=>[0,9].filter(i=>(i?r.back:r.front)?.course===course).map(i=>r.holes.slice(i,i+9)));
+    for(let j=0;j<9&&!hint;j++)for(const side of ["L","R"]){
+      const n=hs.filter(a=>a[j]?.par>=4 && a[j].fw && fwSide(a[j],side)).length;
+      if(n>=2)hint=`${esc(course)} ${j+1}번 홀에서 티샷이 ${n}번 ${side==="L"?"왼쪽":"오른쪽"}으로 갔어요.`;
+    }
+    if(hint)break;
+  }
+  const start=!dd&&!playingRound();
+  infoSheet(x.club,`
+    <div class="gdate"><span>${schedDay(x)}<strong>${dd?"D-"+dd:"오늘"}</strong></span><span>${schedWhat(x)}<strong>${esc(x.time)}</strong></span></div>
+    ${sub?`<p>${esc(sub)}</p>`:""}
+    ${x.mates?.length?`<p>동반자　${esc(x.mates.join(" · "))}</p>`:""}
+    <div data-weather>${schedWx(x,!dd)}</div>
+    ${x.memo?`<p>${esc(x.memo)}</p>`:""}
+    ${scores.length?`<div class="gvisit">이 골프장 최근 ${scores.length}회 · 18홀<strong>평균 ${avgOf(scores).toFixed(1)}타　베스트 ${Math.min(...scores)}타</strong>${hint}</div>`:""}
+    ${!lesson && x.mission && MISSIONS[x.mission.type]?`<p>이번 미션　<b>${esc(missionName(x.mission))}</b></p>`:""}
+    <button class="gaction" data-act="run">${start?(lesson?"레슨 시작":"라운드 시작"):"캘린더에 추가"}</button>`,
+    (a,dlg)=>{
+      if(a==="list")return scheduleList();
+      dlg.close();
+      const cur=scheds.find(s=>s.id===x.id);
+      if(!cur)return;
+      if(a==="edit")editSched(cur);
+      else if(start&&cur.date===today()&&!playingRound())startFromSched(cur);
+      else schedCal(cur);
+    },(fromList?'<button data-act="list">목록</button>':"")+'<button data-act="edit">수정</button>');
+  document.querySelector(".ginfo [data-weather]").dataset.weather=x.id;
+}
 setInterval(()=>{ if(!$("scrHome").hidden&&scheds.length) renderSched() },60000);   // 당일 '○분 남음'
 /* 티 시각: 늘 보인다. 기본값은 ＋를 누른 시각(timeAuto) — 손으로 고치거나 일정에서 채우면 null.
    지난 날짜를 고르면 그때 시각을 알 수 없으니 비워 둔다 (비어 있으면 라운드에 teeTime을 남기지 않음) */

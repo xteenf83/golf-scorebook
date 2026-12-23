@@ -50,7 +50,7 @@ function schedWx(x,now){
   const dd=dDays(x.date);
   if(dd>15){ const d=new Date(x.date+"T00:00"); d.setDate(d.getDate()-15); return `<div class="wx1 soft">날씨 예보는 경기 16일 전(${d.getMonth()+1}월 ${d.getDate()}일)부터 보여요</div>` }
   const f=wxCacheGet(x.club);
-  if(!f||Date.now()-f.at>=3*3600e3) wxForecast(x.club).then(v=>{ if(v&&v!==f&&!$("scrHome").hidden) renderSched() });
+  if(!f||Date.now()-f.at>=3*3600e3) wxForecast(x.club).then(v=>{ if(v&&v!==f&&!$("scrHome").hidden){ renderSched(); const el=document.querySelector(".ginfo [data-weather]"); if(el&&el.dataset.weather===x.id) el.innerHTML=schedWx(x,now) } });
   const w=f&&wxSummary(f.hourly,x.date,hm2h(x.time)); if(!w) return "";
   const di=f.daily&&f.daily.time?f.daily.time.indexOf(x.date):-1, tm=t=>t?t.slice(11,16):"", tee=hm2h(x.time)*60;
   const mins=t=>{ const [h,m]=tm(t).split(":").map(Number); return h*60+m };
