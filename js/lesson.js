@@ -6,7 +6,7 @@
 let lcol=null, lessons=[], lessonId=null, lessonFrom="Home", lessonTimer=null;
 // 새 라운드 화면 맨 아래 '필드 레슨으로 시작' → 위에 고른 날짜·골프장·코스 그대로 레슨을 만들고 바로 메모 화면으로
 // (날짜가 미래면 같은 자리가 '필드 레슨 일정으로 저장' ↔ '라운드 일정으로 저장')
-$("kindLink").onclick=()=>{ $("setupMsg").textContent=""; addMate();
+$("kindLink").onclick=()=>{ $("setupMsg").textContent="";
   if($("sDate").value>today()) return saveSched(schedKind==="lesson"?"round":"lesson");
   saveLesson() };
 async function saveLesson(){

@@ -32,7 +32,7 @@ function renderRound(r,fresh){
       ${fresh?`<span class="saved">라운드를 저장했어요</span>`:""}
       <div class="rclub"><b>${esc(r.club)}</b><span>${esc(courseTxt(r,"·"))}</span>${r.tee?`<em>${esc(teeKo(r.tee))} 티</em>`:""}${nine?`<em>9홀</em>`:""}${r.demo?`<em>예시</em>`:""}</div>
       ${r.weather?`<div class="rwx">${wxLine(r.weather,{rain:true})}</div>`:""}
-      ${Array.isArray(r.mates)&&r.mates.length?`<div class="rmates">함께한 사람 · ${r.mates.map(esc).join(", ")}</div>`:""}
+      ${Array.isArray(r.mates)&&r.mates.length?`<button class="rmates" id="roundMates" aria-label="함께한 사람 · ${r.mates.map(esc).join(", ")} 수정">함께한 사람 · ${r.mates.map(esc).join(", ")}</button>`:""}
       <div class="rbig"><b>${big}</b>${c.rel!=null?`<div class="seg" id="relSeg"><button class="${roundRel?"":"on"}" data-v="0">타수</button><button class="${roundRel?"on":""}" data-v="1">파 대비</button></div>`:""}</div>
       <div class="rline">${c.rel!=null||roundRel?`<span class="${roundRel?"":relCls(c.rel)}">${small}</span>`:""}${pv!=null&&c.tot!=null&&pv!==c.tot?`<span class="${c.tot<pv?"under":"over"}">(직전보다 ${c.tot<pv?"−":"+"}${Math.abs(c.tot-pv)}타)</span>`:""}
         <small>${pb?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>개인 최고 · `:""}${dLab}</small></div>
@@ -41,6 +41,7 @@ function renderRound(r,fresh){
   const body = roundTab==="sum"?roundSum(r,c):roundTab==="score"?roundScore(r,c):roundTab==="shot"?roundShot(r,c):roundDiary(r);
   $("roundBox").innerHTML=head+`<div class="rbody">${body}</div>`;
   $("roundBox").querySelector(".utabs").onclick=e=>{const b=e.target.closest("[data-t]"); if(!b||b.disabled) return; roundTab=b.dataset.t; renderRound(r); $("scroller").scrollTop=Math.min($("scroller").scrollTop,$("roundBox").querySelector(".utabs").offsetTop-8)};
+  const rm=$("roundMates"); if(rm) rm.onclick=()=>{cur=clone(r);openInfo("round",true)};
   const rs=$("relSeg"); if(rs) rs.onclick=e=>{const b=e.target.closest("[data-v]"); if(!b) return; roundRel=b.dataset.v==="1"; renderRound(r)};
   $("roundBack").setAttribute("aria-label", roundFrom==="Rounds" ? "전체 라운드로" : roundFrom==="Courses" ? "코스로" : "홈으로");
   $("roundShare").onclick=$("roundShare2").onclick=()=>openShare(r);
@@ -54,11 +55,11 @@ function renderRound(r,fresh){
     renderRound(r) });
   if(tot&&roundTab==="sum") bindTotEdit(r);
 }
-// ⋯ 메뉴: 코스·날짜 수정 · 타수만 남기기 · 삭제(한 번 더 확인). 필드 레슨도 같은 메뉴(les=true, 타수만 남기기 없음)
+// ⋯ 메뉴: 코스·날짜·동반자 수정 · 타수만 남기기 · 삭제(한 번 더 확인). 필드 레슨도 같은 메뉴(les=true, 동반자·타수만 남기기 없음)
 function roundMenu(r,les=false){
   const det=!les&&!isTotal(r)&&hasDetail(r);
   showOv(`<div class="ovcard sheet"><h3>${esc(r.club)} · ${dotDate(r.date)}</h3>
-    <button class="sitem" id="mInfo">코스·날짜 수정</button>
+    <button class="sitem" id="mInfo">${les?"코스·날짜":"코스·날짜·동반자"} 수정</button>
     ${det?`<button class="sitem" id="mScoreOnly">타수만 남기기<small>퍼팅·페어웨이·구질·벌타를 지우고 타수만 남겨요</small></button>`:""}
     <button class="sitem danger" id="mDel">${les?"레슨":"라운드"} 삭제</button>
     <button class="ghost big" id="ovClose">닫기</button></div>`);

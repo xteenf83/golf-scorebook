@@ -182,9 +182,10 @@ $("topBack").onclick=()=>{
   if(cur.status==="done") return $("doneEditBtn").click();
   flush();cur=null;show("Home");renderHome() };
 
-/* ---------- round info edit (date / club / courses) ----------
-   필드 레슨도 같은 화면을 쓴다(infoFrom="lesson"): 티·파 안내는 숨기고, 저장은 레슨 쪽에 */
+/* ---------- round info edit (date / club / courses / mates) ----------
+   필드 레슨도 같은 화면을 쓴다(infoFrom="lesson"): 티·동반자·파 안내는 숨기고, 저장은 레슨 쪽에 */
 let infoFrom="play";
+const infoMates=mateBox("iMates");
 function infoFill(){
   const club=$("iClub").value.trim(); const cs=clubCourses(club);
   $("iBackWrap").hidden=!cur.back; $("iFrontLbl").textContent=cur.back?"전반 코스":"코스";
@@ -202,11 +203,12 @@ function infoTee(){   // 고른 코스의 티 목록. 직접 고른 티가 있�
   fillTeeSelect($("iTee"), sel, $("iTee").dataset.touched?$("iTee").value:cur.tee, true);
 }
 $("iFront").addEventListener("change",infoTee); $("iBack").addEventListener("change",infoTee);
-function openInfo(from){
+function openInfo(from,toMates){   // toMates: 동반자 칸으로 바로
   infoFrom=from; fillClubList();
-  $("iDate").value=cur.date; $("iClub").value=cur.club; delete $("iTee").dataset.touched; syncClears(); infoFill(); $("infoMsg").textContent=""; show("Info");
-  const les=from==="lesson"; $("iTeeWrap").hidden=$("infoNote").hidden=les; $("iFront").parentElement.hidden=!cur.front;
+  $("iDate").value=cur.date; $("iClub").value=cur.club; delete $("iTee").dataset.touched; syncClears(); infoFill(); infoMates.set(cur.mates); $("infoMsg").textContent=""; show("Info");
+  const les=from==="lesson"; $("iTeeWrap").hidden=$("iMatesWrap").hidden=$("infoNote").hidden=les; $("iFront").parentElement.hidden=!cur.front;
   if(les) $("topTitle").textContent="레슨 정보 수정";
+  if(toMates) infoMates.focus();
 }
 $("iClub").addEventListener("input",infoFill);
 $("iTee").onchange=()=>{$("iTee").dataset.touched="1"};
@@ -232,6 +234,7 @@ $("infoSave").onclick=async()=>{
     }
     cur.date=date; cur.club=club;
     if($("iTee").value) cur.tee=$("iTee").value; else delete cur.tee;
+    const mates=infoMates.get(); if(mates.length) cur.mates=mates; else delete cur.mates;
     for(const [sid,half,off,fb] of [["iFront","front",0,"전반"],["iBack","back",9,"후반"]]){
       if(!cur[half]) continue;
       const sel=$(sid).value; if(sel==="__keep") continue;
