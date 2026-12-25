@@ -2,6 +2,7 @@
 // - 평범한 홀은 '다음 홀' 한 번으로 끝 (기본값 파·2퍼트·페어웨이·직진)
 // - 벌타·스코어·퍼팅 연동 (지금 동작 그대로인지)
 // - 18홀/9홀 마지막 홀 완료 → 라운드 기록 화면, 저장 형식 그대로
+// - 동반자 고치기: 새 라운드·라운드 중·끝난 라운드 (레슨엔 없음)
 import { chromium, openApp, wait } from "./harness.mjs";
 import { makeSeed } from "./seed.mjs";
 
@@ -112,6 +113,85 @@ const browser = await chromium.launch();
   const cs = await myCourses(), id = await playingId(p), r = id && await saved(p, id);
   ok(cs.length === 2 && cs.every(c => c.club === "서원힐스CC" && c.pars.length === 9), "고른 두 코스만 내 코스로 복사");
   ok(r && cs.some(c => c.name === r.front.course) && !String(r.front.courseId).startsWith("seed:"), "라운드는 복사된 내 코스를 가리킴");
+  ok(!p.errs.length, "오류 없음 " + p.errs.join(" | "));
+  await p.context().close();
+}
+{
+  console.log("동반자: 새 라운드 → 라운드 중 수정 → 끝난 뒤 수정");
+  const p = await openApp(browser, { scenario: "done" });
+  const chips = box => p.locator(`${box} .chip`).evaluateAll(a => a.map(x => x.firstChild.textContent).join(","));
+  const mates = async id => { const r = await saved(p, id); return "mates" in r ? r.mates.join(",") : null };
+  const rest = r => { const { mates, updatedAt, ...o } = r; return JSON.stringify(Object.entries(o).sort()) };
+  // 새 라운드: Enter·쉼표로 추가, 중복은 한 번만, 치다 만 이름도 시작할 때 저장
+  await p.click("#fabTab"); await wait(300);
+  await p.fill("#kMates input", "민수"); await p.keyboard.press("Enter");
+  await p.keyboard.type("지훈,"); await p.keyboard.type("민수"); await p.keyboard.press("Enter");
+  ok(await chips("#kMates") === "민수,지훈", "새 라운드: Enter·쉼표로 추가, 중복 제외");
+  await p.keyboard.type("영희"); await p.click("#sClub"); await wait(200);
+  ok(await chips("#kMates") === "민수,지훈,영희", "칸을 벗어나도 추가");
+  await p.click('#kMates [aria-label="영희 빼기"]'); await p.fill("#kMates input", "영희");   // 이름표가 다음 줄로 넘어가 버튼이 밀리는 경우
+  await p.click("#startBtn"); await wait(700);
+  const id = await playingId(p);
+  ok(await mates(id) === "민수,지훈,영희", "라운드 시작 → 동반자 저장");
+  // 라운드 중
+  await p.click("#nextBtn"); await wait(300);
+  ok((await p.textContent("#playInfo")) === "코스·날짜·동반자 수정", "라운드 중 버튼 글자");
+  await p.click("#playInfo"); await wait(300);
+  ok(await chips("#iMates") === "민수,지훈,영희", "수정 화면에 지금 동반자가 보임");
+  ok(await p.evaluate(() => { const l = document.querySelector("#iMates input").list; return !!l && [...l.options].some(o => o.value === "민수") }), "전에 같이 친 이름 추천");
+  const before = rest(await saved(p, id));
+  await p.click('#iMates [aria-label="지훈 빼기"]'); await p.fill("#iMates input", "철수");   // Enter 없이 바로 저장
+  await p.click("#infoSave"); await wait(600);
+  ok(!(await p.isHidden("#scrPlay")) && await curHole(p) === 1, "저장 → 보던 홀로");
+  ok(await mates(id) === "민수,영희,철수", "라운드 중 빼기·추가 저장 (치다 만 이름 포함)");
+  ok(rest(await saved(p, id)) === before, "동반자 말고는 그대로");
+  await p.click("#playInfo"); await wait(300); await p.fill("#iMates input", "취소"); await p.keyboard.press("Enter");
+  await p.click("#topBack"); await wait(300); await p.click("#nextBtn"); await wait(500);
+  ok(await mates(id) === "민수,영희,철수", "저장 없이 돌아가면 안 바뀜");
+  for (let i = await curHole(p); i < 18; i++) { await p.click("#nextBtn"); await wait(120) }
+  await wait(700); await p.evaluate(() => closeOv());   // 축하 창 닫기
+  // 끝난 라운드: '함께한 사람' 줄
+  ok((await p.textContent("#roundMates")) === "함께한 사람 · 민수, 영희, 철수", "라운드 기록에 함께한 사람");
+  await p.click("#roundMates"); await wait(400);
+  ok(await p.evaluate(() => { const i = document.querySelector("#iMates input"), r = i.getBoundingClientRect(); return document.activeElement === i && r.top >= 0 && r.bottom <= innerHeight }), "줄을 누르면 동반자 칸에 바로 입력");
+  await p.keyboard.type("a,"); for (const n of "bcdefg") await p.keyboard.type(n + ",");
+  ok(await chips("#iMates") === "민수,영희,철수,a,b,c,d,e", "최대 8명");
+  await p.click("#infoSave"); await wait(600);
+  ok((await p.textContent("#roundMates")) === "함께한 사람 · 민수, 영희, 철수, a, b, c, d, e" && await mates(id) === "민수,영희,철수,a,b,c,d,e", "저장 → 라운드 기록이 새 동반자로");
+  // 모두 빼면 칸 자체를 지운다 → ⋯ 메뉴로 다시 넣기
+  await p.click("#roundMates"); await wait(300);
+  for (let i = 0; i < 8; i++) await p.locator("#iMates [data-rm]").first().click();
+  await p.click("#infoSave"); await wait(600);
+  ok(await mates(id) === null && await p.locator("#roundMates").count() === 0, "0명 → mates 없음, 줄도 숨김");
+  await p.click("#roundMore"); await wait(200);
+  ok((await p.textContent("#mInfo")) === "코스·날짜·동반자 수정", "⋯ 메뉴 글자");
+  await p.click("#mInfo"); await wait(300);
+  await p.fill("#iMates input", "민수"); await p.click("#infoSave"); await wait(600);
+  ok(await mates(id) === "민수" && (await p.textContent("#roundMates")) === "함께한 사람 · 민수", "비어 있던 라운드에 ⋯ 메뉴로 추가");
+  ok(rest(await saved(p, id)).includes('["status","done"]'), "끝난 라운드 상태 그대로");
+  // 필드 레슨: 동반자 칸 없음
+  await p.click("#roundBack"); await wait(300); await p.click("#allToggle"); await wait(300);
+  await p.click('#rlList [data-lesson="l1"]'); await wait(300); await p.click("#lessonMore"); await wait(200);
+  ok((await p.textContent("#mInfo")) === "코스·날짜 수정", "레슨 ⋯ 메뉴는 그대로");
+  await p.click("#mInfo"); await wait(300);
+  ok(await p.isHidden("#iMatesWrap"), "레슨 정보 수정엔 동반자 칸 없음");
+  await p.click("#infoSave"); await wait(500);
+  ok(!(await p.isHidden("#scrLesson")) && await p.evaluate(() => !("mates" in window.__MOCK.data.get("users/u1/lessons/l1"))), "레슨 저장 → 레슨 화면, mates 안 생김");
+  ok(!p.errs.length, "오류 없음 " + p.errs.join(" | "));
+  await p.context().close();
+}
+{
+  console.log("동반자: 일정 등록·수정");
+  const p = await openApp(browser, { scenario: "done" });
+  const scheds = () => p.evaluate(() => [...window.__MOCK.data].filter(([k]) => /\/schedules\//.test(k)).map(([, v]) => v));
+  await p.click("#fabTab"); await wait(300);
+  await p.evaluate(() => { $("sDate").value = "2026-12-20"; $("sDate").dispatchEvent(new Event("change")) });
+  await p.fill("#kMates input", "민수,지훈"); await p.click("#startBtn"); await wait(600);
+  ok((await scheds())[0]?.mates.join() === "민수,지훈", "일정에 동반자 저장");
+  await p.evaluate(() => editSched(scheds[0])); await wait(300);
+  await p.click('#kMates [aria-label="민수 빼기"]'); await p.click("#startBtn"); await wait(600);
+  const s = await scheds();
+  ok(s.length === 1 && s[0].mates.join() === "지훈", "일정 수정 → 동반자 빼기 저장");
   ok(!p.errs.length, "오류 없음 " + p.errs.join(" | "));
   await p.context().close();
 }

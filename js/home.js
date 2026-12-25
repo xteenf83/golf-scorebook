@@ -163,13 +163,13 @@ function startNewRound(){
 // 새 라운드 화면 열기. mode: hole(상세 기록) · score(타수만)
 function openSetup(mode,msgEl=$("homeMsg")){
   if(!rcol){msgEl.textContent="저장소에 연결되지 않았습니다. 로그인 상태를 확인해 주세요.";return}
-  schedStart=null; schedEdit=null; schedKind="round"; schedMates=[]; timeAuto=hmNow(); $("sTime").value=timeAuto; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").innerHTML=""; delete $("sTee").dataset.touched;
+  schedStart=null; schedEdit=null; schedKind="round"; schedMates.set([]); timeAuto=hmNow(); $("sTime").value=timeAuto; $("schedActs").hidden=true; $("sDate").value=today(); fillClubList(); $("sTee").innerHTML=""; delete $("sTee").dataset.touched;
   const last=doneRounds()[0]; if(last && !$("sClub").value) $("sClub").value=last.club;
   syncClears(); $("sGhost").value="best"; $("sMission").value=""; $("sMTarget").value="";
   $("modeSeg").querySelector(`[data-m="${mode}"]`).click();
   const nm=nextMission(); if(nm&&setupMode==="hole"&&MISSIONS[nm.type]&&nm.type!=="score") $("sMission").value=nm.type;
   fillMission();
-  fillCourseSelects(); $("setupMsg").textContent=""; fillMateList(); renderMates(); show("Setup"); updSchedMode();
+  fillCourseSelects(); $("setupMsg").textContent=""; show("Setup"); updSchedMode();
 }
 // 라운드 기록 → 일기 탭에서 고른 '다음 라운드 미션'. 기기에만 기억해 두고 새 라운드 미션 칸을 미리 채운다 (저장 형식은 그대로)
 function nextMission(){ try{ const v=JSON.parse(localStorage.getItem("gsb.nextMission")||"null"); return v&&MISSIONS[v.type]?v:null }catch(e){ return null } }

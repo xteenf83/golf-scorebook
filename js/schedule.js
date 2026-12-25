@@ -1,10 +1,36 @@
 "use strict";
 // 골프 일정
+/* ---------- 동반자 칸 ----------
+   새 라운드·일정 등록(#kMates)과 라운드 정보 수정(#iMates)이 같이 쓴다.
+   이름표(×로 빼기) + 입력칸. 완료·쉼표·칸 벗어나기로 추가, 최대 8명·중복 없음. 전에 같이 친 이름은 추천 */
+function mateBox(id){
+  const box=$(id), inp=()=>box.querySelector("input"); let list=[];
+  const add=()=>{ const vs=inp().value.split(",").map(v=>v.trim()).filter(Boolean); inp().value="";
+    vs.forEach(v=>{ if(!list.includes(v)&&list.length<8) list.push(v) });
+    return vs.length>0 };
+  const draw=()=>{ box.innerHTML=list.map((m,i)=>`<span class="chip">${esc(m)}<button type="button" data-rm="${i}" aria-label="${esc(m)} 빼기">×</button></span>`).join("")+
+    `<input list="mateList" placeholder="이름 (완료로 추가)" autocomplete="off" enterkeyhint="done">` };
+  box.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target===inp()){ e.preventDefault(); if(add()){ draw(); inp().focus() } } });
+  box.addEventListener("input",()=>{ if(inp().value.includes(",")&&add()){ draw(); inp().focus() } });
+  // 칸 벗어나기: 저장 버튼을 누르는 도중에 이름표가 늘면 버튼이 밀려 클릭이 빗나간다 → 손을 뗀 뒤에 그린다
+  const settle=()=>setTimeout(()=>{ if(add()) draw() });
+  box.addEventListener("focusout",e=>{ if(e.target!==inp()) return; if(document.querySelector(":active")) addEventListener("pointerup",settle,{once:true}); else settle() });
+  box.addEventListener("mousedown",e=>{ if(e.target.closest("[data-rm]")) e.preventDefault() });   // ×를 눌러도 입력칸 blur로 다시 그려지지 않게
+  box.addEventListener("click",e=>{ const b=e.target.closest("[data-rm]"); if(b){ list.splice(+b.dataset.rm,1); draw() } });
+  return {
+    set(mates){ list=Array.isArray(mates)?[...mates]:[]; draw();
+      $("mateList").innerHTML=[...new Set([...rounds,...scheds].flatMap(y=>Array.isArray(y.mates)?y.mates:[]))].sort().map(m=>`<option value="${esc(m)}">`).join("") },
+    get(){ if(add()) draw(); return [...list] },   // 치다 만 이름도 넣어서 돌려준다
+    focus(){ inp().focus({preventScroll:true}); box.scrollIntoView({block:"center"}) }
+  };
+}
+const schedMates=mateBox("kMates");
+
 /* ---------- 골프 일정: 몇 주 전에 잡힌 라운드 (날짜·티 시각·골프장·코스·동반자) ----------
    따로 화면 없이 '새 라운드'(가운데 ＋)에서 날짜를 미래로 고르면 일정 저장, 오늘이면 그대로 라운드 시작.
    홈 맨 위에 가장 가까운 일정 D-day 카드, 당일엔 '라운드 시작'으로 설정이 채워진 채 바로 1번 홀.
    알림은 폰 캘린더에 맡긴다 (.ics: 전날 20시 · 티오프 2시간 전) — 홈 화면 앱은 몇 주 뒤 알림을 스스로 예약할 수 없어서 */
-let scol=null, scheds=[], schedEdit=null, schedMates=[], schedStart=null, schedKind="round";
+let scol=null, scheds=[], schedEdit=null, schedStart=null, schedKind="round";
 // 필드 레슨 일정: 같은 일정 목록에 kind:"lesson"만 붙여 저장 (없으면 라운드 일정). 당일 '레슨 시작' → 필드 레슨 메모 화면
 const isLessonSched=x=>x.kind==="lesson";
 const SCHED_MODE={score:"타수만",total:"총 타수"};   // 일정에 골라 둔 입력 방식 (없으면 상세 기록)
@@ -94,7 +120,7 @@ $("sDate").addEventListener("change",updSchedMode);
 // 그 일정의 설정으로 새 라운드 화면 채우기 (수정·당일 시작 공통)
 function fillFromSched(x){
   openSetup(SCHED_MODE[x.mode]?x.mode:"hole"); if($("scrSetup").hidden) return false;
-  schedStart=x; schedMates=Array.isArray(x.mates)?[...x.mates]:[];
+  schedStart=x; schedMates.set(x.mates);
   $("sDate").value=x.date; timeAuto=null; $("sTime").value=x.time||"07:00"; $("sClub").value=x.club; syncClears();
   const nine=x.holes===9; $("holesSeg").querySelector(`[data-n="${nine?9:18}"]`).click();
   fillCourseSelects();
@@ -106,7 +132,6 @@ function fillFromSched(x){
   if(x.ghost) $("sGhost").value=x.ghost;
   if("mission" in x){ $("sMission").value=x.mission?x.mission.type:""; $("sMTarget").value=x.mission&&x.mission.type==="score"?x.mission.target:"" }
   fillMission(); updGhostNote();
-  renderMates();
   return has(x.front)&&(nine||has(x.back));
 }
 function editSched(x){
@@ -137,7 +162,7 @@ async function saveSched(kind=schedKind){
   try{
     const body={date,time,club,holes:nine?9:18,front:await co($("sFront").value),back:nine?null:await co($("sBack").value),
     // 메모 칸은 없앴지만 예전 일정에 적어 둔 메모는 그대로 둔다
-    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE,ghost:$("sGhost").value,mission:mb.mission||null,...(setupMode!=="hole"?{mode:setupMode}:{})}),mates:[...schedMates],...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
+    ...(kind==="lesson"?{kind}:{tee:$("sTee").value||DEFAULT_TEE,ghost:$("sGhost").value,mission:mb.mission||null,...(setupMode!=="hole"?{mode:setupMode}:{})}),mates:schedMates.get(),...(old&&old.memo?{memo:old.memo}:{}),createdAt:old&&old.createdAt||Date.now(),updatedAt:Date.now()};
     if(old){ await scol.doc(old.id).set(body); scheds=scheds.map(y=>y.id===old.id?{id:old.id,...body}:y) }
     else { const ref=await scol.add(body); scheds=[...scheds.filter(y=>y.id!==ref.id),{id:ref.id,...body}] }
     schedEdit=null; schedStart=null; show("Home"); renderHome();
@@ -150,24 +175,6 @@ $("kDel").onclick=()=>{
   scheds=scheds.filter(y=>y.id!==id); scol.doc(id).delete(); schedEdit=null; schedStart=null; show("Home"); renderHome();
 };
 $("kCal").onclick=()=>{ const x=schedEdit&&scheds.find(y=>y.id===schedEdit); if(x) schedCal(x) };
-// 동반자: 이름표(×로 빼기) + 입력칸. 완료·쉼표·칸 벗어나기로 추가. 전에 같이 친 이름은 추천
-function fillMateList(){ $("mateList").innerHTML=[...new Set([...rounds,...scheds].flatMap(y=>Array.isArray(y.mates)?y.mates:[]))].sort().map(m=>`<option value="${esc(m)}">`).join("") }
-function renderMates(){
-  $("kMates").innerHTML=schedMates.map((m,i)=>`<span class="chip">${esc(m)}<button type="button" data-rm="${i}" aria-label="${esc(m)} 빼기">×</button></span>`).join("")+
-    `<input id="kMateIn" list="mateList" placeholder="이름 (완료로 추가)" autocomplete="off" enterkeyhint="done">`;
-  const inp=$("kMateIn");
-  inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); if(addMate()){ renderMates(); $("kMateIn").focus() } } });
-  inp.addEventListener("input",()=>{ if(inp.value.includes(",")&&addMate()){ renderMates(); $("kMateIn").focus() } });
-  inp.addEventListener("blur",()=>{ if(addMate()) renderMates() });
-}
-function addMate(){
-  const inp=$("kMateIn"); if(!inp) return false;
-  const vs=inp.value.split(",").map(v=>v.trim()).filter(Boolean); inp.value="";
-  vs.forEach(v=>{ if(!schedMates.includes(v)&&schedMates.length<8) schedMates.push(v) });
-  return vs.length>0;
-}
-$("kMates").addEventListener("mousedown",e=>{ if(e.target.closest("[data-rm]")) e.preventDefault() });   // ×를 눌러도 입력칸 blur로 다시 그려지지 않게
-$("kMates").addEventListener("click",e=>{ const b=e.target.closest("[data-rm]"); if(b){ schedMates.splice(+b.dataset.rm,1); renderMates() } });
 // .ics 한 줄은 75바이트까지: 넘으면 줄을 바꾸고 공백 한 칸으로 이어 쓴다 (한글은 글자당 3바이트)
 function icsFold(line){
   let out="", n=0; for(const ch of line){ const b=new TextEncoder().encode(ch).length; if(n+b>73){ out+="\r\n "; n=1 } out+=ch; n+=b } return out;

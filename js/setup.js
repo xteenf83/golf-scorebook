@@ -110,9 +110,8 @@ async function resolveCourse(sel, club, newName, fallback){
   return {courseId:ref.id,course:name,pars:[...DEFAULT_PARS]};
 }
 $("startBtn").onclick=async()=>{
-  addMate();
   if($("sDate").value>today()) return saveSched();
-  const date=$("sDate").value, club=$("sClub").value.trim(), mates=[...schedMates], tt=$("sTime").value, mt={...(mates.length?{mates}:{}),...(tt?{teeTime:tt}:{})};
+  const date=$("sDate").value, club=$("sClub").value.trim(), mates=schedMates.get(), tt=$("sTime").value, mt={...(mates.length?{mates}:{}),...(tt?{teeTime:tt}:{})};
   if(!date||!club){$("setupMsg").textContent="날짜와 골프장을 입력해 주세요.";return}
   const mb=missionBody(); if(mb.error){$("setupMsg").textContent=mb.error;return}
   $("startBtn").disabled=true;
