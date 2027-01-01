@@ -1383,3 +1383,15 @@ button.gdate b{font-size:18px;color:var(--brand-text);flex:none}
 .ginfo .wx1{flex-wrap:wrap;white-space:normal}
 /* 베타 주소에서만 생성되는 실제 저장 안내 */
 .betatag{position:fixed;top:var(--safe-top);left:50%;transform:translateX(-50%);z-index:1000;background:#a63c00;color:#fff;font-size:11px;font-weight:700;white-space:nowrap;border-radius:0 0 9px 9px;padding:1px 10px;pointer-events:none}
+
+/* ---------- 축제 불꽃놀이: 화면 위 불꽃 캔버스 (버디 이하 축하 · 새해 1/1~1/3 자동 쇼, js/fireworks.js) ----------
+   앱 기둥(최대 560px)과 같은 폭으로 화면 맨 위 600px 만큼 깔린다. pointer-events:none 이라 아래 버튼·입력은 그대로 눌린다.
+   상태 표시줄 띠(z 20)·덮는 화면(z 50~100) 아래, 화면 내용 위(z auto).
+   밝은 화면(겨울 낮 설경·라이트 테마)에서도 꽃이 잘 보이도록 쇼가 떠 있는 동안(.on)만 화면 위쪽에 아주 옅은 어두운 막을
+   깐다 — 꽃이 다 번지면 js 가 .on 을 떼어 저절로 사라진다. 어두운 화면은 원래 잘 보여서 막을 깔지 않는다 */
+#fwLayer{position:fixed;top:0;left:50%;width:min(100%,560px);height:600px;max-height:100vh;transform:translateX(-50%);pointer-events:none;z-index:15;overflow:hidden}
+#fwLayer::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(112% 64% at 50% 26%,rgba(6,12,24,.56) 0%,rgba(6,12,24,.3) 44%,rgba(6,12,24,0) 74%)}
+#fwLayer.on::before{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fwLayer.on::before{opacity:0}}
+#fwLayer canvas{display:block;width:100%;height:100%}

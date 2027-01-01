@@ -102,6 +102,7 @@ function show(name){
   $("topBar").hidden = ["Round","Home","Stats","Courses","Badges"].includes(name);
   (name==="Home"?$("homeHead"):$("topBar")).appendChild($("topRight")); document.body.classList.toggle("plain",name==="Round"); $("roundBar").hidden = name!=="Round";
   scrollTop();
+  if(name==="Home") fwNewYear();   // 새해 1/1~1/3 이면 그날 처음 홈을 열 때 불꽃 쇼 (js/fireworks.js)
 }
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{show("Home");renderHome()});
 

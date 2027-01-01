@@ -138,8 +138,9 @@ $("scrPlay").addEventListener("click",e=>{
   if(b.dataset.h!==undefined){hole=+b.dataset.h;flush();renderPlay();$("heard").textContent="";return}
   const f=b.closest(".field[data-step]");
   if(f) setTimeout(()=>advance(f.dataset.step),0);
-  if(b.dataset.d!==undefined){h.d=+b.dataset.d;clampPutts(h);touch();return}
-  if(b.dataset.p!==undefined){h.putts=+b.dataset.p; if(h.par+h.d<h.putts+1) h.d=h.putts+1-h.par; touch();return}
+  // 스코어를 파보다 적게(버디·이글·알바트로스·홀인원) 바꾸면 불꽃 축하 — 터지는 동안에도 입력은 그대로 된다
+  if(b.dataset.d!==undefined){const was=h.d;h.d=+b.dataset.d;clampPutts(h);touch();if(cur.status==="playing"&&h.d<0&&h.d<was)fwUnderPar();return}
+  if(b.dataset.p!==undefined){const was=h.d;h.putts=+b.dataset.p; if(h.par+h.d<h.putts+1) h.d=h.putts+1-h.par; touch();if(cur.status==="playing"&&h.d<0&&h.d<was)fwUnderPar();return}
   if(b.dataset.fw){h.fw=b.dataset.fw;touch();return}
   if(b.id==="missTgl"){ if(isMis(h)){ h.shape="straight"; missOpen=-1; touch(); } else { missOpen=missOpen===hole?-1:hole; renderPlay(); } return }
   if(b.dataset.st){ h.start=h.start===b.dataset.st?null:b.dataset.st; if(!h.start) delete h.start; touch(); return }   // 다시 누르면 해제

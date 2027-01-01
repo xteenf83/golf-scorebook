@@ -18,6 +18,7 @@ try {
   const keys = await p.evaluate(async () => { const c = await caches.open((await caches.keys())[0]); return (await c.keys()).map(r => r.url) });
   ok(keys.some(u => u.includes("images/season/splash")) && keys.some(u => u.includes("pretendard")), `캐시에 계절 시작 사진·글꼴 (${keys.length}개 파일)`);
   ok(keys.some(u => /js\/app\.js\?v=\d+/.test(u)) && keys.some(u => /css\/app\.css\?v=\d+/.test(u)), "캐시에 버전 붙은 css·js");
+  ok(keys.some(u => /js\/fireworks\.js\?v=\d+/.test(u)), "캐시에 불꽃놀이 js (index.html 이 적은 버전 붙은 주소 그대로)");
   await ctx.setOffline(true);
   await p.reload(); await wait(2500);
   ok(!(await p.isHidden("#scrLogin")) || !(await p.isHidden("#scrHome")), "오프라인으로 다시 열어도 앱 화면이 뜸");

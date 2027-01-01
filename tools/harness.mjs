@@ -44,8 +44,8 @@ export async function routeAll(ctx) {
 
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 // 예시 데이터로 앱을 열어 첫 화면이 뜰 때까지 기다린 page를 돌려준다
-export async function openApp(browser, { scenario = "full", scheme = "light", width = 390, height = 844, seed, early = false, ua } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, ...(ua ? { userAgent: ua, isMobile: true, hasTouch: true } : {}), colorScheme: scheme, timezoneId: "Asia/Seoul", locale: "ko-KR", serviceWorkers: "block" });
+export async function openApp(browser, { scenario = "full", scheme = "light", width = 390, height = 844, seed, early = false, ua, now = NOW, reducedMotion } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, ...(ua ? { userAgent: ua, isMobile: true, hasTouch: true } : {}), ...(reducedMotion ? { reducedMotion } : {}), colorScheme: scheme, timezoneId: "Asia/Seoul", locale: "ko-KR", serviceWorkers: "block" });
   await routeAll(ctx);
   const sd = seed || makeSeed(scenario === "login" ? "empty" : scenario); sd.signedIn = scenario !== "login";
   await ctx.addInitScript(s => { window.__SEED = s }, sd);
@@ -53,7 +53,7 @@ export async function openApp(browser, { scenario = "full", scheme = "light", wi
   await ctx.addInitScript(() => { let x = 20261204; Math.random = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648 });
   const p = await ctx.newPage();
   p.errs = []; p.on("pageerror", e => p.errs.push(e.message));
-  await p.clock.setFixedTime(new Date(NOW));
+  await p.clock.setFixedTime(new Date(now));
   await p.goto("http://app.local/index.html");
   if (early) { await p.evaluate(() => document.fonts.ready); await wait(250); return p }   // 시작 화면을 찍을 때
   await p.waitForFunction(() => [...document.querySelectorAll("section.screen")].some(s => !s.hidden && s.id !== "scrSplash"), null, { timeout: 8000 }).catch(() => {});
