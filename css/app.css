@@ -1395,3 +1395,5 @@ button.gdate b{font-size:18px;color:var(--brand-text);flex:none}
 #fwLayer.on::before{opacity:1}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fwLayer.on::before{opacity:0}}
 #fwLayer canvas{display:block;width:100%;height:100%}
+/* 홈 머리 사진은 탭하면 꽃 한 발 (js/fireworks.js) — iOS 에서도 탭을 클릭으로 받게 cursor:pointer */
+#homeHead{cursor:pointer;-webkit-tap-highlight-color:transparent}
