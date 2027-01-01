@@ -2,7 +2,9 @@
 // 앱 시작: 업데이트 · 로그인·저장 · 안내 · 요청함 · 오류 보고 · 계정 (맨 마지막에 실행)
 /* ---------- 앱 업데이트: 새 버전이 배포되면 자동으로 받아서 다시 열기 ---------- */
 let pendingReload=false;
-function reloadForUpdate(){ if(["Play","Setup","Info"].some(n=>!$("scr"+n).hidden)){pendingReload=true;return} location.reload(); }
+function reloadForUpdate(){ if(["Play","Setup","Info"].some(n=>!$("scr"+n).hidden)||(window.fwShowing&&window.fwShowing())){pendingReload=true;return} location.reload(); }
+// 불꽃 쇼가 떠 있는 동안에는 업데이트 리로드를 미뤘다가, 쇼가 끝나면 실행한다 (쇼가 중간에 끊겨 보지 못한 채 날짜 키만 남는 것을 막는다)
+document.addEventListener("fwshowend",()=>{ if(pendingReload&&!["Play","Setup","Info"].some(n=>!$("scr"+n).hidden)) location.reload(); });
 if("serviceWorker" in navigator){
   const hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{

@@ -44,13 +44,14 @@ export async function routeAll(ctx) {
 
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 // 예시 데이터로 앱을 열어 첫 화면이 뜰 때까지 기다린 page를 돌려준다
-export async function openApp(browser, { scenario = "full", scheme = "light", width = 390, height = 844, seed, early = false, ua, now = NOW, reducedMotion } = {}) {
+export async function openApp(browser, { scenario = "full", scheme = "light", width = 390, height = 844, seed, early = false, ua, now = NOW, reducedMotion, init } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, ...(ua ? { userAgent: ua, isMobile: true, hasTouch: true } : {}), ...(reducedMotion ? { reducedMotion } : {}), colorScheme: scheme, timezoneId: "Asia/Seoul", locale: "ko-KR", serviceWorkers: "block" });
   await routeAll(ctx);
   const sd = seed || makeSeed(scenario === "login" ? "empty" : scenario); sd.signedIn = scenario !== "login";
   await ctx.addInitScript(s => { window.__SEED = s }, sd);
   // 무작위(공유 카드 사진 등)를 매번 같게: 화면 전후 비교(shot-diff)에서 우연한 차이가 안 나도록
   await ctx.addInitScript(() => { let x = 20261204; Math.random = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648 });
+  if (init) await ctx.addInitScript(init);   // 앱이 뜨기 전에 끼워 넣을 준비(선택) — 예: 시작 화면 제거 지연, visibilityState 흉내
   const p = await ctx.newPage();
   p.errs = []; p.on("pageerror", e => p.errs.push(e.message));
   await p.clock.setFixedTime(new Date(now));

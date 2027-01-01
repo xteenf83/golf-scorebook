@@ -182,6 +182,7 @@
     var W = 0, H = 0, dpr = 1;
     var rockets = [], heads = [], beads = [], flashes = [], pins = [];
     var raf = 0, last = 0, stillTimer = 0;
+    var painted = 0;   // 입자가 살아 있는 채로 실제로 그려진 프레임 수 (화면에 꽃이 그려졌는지 확인용)
     var mq = global.matchMedia ? global.matchMedia("(prefers-reduced-motion: reduce)") : null;
     var glowSpr = {};
     Object.keys(PAL).forEach(function (k) { glowSpr[k] = makeGlow(PAL[k]); });
@@ -793,7 +794,7 @@
       last = t;
       step(dt);
       draw();
-      if (alive()) raf = global.requestAnimationFrame(frame);
+      if (alive()) { painted++; raf = global.requestAnimationFrame(frame); }
       else { last = 0; clearLayers(); }
     }
     function start() {
@@ -896,7 +897,7 @@
       burst: burst, launch: launch, clear: clear, resize: resize,
       isIdle: function () { return !alive() && !raf; },
       isReduced: reduced,
-      stats: function () { return { rockets: rockets.length, heads: heads.length, beads: beads.length, flashes: flashes.length, pins: pins.length, total: total() }; },
+      stats: function () { return { rockets: rockets.length, heads: heads.length, beads: beads.length, flashes: flashes.length, pins: pins.length, total: total(), frames: painted }; },
       size: function () { syncSize(); return { w: W, h: H }; }
     };
   }
@@ -918,7 +919,9 @@
      작게·보통·크게 세 크기를 골고루 섞고 마지막 발은 크게 터뜨린다. 쇼가 떠 있는 동안 또 바꾸면
      앞의 것을 지우고 처음부터 다시 쏜다 (겹쳐 쏘지 않는다).
    · 새해 쇼(fwNewYear): 1월 1~3일, 그날 처음 홈 화면을 열 때 약 10초 동안 6~8발.
-     이 폰의 localStorage("golf.fw.ny.YYYY-MM-DD")에 그날 쏜 것을 기억해 하루에 한 번만 쏜다.
+     이 폰의 localStorage("golf.fw.ny2.YYYY-MM-DD")에 그날 '끝까지 보여 준' 것을 기억해 하루에 한 번만 쏜다.
+     (시작 화면이 완전히 사라지고 앱이 화면에 보일 때 시작하고, 꽃이 실제로 그려진 뒤 쇼가 끝나야 기록한다 —
+      v158 처럼 쇼를 시작하자마자 기록하면 업데이트 리로드 등에 끊긴 쇼가 그날 몫을 소진해 버린다.)
 -------------------------------------------------------------------------------------------- */
 (function (global) {
   var TYPES = Fireworks.TYPES;   // 꽃 9종 이름은 이 파일 위쪽 꽃 정의(SHELLS)가 기준
@@ -935,11 +938,14 @@
     celebrate: { n: [6, 8], first: 0.04, gap: [0.12, 0.34], rise: [0.58, 0.86] },   // 축하: 한꺼번에 몰아 쏘아 약 5초
     newyear:   { n: [6, 8], first: 0.22, gap: [0.80, 1.20], rise: null }            // 새해 쇼: 약 10초에 걸쳐
   };
-  var NY_PREFIX = "golf.fw.ny.";
+  var NY_PREFIX = "golf.fw.ny2.";   // v159: v158 의 "golf.fw.ny." 키는 보지 못한 채 찍혔을 수 있어 새 이름으로 (받은 분들도 한 번은 보게)
   var TAIL_MS = 4400;     // 마지막 발을 쏜 뒤 꽃이 다 번지고 사라질 때까지(상승 1.15 + 궤적 3.1 + 여유) — 이 뒤에 배경 막을 걷는다
 
   var layer = null, canvas = null, fw = null;
-  var timers = [], endTimer = 0, nyWait = false, nyDone = "";   // timers: 예약해 둔 발들 · nyWait: 새해 쇼가 시작 화면이 걷히길 기다리는 중 · nyDone: 이번에 연 앱에서 이미 쏜 새해 쇼
+  var timers = [], endTimer = 0;
+  var showOn = false, showSeq = 0, showEndCb = null;   // showOn: 불꽃 쇼가 화면에 떠 있는 동안 true (fwShowing — 업데이트 리로드를 미룰 때) · showSeq: 새 쇼가 앞 쇼를 대신할 때마다 +1 · showEndCb: 쇼가 끝나는 순간 부를 함수(새해 쇼 기록)
+  var nyKey = "", nyDone = "";       // nyKey: 이 페이지에서 새해 쇼를 기다리거나 보여 주는 중인 날짜 키 · nyDone: 이번에 연 앱에서 쇼를 끝까지 보여 준 날짜 키
+  var nyWaitTimer = 0, nyWatchTimer = 0, nyTries = 0;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -1004,8 +1010,10 @@
     if (reduceMotion() || !SHOW[kind]) return -1;
     var conf = SHOW[kind], e = ensure();
     timers.forEach(clearTimeout); timers = []; clearTimeout(endTimer);   // 앞 쇼가 남아 있으면 지우고 새로 쏜다
+    showOn = false; showSeq++; showEndCb = null;                        // 이제 앞 쇼는 끝난 것으로 본다 (새 쇼가 대신한다)
     e.clear();
     layer.classList.add("on");                                          // 쇼가 떠 있는 동안만 화면 위쪽에 옅은 배경 막 (css/app.css)
+    showOn = true;
     var n = conf.n[0] + Math.floor(Math.random() * (conf.n[1] - conf.n[0] + 1));
     var types = pickTypes(n), sizes = pickSizes(n), slots = slotOrder(n);
     var sky = skyY(), t = conf.first * 1000, i;
@@ -1013,35 +1021,91 @@
       fireLater(types[i], sizes[i], slots[i], t, conf.rise ? { rise: rnd(conf.rise[0], conf.rise[1]) } : {}, sky, n);
       if (i < n - 1) t += rnd(conf.gap[0], conf.gap[1]) * 1000;
     }
-    endTimer = setTimeout(function () { layer.classList.remove("on"); }, t + TAIL_MS);
+    endTimer = setTimeout(function () {
+      layer.classList.remove("on");
+      showOn = false;
+      var cb = showEndCb; showEndCb = null;
+      if (cb) { try { cb(showSeq); } catch (err) {} }                 // 새해 쇼: 끝까지 보여 줬으면 여기서 기록 (리로드보다 먼저!)
+      try { document.dispatchEvent(new Event("fwshowend")); } catch (err) {}   // app.js: 쇼 때문에 미뤄 둔 업데이트 리로드를 이제 실행
+    }, t + TAIL_MS);
     return t;
   }
 
   /* 버디·이글·알바트로스·홀인원(파보다 적은 타수) 축하 — play.js 가 부른다 */
   function celebrate() { run("celebrate"); }
 
-  /* 새해 쇼 — base.js 의 show("Home") 이 부른다. 1월 1~3일 그날 처음 홈 화면을 열 때 한 번 */
+  /* 새해 쇼 — base.js 의 show("Home") 이 부른다. 1월 1~3일 그날 처음 홈 화면을 열 때 한 번.
+     v159 (iOS PWA 미노출 수정): '쏘기 시작했다'가 아니라 '사용자에게 실제로 보여 줬다'를 기준으로 그날 몫을 기록한다.
+       · 시작 화면(#splash)이 document 에서 완전히 사라지고, 앱이 화면에 보이며(visibilityState),
+         홈 화면이 열려 있을 때만 쇼를 시작한다. (v158 은 splash 에 .bye 가 붙는 순간 — 아직 320ms 페이드 중 — 시작했고,
+         8초가 지나면 시작 화면이 남아 있어도 쇼를 쏘고 기록했다.)
+       · localStorage 기록은 쇼가 끝까지 진행되고 불꽃이 실제로 캔버스에 그려진 것을 확인한 뒤에만 남긴다.
+         그래서 서비스워커 업데이트 리로드(controllerchange → reload)처럼 쇼가 중간에 끊기면 그날 기록이 남지 않고,
+         다음에 홈을 열 때 다시 보여 준다. (v158 은 쇼를 시작하자마자 기록해서, 리로드에 끊긴 쇼의 날짜 키가 남아
+         그 뒤로 아무것도 보이지 않았다.)
+     키: golf.fw.ny2.YYYY-MM-DD — v158 의 golf.fw.ny. 키는 읽지 않는다 (보지 못한 채 찍힌 분들도 한 번은 보게) */
   function newyear() {
     if (reduceMotion()) return;
     var d = new Date();
     if (d.getMonth() !== 0 || d.getDate() > 3) return;
     var key = NY_PREFIX + ymd(d);
-    if (nyDone === key) return;                                   // 저장이 막힌 브라우저에서도 한 번만
+    if (nyDone === key || nyKey === key) return;                  // 저장이 막힌 브라우저에서도 한 번만 · 이미 기다리거나 보여 주는 중
     try { if (localStorage.getItem(key)) return; } catch (e) {}
-    if (nyWait || !$("scrHome") || $("scrHome").hidden) return;
-    nyWait = true;
-    var tries = 0;
-    (function waitSplash() {
-      var sp = $("splash");
-      if (sp && !sp.classList.contains("bye") && ++tries < 80) return setTimeout(waitSplash, 100);   // 시작 화면이 걷히면 (최대 8초)
-      nyWait = false;
-      if (reduceMotion() || !$("scrHome") || $("scrHome").hidden) return;
-      try { localStorage.setItem(key, "1"); } catch (e) {}
-      nyDone = key;
-      run("newyear");
+    if (!$("scrHome") || $("scrHome").hidden) return;
+    nyKey = key; nyTries = 0;
+    clearTimeout(nyWaitTimer);
+    waitToShow(key);
+  }
+
+  /* 쇼를 시작해도 되는 때인지 지켜본다: 화면에 보이고 · 홈이 열려 있고 · 시작 화면이 완전히 사라졌을 때 */
+  function waitToShow(key) {
+    if (nyKey !== key || nyDone === key) return;
+    if (reduceMotion() || !$("scrHome") || $("scrHome").hidden) { nyKey = ""; return; }   // 홈을 떠남 → 다음 홈 방문 때 다시 시도
+    if (document.visibilityState === "hidden") {                                       // 앱이 화면에 없으면 기다린다 (기록도 남기지 않는다)
+      nyWaitTimer = setTimeout(function () { waitToShow(key); }, 150);
+      return;
+    }
+    if ($("splash")) {                                                                 // 시작 화면이 떠 있거나 걷히는 중 → 다 사라진 뒤에
+      if (++nyTries > 120) { nyKey = ""; return; }                                      // 12초 넘게 남아 있으면 이번엔 포기 (기록은 남기지 않는다)
+      nyWaitTimer = setTimeout(function () { waitToShow(key); }, 100);
+      return;
+    }
+    var ms = run("newyear");
+    if (ms < 0) { nyKey = ""; return; }                                                // 동작 줄이기 등 → 쇼를 못 쏨 (기록도 남기지 않는다)
+    watchNewyear(key, showSeq);
+  }
+
+  /* 쇼가 실제로 눈에 보이게 그려졌는지 지켜보다가, 쇼가 끝나는 순간에만 오늘 몫으로 기록한다.
+     기록은 fwshowend(업데이트 리로드)보다 먼저 끝나야 한다 — showEndCb 로 끝나는 순간 바로 적는다 */
+  function watchNewyear(key, seq) {
+    var sawBurst = false, lastFrames = 0;
+    clearTimeout(nyWatchTimer);
+    showEndCb = function (endSeq) {
+      if (nyKey !== key || nyDone === key || endSeq !== seq) return;
+      if (sawBurst && document.visibilityState !== "hidden") { try { localStorage.setItem(key, "1"); } catch (e) {} nyDone = key; }
+      nyKey = "";
+    };
+    (function tick() {
+      if (nyKey !== key || nyDone === key) return;
+      if (showSeq !== seq) { nyKey = ""; return; }                     // 다른 쇼(버디 축하 등)로 바뀜 → 이번엔 기록하지 않는다
+      if (document.visibilityState !== "hidden" && fw) {
+        var st = fw.stats();
+        if (st.frames > lastFrames && (st.heads + st.beads + st.pins + st.flashes) > 0) sawBurst = true;   // 꽃이 터진 프레임이 화면에 그려졌다
+        lastFrames = st.frames;
+      }
+      if (!showOn) return;                                              // 끝은 showEndCb 가 처리한다
+      nyWatchTimer = setTimeout(tick, 120);
     })();
   }
 
+  /* 앱이 다시 화면에 나타났을 때: 오늘 새해 쇼를 아직 못 봤고 홈이 열려 있으면 다시 시도 (백그라운드에서 열린 경우 등) */
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden" || nyKey) return;
+    if (!$("scrHome") || $("scrHome").hidden) return;
+    newyear();
+  });
+
   global.fwUnderPar = celebrate;
   global.fwNewYear = newyear;
+  global.fwShowing = function () { return showOn; };
 })(window);
